@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bhjhyq5kkhwfi"]
+
+[ext_resource type="Script" uid="uid://bgnaseoq5tv7u" path="res://DEBUG_get_number.gd" id="1_ihofo"]
+[ext_resource type="Script" uid="uid://ca2sc06t8nwlq" path="res://DEBUG_dice.gd" id="2_cqv3l"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1762006288]
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=1563757273]
+offset_right = 194.0
+offset_bottom = 31.0
+placeholder_text = "Put a number here"
+script = ExtResource("1_ihofo")
+
+[node name="Button" type="Button" parent="." unique_id=430820700]
+offset_top = 39.0
+offset_right = 149.0
+offset_bottom = 70.0
+text = "Roll the dice ! (0-3)"
+script = ExtResource("2_cqv3l")
+
+[node name="Screen_transition" type="Control" parent="." unique_id=756554765]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -796.0
+offset_right = -796.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="Screen_transition" unique_id=1771009212]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 648.0
+grow_vertical = 2
+rotation = 0.7853982
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="ColorRect3" type="ColorRect" parent="Screen_transition" unique_id=1750590744]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -1072.0
+offset_right = -424.0
+grow_vertical = 2
+rotation = 0.7853982
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="ColorRect2" type="ColorRect" parent="Screen_transition" unique_id=1997739576]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -839.0
+offset_right = -839.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[connection signal="text_submitted" from="LineEdit" to="LineEdit" method="_on_text_submitted"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

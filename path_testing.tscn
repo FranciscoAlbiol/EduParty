@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://brpjsr7lrqi37"]
+
+[ext_resource type="Script" uid="uid://osp882lifhm2" path="res://path_3d_test.gd" id="1_e4hb4"]
+[ext_resource type="PackedScene" uid="uid://bhjhyq5kkhwfi" path="res://ui_testing.tscn" id="1_j0ywt"]
+[ext_resource type="Script" uid="uid://gn30e1m0780" path="res://DEBUG_camera_3d.gd" id="1_j66jq"]
+[ext_resource type="PackedScene" uid="uid://gq6tjri8e6ey" path="res://dice3D.tscn" id="4_xketf"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tf7yg"]
+
+[sub_resource type="Sky" id="Sky_hoe8y"]
+sky_material = SubResource("ProceduralSkyMaterial_tf7yg")
+
+[sub_resource type="Environment" id="Environment_fg4av"]
+background_mode = 2
+sky = SubResource("Sky_hoe8y")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8okk1"]
+
+[sub_resource type="Curve3D" id="Curve3D_fg4av"]
+bake_interval = 20.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 4, 0, 0, 0, 0, 0, 0, 3.042585, 0, 8, 0, 0, 0, 0, 0, 0, 5, 0, 11.076071, 0, 0, 0, 0, 0, 0, 11.879416, 0, 2.4913597),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fg4av"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fg4av"]
+
+[node name="Node3D" type="Node3D" unique_id=1651833542]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1378970583 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.52731395, 0.8496706, 0, -0.8496706, 0.52731395, 2.2936094, 7.302336, 12.221151)
+script = ExtResource("1_j66jq")
+target = NodePath("../Path3D/Player 1")
+
+[node name="CanvasLayer" parent="." unique_id=1762006288 instance=ExtResource("1_j0ywt")]
+
+[node name="LineEdit" parent="CanvasLayer" index="0" unique_id=1563757273 node_paths=PackedStringArray("follower")]
+follower = NodePath("../../Path3D")
+
+[node name="Button" parent="CanvasLayer" index="1" unique_id=430820700 node_paths=PackedStringArray("follower")]
+text = "Roll the dice !"
+follower = NodePath("../../Path3D")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1060417432]
+environment = SubResource("Environment_fg4av")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1812331676]
+transform = Transform3D(3.772663, 0, 0, 0, 1, 0, 0, 0, 3.8435872, 0, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_8okk1")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=376682850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03713182, 0)
+curve = SubResource("Curve3D_fg4av")
+script = ExtResource("1_e4hb4")
+
+[node name="Player 1" type="PathFollow3D" parent="Path3D" unique_id=526505869]
+transform = Transform3D(-0.70710045, 0, -0.70710045, 0, 1, 0, 0.70710045, 0, -0.70710045, 0.35355338, 0, -0.35355338)
+h_offset = -0.5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path3D/Player 1" unique_id=1421480313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8039961, 0)
+mesh = SubResource("CapsuleMesh_fg4av")
+
+[node name="Player 2" type="PathFollow3D" parent="Path3D" unique_id=1453327452]
+transform = Transform3D(-0.70709586, 0, -0.70709586, 0, 1, 0, 0.70709586, 0, -0.70709586, -0.34648234, 0, 0.34648234)
+h_offset = 0.49
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path3D/Player 2" unique_id=709046072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8039961, 0)
+mesh = SubResource("CapsuleMesh_fg4av")
+
+[node name="Casillas" type="Node3D" parent="." unique_id=565620491]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Casillas" unique_id=738604512]
+mesh = SubResource("PlaneMesh_fg4av")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Casillas" unique_id=2102760633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.744899, 0, 2.8095884)
+mesh = SubResource("PlaneMesh_fg4av")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Casillas" unique_id=1824118475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+mesh = SubResource("PlaneMesh_fg4av")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Casillas" unique_id=48854373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 8)
+mesh = SubResource("PlaneMesh_fg4av")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Casillas" unique_id=1757153261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 11.239712)
+mesh = SubResource("PlaneMesh_fg4av")
+
+[node name="Dice" parent="." unique_id=834379777 node_paths=PackedStringArray("dice") instance=ExtResource("4_xketf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0532718, 0)
+dice = [NodePath("Dice1")]
+
+[node name="NegativeDice" parent="Dice" index="2" unique_id=2030331914]
+visible = false
+
+[editable path="CanvasLayer"]
+[editable path="Dice"]
