@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://duj2x4a2dg3ch"]
+
+[ext_resource type="Script" uid="uid://bttic7wakkdca" path="res://Assets/Scripts/MinijuegoPlanetas/miniuego_planetas.gd" id="1_84n76"]
+[ext_resource type="Texture2D" uid="uid://beyhj0q70wmyb" path="res://Assets/Art/MinijuegoPlanetas/Captura de pantalla 2026-10-28 111220.png" id="1_j7n5a"]
+[ext_resource type="Texture2D" uid="uid://ctkomq6jq1onl" path="res://Assets/Art/MinijuegoPlanetas/garraplaceholder.png" id="3_w261k"]
+
+[node name="MiniuegoPlanetas" type="Node2D" unique_id=1545666963]
+script = ExtResource("1_84n76")
+
+[node name="Fondo" type="Sprite2D" parent="." unique_id=657123331]
+position = Vector2(587.75, 335.75)
+scale = Vector2(1.5703851, 1.6889169)
+texture = ExtResource("1_j7n5a")
+
+[node name="Orbitas" type="Node2D" parent="." unique_id=507090994]
+
+[node name="Mercurio" type="Marker2D" parent="Orbitas" unique_id=1228239907]
+position = Vector2(287, 335)
+
+[node name="Venus" type="Marker2D" parent="Orbitas" unique_id=1318103282]
+position = Vector2(357, 334)
+
+[node name="Tierra" type="Marker2D" parent="Orbitas" unique_id=1997807787]
+position = Vector2(435, 319)
+
+[node name="Marte" type="Marker2D" parent="Orbitas" unique_id=1827621238]
+position = Vector2(528, 319)
+
+[node name="Jupiter" type="Marker2D" parent="Orbitas" unique_id=309536617]
+position = Vector2(643, 320)
+
+[node name="Saturno" type="Marker2D" parent="Orbitas" unique_id=1925266111]
+position = Vector2(775, 312)
+
+[node name="Urano" type="Marker2D" parent="Orbitas" unique_id=1899366128]
+position = Vector2(904, 319)
+
+[node name="Neptuno" type="Marker2D" parent="Orbitas" unique_id=1256865464]
+position = Vector2(1030, 322)
+
+[node name="Planetas" type="Node2D" parent="." unique_id=312515764]
+scale = Vector2(0.3333334, 0.3333334)
+
+[node name="Garra" type="Node2D" parent="." unique_id=1810970985]
+position = Vector2(0, 75)
+scale = Vector2(0.3333334, 0.3333334)
+
+[node name="Sprite2D" type="Sprite2D" parent="Garra" unique_id=1590438874]
+texture = ExtResource("3_w261k")
+
+[node name="GrabPoint" type="Marker2D" parent="Garra" unique_id=1115812863]
+position = Vector2(0, 245.99994)
