@@ -38,3 +38,5 @@ func roll_dice(target_number: int):
 		.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 		
 	await tween.finished
+	await get_tree().create_timer(0.2).timeout
+	self.hide()

@@ -16,6 +16,6 @@ func _process(delta: float) -> void:
 
 func _on_pressed() -> void:
 	var num = dice.calculate_points()
-	await get_tree().create_timer(1.5 + 1).timeout #1.5 : roll_duration (esto esta cogido con pinzas)
+	await get_tree().create_timer(1.5 + 2).timeout #1.5 : roll_duration (esto esta cogido con pinzas)
 	follower.move(num)
 	print(num)

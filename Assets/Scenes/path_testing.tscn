@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://brpjsr7lrqi37"]
 
-[ext_resource type="Script" uid="uid://osp882lifhm2" path="res://path_3d_test.gd" id="1_e4hb4"]
-[ext_resource type="PackedScene" uid="uid://bhjhyq5kkhwfi" path="res://ui_testing.tscn" id="1_j0ywt"]
-[ext_resource type="Script" uid="uid://gn30e1m0780" path="res://DEBUG_camera_3d.gd" id="1_j66jq"]
-[ext_resource type="PackedScene" uid="uid://gq6tjri8e6ey" path="res://dice3D.tscn" id="4_xketf"]
+[ext_resource type="Script" uid="uid://du8yhv5f8pyxr" path="res://Assets/Scripts/board_controller.gd" id="1_5t2i4"]
+[ext_resource type="Script" uid="uid://osp882lifhm2" path="res://Assets/Scripts/path_3d_test.gd" id="1_e4hb4"]
+[ext_resource type="PackedScene" uid="uid://bhjhyq5kkhwfi" path="res://Assets/Scenes/ui_testing.tscn" id="1_j0ywt"]
+[ext_resource type="Script" uid="uid://gn30e1m0780" path="res://Assets/DEBUG/DEBUG_camera_3d.gd" id="1_j66jq"]
+[ext_resource type="PackedScene" uid="uid://gq6tjri8e6ey" path="res://Assets/Scenes/dice3D.tscn" id="4_xketf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tf7yg"]
 
@@ -19,16 +20,33 @@ sky = SubResource("Sky_hoe8y")
 [sub_resource type="Curve3D" id="Curve3D_fg4av"]
 bake_interval = 20.0
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 4, 0, 0, 0, 0, 0, 0, 3.042585, 0, 8, 0, 0, 0, 0, 0, 0, 5, 0, 11.076071, 0, 0, 0, 0, 0, 0, 11.879416, 0, 2.4913597),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 4, 0, 0, 0, 0, 0, 0, 3.042585, 0, 8, 0, 0, 0, 0, 0, 0, 5, 0, 11.076071, 0, 0, 0, 0, 0, 0, 11.879416, 0, 10.161983, 0, 0, 0, 0, 0, 0, 17.04274, 0, 6.566847),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
 }
-point_count = 5
+point_count = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5t2i4"]
+albedo_color = Color(0.72675925, 0.5599748, 0.88728803, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fg4av"]
+material = SubResource("StandardMaterial3D_5t2i4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f65e8"]
+albedo_color = Color(0.5294118, 0.9529412, 0.56078434, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u70tl"]
+material = SubResource("StandardMaterial3D_f65e8")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_fg4av"]
 
-[node name="Node3D" type="Node3D" unique_id=1651833542]
+[node name="Board" type="Node3D" unique_id=1651833542 node_paths=PackedStringArray("camera_3d", "dice", "players")]
+script = ExtResource("1_5t2i4")
+camera_3d = NodePath("Camera3D")
+dice = NodePath("Dice")
+players = [NodePath("Path3D/Player 1"), NodePath("Path3D/Player 2")]
+minigames = Array[String](["res://Assets/Scenes/MinijuegoPlanetas/MiniuegoPlanetas.tscn"])
+
+[node name="Board_Controller" type="Node" parent="." unique_id=1990421084]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1378970583 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 0.52731395, 0.8496706, 0, -0.8496706, 0.52731395, 2.2936094, 7.302336, 12.221151)
@@ -52,10 +70,11 @@ transform = Transform3D(3.772663, 0, 0, 0, 1, 0, 0, 0, 3.8435872, 0, 0, 0)
 visible = false
 mesh = SubResource("PlaneMesh_8okk1")
 
-[node name="Path3D" type="Path3D" parent="." unique_id=376682850]
+[node name="Path3D" type="Path3D" parent="." unique_id=376682850 node_paths=PackedStringArray("dice")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03713182, 0)
 curve = SubResource("Curve3D_fg4av")
 script = ExtResource("1_e4hb4")
+dice = NodePath("../Dice")
 
 [node name="Player 1" type="PathFollow3D" parent="Path3D" unique_id=526505869]
 transform = Transform3D(-0.70710045, 0, -0.70710045, 0, 1, 0, 0.70710045, 0, -0.70710045, 0.35355338, 0, -0.35355338)
@@ -71,15 +90,19 @@ h_offset = 0.49
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Path3D/Player 2" unique_id=709046072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8039961, 0)
-mesh = SubResource("CapsuleMesh_fg4av")
+mesh = SubResource("CapsuleMesh_u70tl")
 
 [node name="Casillas" type="Node3D" parent="." unique_id=565620491]
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Casillas" unique_id=738604512]
 mesh = SubResource("PlaneMesh_fg4av")
 
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Casillas" unique_id=1288471219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.013475, 0, 6.583106)
+mesh = SubResource("PlaneMesh_fg4av")
+
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="Casillas" unique_id=2102760633]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.744899, 0, 2.8095884)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.909744, 0, 10.105992)
 mesh = SubResource("PlaneMesh_fg4av")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Casillas" unique_id=1824118475]

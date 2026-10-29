@@ -10,7 +10,8 @@ func calculate_points() -> int:
 	var total_points = 0
 	
 	for die in dice:
-		var current_points = randi_range(1, 6)
+		die.show()
+		var current_points = randi_range(1, 3)
 		die.roll_dice(current_points)
 		if die.is_negative: 
 			current_points *= (-1)

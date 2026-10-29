@@ -1,5 +1,7 @@
 extends Node2D
 
+signal minigame_ended
+
 const TOTAL_SLOTS = 8
 
 const DATOS_PLANETAS = [
@@ -125,3 +127,5 @@ func comprobar_victoria():
 			return
 			
 	print("¡ENHORABUENA! Has ordenado los planetas")
+	minigame_ended.emit()
+	
