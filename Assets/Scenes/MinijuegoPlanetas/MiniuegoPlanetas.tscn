@@ -2,10 +2,20 @@
 
 [ext_resource type="Script" uid="uid://bttic7wakkdca" path="res://Assets/Scripts/MinijuegoPlanetas/miniuego_planetas.gd" id="1_84n76"]
 [ext_resource type="Texture2D" uid="uid://beyhj0q70wmyb" path="res://Assets/Art/MinijuegoPlanetas/Captura de pantalla 2026-10-28 111220.png" id="1_j7n5a"]
+[ext_resource type="Script" uid="uid://toqhbwv314no" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/planeta_data.gd" id="2_w261k"]
+[ext_resource type="Resource" uid="uid://npyo8rmgv7e" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Mercurio.tres" id="3_t3t3w"]
 [ext_resource type="Texture2D" uid="uid://ctkomq6jq1onl" path="res://Assets/Art/MinijuegoPlanetas/garraplaceholder.png" id="3_w261k"]
+[ext_resource type="Resource" uid="uid://ca0fhqsr4ffw0" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Venus.tres" id="4_60l5h"]
+[ext_resource type="Resource" uid="uid://bgobwdy5xa25r" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Tierra.tres" id="5_6u2c2"]
+[ext_resource type="Resource" uid="uid://cjeo06r8draeq" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Marte.tres" id="6_0f1tt"]
+[ext_resource type="Resource" uid="uid://b5tkobhad8cdn" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Jupiter.tres" id="7_ipx8q"]
+[ext_resource type="Resource" uid="uid://tgsvb7jjruep" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Saturno.tres" id="8_7mx66"]
+[ext_resource type="Resource" uid="uid://wsaw2iyyrbnj" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Urano.tres" id="9_75kq1"]
+[ext_resource type="Resource" uid="uid://cf2eaevgelh35" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Neptuno.tres" id="10_cskbd"]
 
 [node name="MiniuegoPlanetas" type="Node2D" unique_id=1545666963]
 script = ExtResource("1_84n76")
+planet_data = Array[ExtResource("2_w261k")]([ExtResource("3_t3t3w"), ExtResource("4_60l5h"), ExtResource("5_6u2c2"), ExtResource("6_0f1tt"), ExtResource("7_ipx8q"), ExtResource("8_7mx66"), ExtResource("9_75kq1"), ExtResource("10_cskbd")])
 
 [node name="Fondo" type="Sprite2D" parent="." unique_id=657123331]
 position = Vector2(587.75, 335.75)
