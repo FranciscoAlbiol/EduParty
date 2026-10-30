@@ -2,7 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bf7rc3d2lymb6" path="res://Assets/Scripts/MinijuegoPlanetas/planeta.gd" id="1_ynl4k"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ynl4k"]
+load_path = "res://.godot/imported/SistemaSolar.PNG-6ddc19a7b8bcdd4d49bca7d8ae2671a3.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtqxn"]
+atlas = SubResource("CompressedTexture2D_ynl4k")
+
 [node name="Planeta" type="Node2D" unique_id=616146882]
 script = ExtResource("1_ynl4k")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1380697060]
+texture = SubResource("AtlasTexture_xtqxn")

@@ -4,16 +4,9 @@ signal minigame_ended
 
 const TOTAL_SLOTS = 8
 
-const DATOS_PLANETAS = [
-	{"nombre": "Mercurio", "id": 0, "textura": preload("res://Assets/Art/MinijuegoPlanetas/MERCURIO.png")},
-	{"nombre": "Venus",    "id": 1, "textura": preload("res://Assets/Art/MinijuegoPlanetas/VENUS.png")},
-	{"nombre": "Tierra",   "id": 2, "textura": preload("res://Assets/Art/MinijuegoPlanetas/TIERRA.png")},
-	{"nombre": "Marte",    "id": 3, "textura": preload("res://Assets/Art/MinijuegoPlanetas/MARTE.png")},
-	{"nombre": "Jupiter",  "id": 4, "textura": preload("res://Assets/Art/MinijuegoPlanetas/JUPITER.png")},
-	{"nombre": "Saturno",  "id": 5, "textura": preload("res://Assets/Art/MinijuegoPlanetas/SATURNO.png")},
-	{"nombre": "Urano",    "id": 6, "textura": preload("res://Assets/Art/MinijuegoPlanetas/URANO.png")},
-	{"nombre": "Neptuno",  "id": 7, "textura": preload("res://Assets/Art/MinijuegoPlanetas/NEPTUNO.png")},
-]
+
+
+@export var planet_data : Array[Planeta_data] = []
 
 var escena_planeta = preload("res://Assets/Scenes/MinijuegoPlanetas/planeta.tscn")
 
@@ -106,7 +99,7 @@ func intercambiar_planeta(slot_idx: int, planeta_existente: Node2D):
 	planetas_en_slots[slot_idx] = planeta_soltado
 
 func generar_y_mezclar_planetas():
-	var datos_mezclados = DATOS_PLANETAS.duplicate()
+	var datos_mezclados = planet_data.duplicate()
 	datos_mezclados.shuffle()
 	
 	for i in range(TOTAL_SLOTS):
@@ -116,7 +109,7 @@ func generar_y_mezclar_planetas():
 		var nuevo_planeta = escena_planeta.instantiate()
 		contenedor_planetas.add_child(nuevo_planeta)
 		
-		nuevo_planeta.configurar(datos["nombre"], datos["id"], datos["textura"])
+		nuevo_planeta.configurar(datos.nombre, datos.id, datos.textura)
 		nuevo_planeta.global_position = slot.global_position
 		planetas_en_slots[i] = nuevo_planeta
 
