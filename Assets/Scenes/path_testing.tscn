@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bhjhyq5kkhwfi" path="res://Assets/Scenes/ui_testing.tscn" id="1_j0ywt"]
 [ext_resource type="Script" uid="uid://gn30e1m0780" path="res://Assets/DEBUG/DEBUG_camera_3d.gd" id="1_j66jq"]
 [ext_resource type="PackedScene" uid="uid://gq6tjri8e6ey" path="res://Assets/Scenes/dice3D.tscn" id="4_xketf"]
+[ext_resource type="PackedScene" uid="uid://083igbd3mger" path="res://Assets/Art/3D Models/PawnSmooth.fbx" id="5_f65e8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tf7yg"]
 
@@ -24,12 +25,6 @@ _data = {
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
 }
 point_count = 6
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5t2i4"]
-albedo_color = Color(0.72675925, 0.5599748, 0.88728803, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_fg4av"]
-material = SubResource("StandardMaterial3D_5t2i4")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f65e8"]
 albedo_color = Color(0.5294118, 0.9529412, 0.56078434, 1)
@@ -80,9 +75,8 @@ dice = NodePath("../Dice")
 transform = Transform3D(-0.70710045, 0, -0.70710045, 0, 1, 0, 0.70710045, 0, -0.70710045, 0.35355338, 0, -0.35355338)
 h_offset = -0.5
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Path3D/Player 1" unique_id=1421480313]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8039961, 0)
-mesh = SubResource("CapsuleMesh_fg4av")
+[node name="PawnSmooth" parent="Path3D/Player 1" unique_id=1662701121 instance=ExtResource("5_f65e8")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
 
 [node name="Player 2" type="PathFollow3D" parent="Path3D" unique_id=1453327452]
 transform = Transform3D(-0.70709586, 0, -0.70709586, 0, 1, 0, 0.70709586, 0, -0.70709586, -0.34648234, 0, 0.34648234)
