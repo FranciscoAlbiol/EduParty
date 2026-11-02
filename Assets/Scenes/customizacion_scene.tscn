@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bqbaw474vbxub" path="res://Assets/Prefabs/Learling_Prefab.tscn" id="1_k6g3i"]
 [ext_resource type="Script" uid="uid://dnc1dqfjwhdqx" path="res://Assets/Scenes/customizacion_scene.gd" id="1_qjfec"]
+[ext_resource type="Texture2D" uid="uid://6o3pqlfts04b" path="res://Assets/Art/Placeholders/colorPicker.tres" id="3_dvbdh"]
+[ext_resource type="Texture2D" uid="uid://dntgf5rf3061t" path="res://Assets/Art/Placeholders/colorpicker.png" id="4_e2133"]
+[ext_resource type="Script" uid="uid://di17x7av0vcfc" path="res://Assets/Scripts/Pantalla Customizacion/color_button.gd" id="4_w2nye"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_fg4av"]
 
@@ -117,6 +120,62 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_76048")
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w2nye"]
+load_path = "res://.godot/imported/colorpicker.png-b509e4bbda8f5bae7cd79320567a7cee.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sscre"]
+atlas = SubResource("CompressedTexture2D_w2nye")
+region = Rect2(120, 16, 80, 80)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n0gww"]
+load_path = "res://.godot/imported/colorpicker.png-b509e4bbda8f5bae7cd79320567a7cee.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tego"]
+atlas = SubResource("CompressedTexture2D_n0gww")
+region = Rect2(224, 16, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsofc"]
+atlas = ExtResource("4_e2133")
+region = Rect2(328, 16, 80, 80)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rnvy0"]
+load_path = "res://.godot/imported/colorpicker.png-b509e4bbda8f5bae7cd79320567a7cee.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nr0e1"]
+atlas = SubResource("CompressedTexture2D_rnvy0")
+region = Rect2(440, 16, 80, 80)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sm1nl"]
+load_path = "res://.godot/imported/colorpicker.png-b509e4bbda8f5bae7cd79320567a7cee.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3u2et"]
+atlas = SubResource("CompressedTexture2D_sm1nl")
+region = Rect2(536, 16, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dcm3"]
+atlas = SubResource("CompressedTexture2D_rnvy0")
+region = Rect2(16, 128, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fukrr"]
+atlas = SubResource("CompressedTexture2D_rnvy0")
+region = Rect2(120, 128, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aohf0"]
+atlas = SubResource("CompressedTexture2D_rnvy0")
+region = Rect2(224, 128, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2ddx"]
+atlas = SubResource("CompressedTexture2D_rnvy0")
+region = Rect2(328, 128, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qd2m"]
+atlas = SubResource("CompressedTexture2D_rnvy0")
+region = Rect2(432, 128, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4uqch"]
+atlas = SubResource("CompressedTexture2D_rnvy0")
+region = Rect2(536, 128, 80, 80)
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_k6g3i"]
 
 [sub_resource type="Sky" id="Sky_hoe8y"]
@@ -130,8 +189,9 @@ ambient_light_source = 2
 ambient_light_color = Color(0.83, 0.83, 0.83, 1)
 reflected_light_source = 1
 
-[node name="Customizacion_Scene" type="Node3D" unique_id=1262336475]
+[node name="Customizacion_Scene" type="Node3D" unique_id=1262336475 node_paths=PackedStringArray("players")]
 script = ExtResource("1_qjfec")
+players = [NodePath("Players/Learling_P1/Pawn_002"), NodePath("Players/Learling_P2/Pawn_002"), NodePath("Players/Learling_P3/Pawn_002"), NodePath("Players/Learling_P4/Pawn_002")]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1848006159]
 transform = Transform3D(1, 0, 0, 0, -0.015891641, -0.9998737, 0, 0.9998737, -0.015891641, 0, 0, -0.42790687)
@@ -178,7 +238,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GridContainer" type="GridContainer" parent="CanvasLayer/UI" unique_id=210725311]
+[node name="Botones color" type="GridContainer" parent="CanvasLayer/UI" unique_id=210725311]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -196,95 +256,133 @@ theme_override_constants/h_separation = 11
 theme_override_constants/v_separation = 8
 columns = 6
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=1457011366]
+[node name="ColorRect" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=513774368]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 focus_behavior_recursive = 2
-color = Color(0.94509804, 0.019607844, 0.10980392, 1)
+texture_normal = ExtResource("3_dvbdh")
+script = ExtResource("4_w2nye")
+color = Color(0.8235294, 0.11372549, 0.08627451, 1)
 
-[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=1672867682]
+[node name="ColorRect2" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=1692746693]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(1, 0.4, 0, 1)
+texture_normal = SubResource("AtlasTexture_sscre")
+script = ExtResource("4_w2nye")
+color = Color(1, 0.43137255, 0.105882354, 1)
 
-[node name="ColorRect3" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=1689061856]
+[node name="ColorRect3" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=1263290253]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(1, 0.8627451, 0.2, 1)
+texture_normal = SubResource("AtlasTexture_1tego")
+script = ExtResource("4_w2nye")
+color = Color(1, 0.8509804, 0.1254902, 1)
 
-[node name="ColorRect9" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=399378432]
+[node name="ColorRect9" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=1857080289]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.3019608, 0.8352941, 0.14901961, 1)
+texture_normal = SubResource("AtlasTexture_fsofc")
+script = ExtResource("4_w2nye")
+color = Color(0.47058824, 0.8235294, 0.1254902, 1)
 
-[node name="ColorRect11" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=394361972]
+[node name="ColorRect11" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=215994585]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0, 0.48235294, 0.25882354, 1)
+texture_normal = SubResource("AtlasTexture_nr0e1")
+script = ExtResource("4_w2nye")
+color = Color(0.003921569, 0.46666667, 0.18431373, 1)
 
-[node name="ColorRect5" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=1232062624]
+[node name="ColorRect5" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=2069986494]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.24399999, 0.2562, 0.61, 1)
+texture_normal = SubResource("AtlasTexture_3u2et")
+script = ExtResource("4_w2nye")
+color = Color(0.043137256, 0.28235295, 0.70980394, 1)
 
-[node name="ColorRect4" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=842879678]
+[node name="ColorRect4" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=1301600050]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.10980392, 0.77254903, 0.95686275, 1)
+texture_normal = SubResource("AtlasTexture_6dcm3")
+script = ExtResource("4_w2nye")
+color = Color(0.24313726, 0.6627451, 0.8784314, 1)
 
-[node name="ColorRect6" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=1512952849]
+[node name="ColorRect6" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=984259627]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.96, 0.51839995, 0.7023999, 1)
+texture_normal = SubResource("AtlasTexture_fukrr")
+script = ExtResource("4_w2nye")
+color = Color(0.9607843, 0.34901962, 0.49411765, 1)
 
-[node name="ColorRect12" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=1132715058]
+[node name="ColorRect12" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=919826013]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.89, 0.11569999, 0.47704, 1)
+texture_normal = SubResource("AtlasTexture_aohf0")
+script = ExtResource("4_w2nye")
+color = Color(0.45490196, 0.15686275, 0.6862745, 1)
 
-[node name="ColorRect7" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=1634236170]
+[node name="ColorRect7" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=150654035]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.6966628, 0.32134673, 0.79689246, 1)
+texture_normal = SubResource("AtlasTexture_d2ddx")
+script = ExtResource("4_w2nye")
+color = Color(0.28627452, 0.21568628, 0.09803922, 1)
 
-[node name="ColorRect8" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=1266610632]
+[node name="ColorRect8" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=900887106]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.57, 0.3686, 0.26790002, 1)
+texture_normal = SubResource("AtlasTexture_1qd2m")
+script = ExtResource("4_w2nye")
+color = Color(0.8784314, 0.8784314, 0.8784314, 1)
 
-[node name="ColorRect10" type="ColorRect" parent="CanvasLayer/UI/GridContainer" unique_id=156786445]
+[node name="ColorRect10" type="TextureButton" parent="CanvasLayer/UI/Botones color" unique_id=55716011]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.90186185, 0.9018618, 0.9018621, 1)
+texture_normal = SubResource("AtlasTexture_4uqch")
+script = ExtResource("4_w2nye")
+color = Color(0.09411765, 0.09803922, 0.08627451, 1)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1437102740]
 environment = SubResource("Environment_qjfec")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1623872576]
+
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect" to="." method="change_player_color"]
+[connection signal="pressed" from="CanvasLayer/UI/Botones color/ColorRect" to="CanvasLayer/UI/Botones color/ColorRect" method="select_color"]
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect2" to="." method="change_player_color"]
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect3" to="." method="change_player_color"]
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect9" to="." method="change_player_color"]
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect11" to="." method="change_player_color"]
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect5" to="." method="change_player_color"]
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect4" to="." method="change_player_color"]
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect6" to="." method="change_player_color"]
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect12" to="." method="change_player_color"]
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect7" to="." method="change_player_color"]
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect8" to="." method="change_player_color"]
+[connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect10" to="." method="change_player_color"]
 
 [editable path="Players/Learling_P1"]
 [editable path="Players/Learling_P2"]
