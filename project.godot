@@ -72,6 +72,58 @@ MANDO1_Arriba={
 "events": [Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":-1,"axis":1,"axis_value":-1.0,"script":null)
 ]
 }
+MANDO2_Derecha={
+"deadzone": 0.7000000000000001,
+"events": [Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":1,"axis":0,"axis_value":1.0,"script":null)
+]
+}
+MANDO2_Izquierda={
+"deadzone": 0.7000000000000001,
+"events": [Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":1,"axis":0,"axis_value":-1.0,"script":null)
+]
+}
+MANDO2_Abajo={
+"deadzone": 0.7000000000000001,
+"events": [Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":1,"axis":1,"axis_value":1.0,"script":null)
+]
+}
+MANDO2_Arriba={
+"deadzone": 0.7000000000000001,
+"events": [Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":1,"axis":1,"axis_value":-1.0,"script":null)
+]
+}
+MANDO3_Derecha={
+"deadzone": 0.7000000000000001,
+"events": []
+}
+MANDO3_Izquierda={
+"deadzone": 0.7000000000000001,
+"events": []
+}
+MANDO3_Arriba={
+"deadzone": 0.7000000000000001,
+"events": []
+}
+MANDO3_Abajo={
+"deadzone": 0.7000000000000001,
+"events": []
+}
+MANDO4_Derecha={
+"deadzone": 0.7000000000000001,
+"events": []
+}
+MANDO4_Izquierda={
+"deadzone": 0.7000000000000001,
+"events": []
+}
+MANDO4_Arriba={
+"deadzone": 0.7000000000000001,
+"events": []
+}
+MANDO4_Abajo={
+"deadzone": 0.7000000000000001,
+"events": []
+}
 
 [physics]
 

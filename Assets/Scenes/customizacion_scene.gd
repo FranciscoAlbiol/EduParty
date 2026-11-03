@@ -12,22 +12,28 @@ var p1_color : ColorButton
 var p1_index_x : int = 0
 var p1_index_y : int = 0
 
+var p1_locked = false
+
 # Player 2 (Row 0, Col 1)
 var p2_color : ColorButton
 var p2_index_x : int = 1
 var p2_index_y : int = 0
+
+var p2_locked = true
 
 # Player 3 (Row 1, Col 0)
 var p3_color : ColorButton
 var p3_index_x : int = 0
 var p3_index_y : int = 1
 
+var p3_locked = false
+
 # Player 4 (Row 1, Col 1)
 var p4_color : ColorButton
 var p4_index_x : int = 1
 var p4_index_y : int = 1
 
-
+var p4_locked = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -46,30 +52,60 @@ func _process(delta: float) -> void:
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
-	var moved = false
+	handle_player_input(0, "MANDO1", p1_index_x, p1_index_y)
+	handle_player_input(1, "MANDO2", p2_index_x, p2_index_y)
+	handle_player_input(2, "MANDO3", p3_index_x, p3_index_y)
+	handle_player_input(3, "MANDO4", p4_index_x, p4_index_y)
 
-	if Input.is_action_just_pressed("MANDO1_Derecha"):
-		p1_index_x += 1
+func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: int) -> void:
+	var moved = false
+	
+	match player_id:
+		0:
+			if p1_locked: return
+		1:
+			if p2_locked: return
+		2:
+			if p3_locked: return
+		3:
+			if p4_locked: return
+
+	if Input.is_action_just_pressed(prefix + "_Derecha"):
+		grid_x += 1
 		moved = true
-	elif Input.is_action_just_pressed("MANDO1_Izquierda"):
-		p1_index_x -= 1
+	elif Input.is_action_just_pressed(prefix + "_Izquierda"):
+		grid_x -= 1
 		moved = true
-	elif Input.is_action_just_pressed("MANDO1_Arriba"):
-		p1_index_y -= 1
+	elif Input.is_action_just_pressed(prefix + "_Arriba"):
+		grid_y -= 1
 		moved = true
-	elif Input.is_action_just_pressed("MANDO1_Abajo"):
-		p1_index_y += 1
+	elif Input.is_action_just_pressed(prefix + "_Abajo"):
+		grid_y += 1
 		moved = true
 
 	if moved:
-		# 1. Keep the player inside the grid bounds (0 to columns-1 and 0 to rows-1)
-		p1_index_x = clamp(p1_index_x, 0, columns - 1)
-		p1_index_y = clamp(p1_index_y, 0, rows - 1)
+		grid_x = clamp(grid_x, 0, columns - 1)
+		grid_y = clamp(grid_y, 0, rows - 1)
 
-	var index = p1_index_y * columns + p1_index_x
+	# Save back to your specific variables
+	match player_id:
+		0:
+			p1_index_x = grid_x
+			p1_index_y = grid_y
+		1:
+			p2_index_x = grid_x
+			p2_index_y = grid_y
+		2:
+			p3_index_x = grid_x
+			p3_index_y = grid_y
+		3:
+			p4_index_x = grid_x
+			p4_index_y = grid_y
+
+	var index = grid_y * columns + grid_x
 	if index >= 0 and index < color_buttons.size():
-		p1_color = color_buttons[index]
-		change_player_color(0, p1_color.color)
+		var selected_color = color_buttons[index]
+		change_player_color(player_id, selected_color.color)
 	
 
 
