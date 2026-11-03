@@ -10,6 +10,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_pressed("DEBUG_input_1"):
 		print("mando 1")
-	
+	1
 	if Input.is_action_pressed("DEBUG_input_2"):
 		print("mando 2")
