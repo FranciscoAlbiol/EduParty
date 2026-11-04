@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dwux8qovwmjur"]
+
+[ext_resource type="Script" uid="uid://gy4tpwlsr3om" path="res://Assets/Scripts/MinijuegoFracciones/HUDFracciones.gd" id="1_weqsk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_weqsk"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_va18v"]
+color = Color(1, 1, 1, 1)
+grow_begin = -20.0
+grow_end = -20.0
+thickness = 3
+
+[node name="HudFracciones" type="CanvasLayer" unique_id=1966259063]
+script = ExtResource("1_weqsk")
+metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1267704973]
+custom_minimum_size = Vector2(100, 120)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_weqsk")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1096375716]
+layout_mode = 2
+
+[node name="LabelNumerador" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1035824699]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=1835825583]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_va18v")
+
+[node name="LabelDenominador" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1802194903]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
