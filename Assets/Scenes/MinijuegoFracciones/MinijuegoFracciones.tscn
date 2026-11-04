@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d1gqu8lvpxbhi"]
+
+[ext_resource type="Script" uid="uid://bct2qmkugbheo" path="res://Assets/Scripts/MinijuegoFracciones/MinijuegoFracciones.gd" id="1_362n5"]
+[ext_resource type="Script" uid="uid://cf551q3u4wg7l" path="res://Assets/Scripts/MinijuegoFracciones/FraccionManager.gd" id="1_q4mjs"]
+[ext_resource type="PackedScene" uid="uid://dwux8qovwmjur" path="res://Assets/Scenes/MinijuegoFracciones/HUDFracciones.tscn" id="3_qrku0"]
+
+[node name="MinijuegoFracciones" type="Node2D" unique_id=1945011361]
+script = ExtResource("1_362n5")
+
+[node name="FraccionManager" type="Node" parent="." unique_id=2093196676]
+script = ExtResource("1_q4mjs")
+
+[node name="HudFracciones" parent="." unique_id=196385560 instance=ExtResource("3_qrku0")]

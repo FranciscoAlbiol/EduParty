@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddb2kmhjjwmx2"
-path="res://.godot/imported/SistemaSolar.PNG-6ddc19a7b8bcdd4d49bca7d8ae2671a3.ctex"
+uid="uid://bqq2vko34maid"
+path="res://.godot/imported/Garra.png-0427b01e0b3983f544e9141e4e6f90e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/MinijuegoPlanetas/SistemaSolar.PNG"
-dest_files=["res://.godot/imported/SistemaSolar.PNG-6ddc19a7b8bcdd4d49bca7d8ae2671a3.ctex"]
+source_file="res://Assets/Art/MinijuegoPlanetas/Garra.png"
+dest_files=["res://.godot/imported/Garra.png-0427b01e0b3983f544e9141e4e6f90e4.ctex"]
 
 [params]
 

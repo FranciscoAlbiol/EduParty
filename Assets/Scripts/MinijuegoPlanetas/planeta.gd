@@ -8,4 +8,4 @@ func configurar(nombre: String, id: int, textura: Texture2D):
 	nombre_planeta = nombre
 	id_correcto = id
 	sprite.texture = textura
-	sprite.scale = Vector2(1.0 / 4.0, 1.0 / 4.0)
+	sprite.scale = Vector2(1.0 / 5.0, 1.0 / 5.0)

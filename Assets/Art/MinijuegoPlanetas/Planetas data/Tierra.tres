@@ -1,12 +1,10 @@
 [gd_resource type="Resource" script_class="Planeta_data" format=3 uid="uid://bgobwdy5xa25r"]
 
 [ext_resource type="Script" uid="uid://toqhbwv314no" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/planeta_data.gd" id="1_fy6au"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3yvcy"]
-load_path = "res://.godot/imported/SistemaSolar.PNG-6ddc19a7b8bcdd4d49bca7d8ae2671a3.ctex"
+[ext_resource type="Texture2D" uid="uid://dq4l23bh6cgs" path="res://Assets/Art/MinijuegoPlanetas/SistemaSolarComprimido.png" id="2_2jm1u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wh2xy"]
-atlas = SubResource("CompressedTexture2D_3yvcy")
+atlas = ExtResource("2_2jm1u")
 region = Rect2(4246, 2611, 906, 904)
 
 [resource]
