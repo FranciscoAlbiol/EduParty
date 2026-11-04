@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://6o3pqlfts04b"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rnvy0"]
+load_path = "res://.godot/imported/colorpicker.png-b509e4bbda8f5bae7cd79320567a7cee.ctex"
+
+[resource]
+atlas = SubResource("CompressedTexture2D_rnvy0")
+region = Rect2(16, 16, 80, 80)
