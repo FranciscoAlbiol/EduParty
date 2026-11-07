@@ -2,7 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bct2qmkugbheo" path="res://Assets/Scripts/MinijuegoFracciones/MinijuegoFracciones.gd" id="1_362n5"]
 [ext_resource type="Script" uid="uid://cf551q3u4wg7l" path="res://Assets/Scripts/MinijuegoFracciones/FraccionManager.gd" id="1_q4mjs"]
+[ext_resource type="Script" uid="uid://c7yfkdavjcy5e" path="res://Assets/Scripts/MinijuegoFracciones/MecanicaCortes.gd" id="3_361fe"]
 [ext_resource type="PackedScene" uid="uid://dwux8qovwmjur" path="res://Assets/Scenes/MinijuegoFracciones/HUDFracciones.tscn" id="3_qrku0"]
+[ext_resource type="Script" uid="uid://ylejgjj11wc4" path="res://Assets/Scripts/MinijuegoFracciones/VistaPieza2D.gd" id="4_by8qh"]
+[ext_resource type="Texture2D" uid="uid://cmdhuti4wqy7t" path="res://Assets/Art/MinijuegoFracciones/Mesa.png" id="5_bbuum"]
+[ext_resource type="Texture2D" uid="uid://dijxouixel3x4" path="res://Assets/Art/MinijuegoFracciones/Plato.png" id="6_kkl03"]
+[ext_resource type="Texture2D" uid="uid://befuxpkp7hvqd" path="res://Assets/Art/MinijuegoFracciones/Pizza-recortada.png" id="6_w2c6y"]
+[ext_resource type="Texture2D" uid="uid://bxp5spct4t1ea" path="res://Assets/Art/MinijuegoFracciones/Pizza.png" id="7_jgdd4"]
 
 [node name="MinijuegoFracciones" type="Node2D" unique_id=1945011361]
 script = ExtResource("1_362n5")
@@ -10,4 +16,37 @@ script = ExtResource("1_362n5")
 [node name="FraccionManager" type="Node" parent="." unique_id=2093196676]
 script = ExtResource("1_q4mjs")
 
+[node name="MecanicaCortes" type="Node" parent="." unique_id=1918262034]
+script = ExtResource("3_361fe")
+
+[node name="VistaPieza2D" type="Node2D" parent="." unique_id=1538832752 node_paths=PackedStringArray("sprite_referencia")]
+z_index = 2
+position = Vector2(576, 324)
+script = ExtResource("4_by8qh")
+textura_alimento = ExtResource("6_w2c6y")
+sprite_referencia = NodePath("AlimentoReferencia")
+
+[node name="AlimentoReferencia" type="Sprite2D" parent="VistaPieza2D" unique_id=2086642003]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_w2c6y")
+
 [node name="HudFracciones" parent="." unique_id=196385560 instance=ExtResource("3_qrku0")]
+
+[node name="Mesa" type="Sprite2D" parent="." unique_id=1531496573]
+position = Vector2(575.1114, 323.62497)
+scale = Vector2(0.36957148, 0.36957145)
+texture = ExtResource("5_bbuum")
+
+[node name="Plato" type="Sprite2D" parent="." unique_id=1729757959]
+position = Vector2(175, 175)
+scale = Vector2(0.21435158, 0.21435158)
+texture = ExtResource("6_kkl03")
+
+[node name="Pizza" type="Sprite2D" parent="." unique_id=513928696]
+visible = false
+scale = Vector2(0.3192993, 0.3192993)
+texture = ExtResource("7_jgdd4")
+
+[node name="PlatoReferencia" type="Marker2D" parent="." unique_id=344214761]
+position = Vector2(175, 175)
