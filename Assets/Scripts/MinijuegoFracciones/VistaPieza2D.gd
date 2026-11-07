@@ -10,8 +10,10 @@ signal entrada_inicial_completada
 @export var separacion_pixeles: float = 12.0
 
 var trozos_actuales: Array[Polygon2D] = []
+
 var tween_animacion: Tween
 var tween_transicion: Tween
+
 var total_porciones_previo: int = -1
 
 @onready var posicion_centro: Vector2 = position
@@ -31,7 +33,48 @@ func _ready() -> void:
 
 
 # --------------------------------------------------
-# SIGUIENTE FRACCIÓN
+# FASE 1: ENTREGA AL PLATO
+# --------------------------------------------------
+
+func animar_entrega(
+	plato: Plato2D,
+	cantidad_seleccionada: int,
+	on_completado: Callable = Callable()
+) -> void:
+
+	if tween_animacion and tween_animacion.is_running():
+		tween_animacion.kill()
+
+	var cantidad: int = mini(
+		cantidad_seleccionada,
+		trozos_actuales.size()
+	)
+
+	var trozos_entregados: Array[Polygon2D] = []
+
+	# Seleccionar los trozos que se van a entregar
+	for i in range(cantidad):
+
+		var trozo: Polygon2D = trozos_actuales[i]
+
+		trozos_entregados.append(trozo)
+
+	# Retirarlos de la lista del alimento principal
+	for trozo in trozos_entregados:
+		trozos_actuales.erase(trozo)
+
+	# Enviarlos al plato
+	plato.recibir_trozos(
+		trozos_entregados,
+		func():
+
+			if on_completado.is_valid():
+				on_completado.call()
+	)
+
+
+# --------------------------------------------------
+# FASE 2: DESCARTE Y SIGUIENTE FRACCIÓN
 # --------------------------------------------------
 
 func animar_siguiente_fraccion(
@@ -53,7 +96,7 @@ func animar_siguiente_fraccion(
 
 	tween_transicion = create_tween()
 
-	# La pieza actual sale por la izquierda
+	# Los trozos restantes salen hacia la izquierda
 	tween_transicion.tween_property(
 		self,
 		"position:x",
@@ -61,23 +104,31 @@ func animar_siguiente_fraccion(
 		0.4
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 
-	# La pieza anterior ya ha desaparecido
+	# La pieza anterior ya está fuera de pantalla
 	tween_transicion.tween_callback(func():
+
+		# Eliminar los trozos restantes
+		for trozo in trozos_actuales:
+			trozo.queue_free()
+
+		trozos_actuales.clear()
 
 		total_porciones_previo = -1
 
+		# Colocar la vista a la derecha
 		position = Vector2(
 			posicion_centro.x + ancho_pantalla,
 			posicion_centro.y
 		)
 
+		# Generar la siguiente fracción
 		if on_oculto_callback.is_valid():
 			on_oculto_callback.call()
 		else:
 			actualizar_vista(0, 1)
 	)
 
-	# La nueva pieza entra desde la derecha
+	# Entrada del nuevo alimento
 	tween_transicion.tween_property(
 		self,
 		"position",
@@ -85,7 +136,7 @@ func animar_siguiente_fraccion(
 		0.45
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
-	# La transición ha terminado
+	# Fin de la transición
 	tween_transicion.tween_callback(func():
 
 		if on_completado_callback.is_valid():
@@ -112,7 +163,7 @@ func animar_reinicio(
 
 	tween_transicion = create_tween()
 
-	# La pieza sale hacia abajo
+	# Salida hacia abajo
 	tween_transicion.tween_property(
 		self,
 		"position:y",
@@ -120,7 +171,7 @@ func animar_reinicio(
 		0.3
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 
-	# La pieza anterior ha desaparecido
+	# Reconstrucción
 	tween_transicion.tween_callback(func():
 
 		total_porciones_previo = -1
@@ -136,7 +187,7 @@ func animar_reinicio(
 			actualizar_vista(0, 1)
 	)
 
-	# La pieza reconstruida entra desde arriba
+	# Entrada desde arriba
 	tween_transicion.tween_property(
 		self,
 		"position",
@@ -144,7 +195,6 @@ func animar_reinicio(
 		0.4
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
-	# Reinicio terminado
 	tween_transicion.tween_callback(func():
 
 		if on_completado_callback.is_valid():
@@ -194,13 +244,11 @@ func actualizar_vista(
 
 	total_porciones_previo = total_porciones
 
-	# Escala configurada en el Sprite2D de referencia
 	var escala_deseada := Vector2.ONE
 
 	if sprite_referencia:
 		escala_deseada = sprite_referencia.scale
 
-	# Generar nuevos trozos cuando cambia el denominador
 	if es_nuevo_corte or trozos_actuales.is_empty():
 
 		for trozo in trozos_actuales:
