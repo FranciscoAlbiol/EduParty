@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AlimentoData" format=3 uid="uid://bfoduqrbg0bxf"]
+
+[ext_resource type="Script" uid="uid://bn4ssd7gnk1cf" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/AlimentoData.gd" id="1_f3jfd"]
+[ext_resource type="Texture2D" uid="uid://befuxpkp7hvqd" path="res://Assets/Art/MinijuegoFracciones/Pizza-recortada.png" id="2_8jxhg"]
+
+[resource]
+script = ExtResource("1_f3jfd")
+nombre = "Pizza"
+textura = ExtResource("2_8jxhg")
+metadata/_custom_type_script = "uid://bn4ssd7gnk1cf"

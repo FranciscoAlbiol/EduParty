@@ -2,10 +2,15 @@
 
 [ext_resource type="Script" uid="uid://bct2qmkugbheo" path="res://Assets/Scripts/MinijuegoFracciones/MinijuegoFracciones.gd" id="1_362n5"]
 [ext_resource type="Script" uid="uid://cf551q3u4wg7l" path="res://Assets/Scripts/MinijuegoFracciones/FraccionManager.gd" id="1_q4mjs"]
+[ext_resource type="Resource" uid="uid://dcm8gsx3d3n3r" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/pan.tres" id="2_7t1fx"]
+[ext_resource type="Resource" uid="uid://bfoduqrbg0bxf" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/pizza.tres" id="3_2cjcd"]
 [ext_resource type="Script" uid="uid://c7yfkdavjcy5e" path="res://Assets/Scripts/MinijuegoFracciones/MecanicaCortes.gd" id="3_361fe"]
 [ext_resource type="PackedScene" uid="uid://dwux8qovwmjur" path="res://Assets/Scenes/MinijuegoFracciones/HUDFracciones.tscn" id="3_qrku0"]
 [ext_resource type="Script" uid="uid://ylejgjj11wc4" path="res://Assets/Scripts/MinijuegoFracciones/VistaPieza2D.gd" id="4_by8qh"]
+[ext_resource type="Resource" uid="uid://blo56faghlg8x" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/coca.tres" id="4_e2j4g"]
 [ext_resource type="Texture2D" uid="uid://cmdhuti4wqy7t" path="res://Assets/Art/MinijuegoFracciones/Mesa.png" id="5_bbuum"]
+[ext_resource type="Resource" uid="uid://dlg8md6roie4q" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/tarta.tres" id="5_g02cy"]
+[ext_resource type="Resource" uid="uid://b6y30dvplj6kd" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/chocolate.tres" id="6_6vsln"]
 [ext_resource type="Texture2D" uid="uid://dijxouixel3x4" path="res://Assets/Art/MinijuegoFracciones/Plato.png" id="6_kkl03"]
 [ext_resource type="Texture2D" uid="uid://befuxpkp7hvqd" path="res://Assets/Art/MinijuegoFracciones/Pizza-recortada.png" id="6_w2c6y"]
 [ext_resource type="Texture2D" uid="uid://bxp5spct4t1ea" path="res://Assets/Art/MinijuegoFracciones/Pizza.png" id="7_jgdd4"]
@@ -13,6 +18,11 @@
 
 [node name="MinijuegoFracciones" type="Node2D" unique_id=1945011361]
 script = ExtResource("1_362n5")
+alimento_pan = ExtResource("2_7t1fx")
+alimento_pizza = ExtResource("3_2cjcd")
+alimento_coca = ExtResource("4_e2j4g")
+alimento_tarta = ExtResource("5_g02cy")
+alimento_chocolate = ExtResource("6_6vsln")
 
 [node name="FraccionManager" type="Node" parent="." unique_id=2093196676]
 script = ExtResource("1_q4mjs")
@@ -24,7 +34,6 @@ script = ExtResource("3_361fe")
 z_index = 2
 position = Vector2(576, 370)
 script = ExtResource("4_by8qh")
-textura_alimento = ExtResource("6_w2c6y")
 sprite_referencia = NodePath("AlimentoReferencia")
 
 [node name="AlimentoReferencia" type="Sprite2D" parent="VistaPieza2D" unique_id=2086642003]

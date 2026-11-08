@@ -4,10 +4,12 @@ extends Node2D
 
 signal entrada_inicial_completada
 
-@export var textura_alimento: Texture2D
+@export var alimento_actual: AlimentoData
 @export var sprite_referencia: Sprite2D
-@export var tipo_corte: GeneradorCortes2D.TipoCorte = GeneradorCortes2D.TipoCorte.RODAJA_1D
 @export var separacion_pixeles: float = 12.0
+
+var textura_alimento: Texture2D
+var tipo_corte: GeneradorCortes2D.TipoCorte = GeneradorCortes2D.TipoCorte.RODAJA_1D
 
 var trozos_actuales: Array[Polygon2D] = []
 
@@ -24,14 +26,19 @@ func _ready() -> void:
 	if sprite_referencia:
 		sprite_referencia.visible = false
 
-		if not textura_alimento and sprite_referencia.texture:
-			textura_alimento = sprite_referencia.texture
+func establecer_alimento(alimento: AlimentoData) -> void:
+	if alimento == null:
+		return
 
-	if textura_alimento:
-		actualizar_vista(0, 1)
-		_animar_entrada_desde_derecha()
+	alimento_actual = alimento
+	textura_alimento = alimento.textura
+	tipo_corte = alimento.tipo_corte
 
+	actualizar_vista(0, 1)
+	
+func iniciar_entrada_inicial() -> void:
 
+	_animar_entrada_desde_derecha()
 # --------------------------------------------------
 # FASE 1: ENTREGA AL PLATO
 # --------------------------------------------------
