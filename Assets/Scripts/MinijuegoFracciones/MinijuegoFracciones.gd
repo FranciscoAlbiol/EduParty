@@ -6,10 +6,12 @@ extends Node2D
 @onready var mecanica_cortes: MecanicaCortes = $MecanicaCortes
 @onready var vista_pieza: VistaPieza2D = $VistaPieza2D
 @onready var plato: Plato2D = $Plato
+@onready var cuchillos: Cuchillos = $Cuchillos
 
 var reinicio_en_curso: bool = false
 var transicion_en_curso: bool = true
 var juego_completado: bool = false
+var accion_cuchillo_en_curso: bool = false
 
 # Control de las dos animaciones de la fase 2
 var movimiento_alimento_terminado: bool = false
@@ -87,34 +89,82 @@ func _preparar_alimentos() -> void:
 
 func _process(_delta: float) -> void:
 
-	if reinicio_en_curso or transicion_en_curso:
+	if reinicio_en_curso or transicion_en_curso or accion_cuchillo_en_curso:
 		return
 
 	# Navegación
 	if Input.is_action_just_pressed("MANDO1_Arriba"):
-		mecanica_cortes.cambiar_seleccion(1)
+		_cambiar_seleccion_y_devolver(1)
 
 	elif Input.is_action_just_pressed("MANDO1_Abajo"):
-		mecanica_cortes.cambiar_seleccion(-1)
+		_cambiar_seleccion_y_devolver(-1)
 
 	# Cortes
 	elif Input.is_action_just_pressed("MANDO1_BotonArriba"):
-		mecanica_cortes.aplicar_corte(2)
+		_ejecutar_corte(2)
 
 	elif Input.is_action_just_pressed("MANDO1_BotonIzquierda"):
-		mecanica_cortes.aplicar_corte(3)
+		_ejecutar_corte(3)
 
 	elif Input.is_action_just_pressed("MANDO1_Cancelar"):
-		mecanica_cortes.aplicar_corte(5)
+		_ejecutar_corte(5)
 
 	# Confirmar entrega
 	elif Input.is_action_just_pressed("MANDO1_Confirmar"):
-		mecanica_cortes.confirmar_entrega()
+		_confirmar_entrega_con_cuchillo()
 
 	# Reinicio R2
 	elif Input.is_action_just_pressed("MANDO1_R2"):
-		_reiniciar_pieza()
+		_reiniciar_con_cuchillo()
 
+func _ejecutar_corte(numero: int) -> void:
+
+	if accion_cuchillo_en_curso:
+		return
+
+	accion_cuchillo_en_curso = true
+
+	await cuchillos.mover_a_corte(numero)
+
+	mecanica_cortes.aplicar_corte(numero)
+
+	accion_cuchillo_en_curso = false
+
+
+func _cambiar_seleccion_y_devolver(direccion: int) -> void:
+
+	if accion_cuchillo_en_curso:
+		return
+
+	accion_cuchillo_en_curso = true
+
+	mecanica_cortes.cambiar_seleccion(direccion)
+
+	await cuchillos.devolver_a_mesa()
+
+	accion_cuchillo_en_curso = false
+
+
+func _confirmar_entrega_con_cuchillo() -> void:
+
+	accion_cuchillo_en_curso = true
+
+	await cuchillos.devolver_a_mesa()
+
+	mecanica_cortes.confirmar_entrega()
+
+	accion_cuchillo_en_curso = false
+
+
+func _reiniciar_con_cuchillo() -> void:
+
+	accion_cuchillo_en_curso = true
+
+	await cuchillos.devolver_a_mesa()
+
+	accion_cuchillo_en_curso = false
+
+	_reiniciar_pieza()
 
 # --------------------------------------------------
 # ENTRADA INICIAL
