@@ -8,6 +8,8 @@ signal entrada_inicial_completada
 @export var sprite_referencia: Sprite2D
 @export var separacion_pixeles: float = 12.0
 
+const SEPARACION_SELECCION_CIRCULAR: float = 14.0
+
 var textura_alimento: Texture2D
 var tipo_corte: GeneradorCortes2D.TipoCorte = GeneradorCortes2D.TipoCorte.RODAJA_1D
 
@@ -26,7 +28,9 @@ func _ready() -> void:
 	if sprite_referencia:
 		sprite_referencia.visible = false
 
+
 func establecer_alimento(alimento: AlimentoData) -> void:
+
 	if alimento == null:
 		return
 
@@ -35,10 +39,13 @@ func establecer_alimento(alimento: AlimentoData) -> void:
 	tipo_corte = alimento.tipo_corte
 
 	actualizar_vista(0, 1)
-	
+
+
 func iniciar_entrada_inicial() -> void:
 
 	_animar_entrada_desde_derecha()
+
+
 # --------------------------------------------------
 # FASE 1: ENTREGA AL PLATO
 # --------------------------------------------------
@@ -59,18 +66,14 @@ func animar_entrega(
 
 	var trozos_entregados: Array[Polygon2D] = []
 
-	# Seleccionar los trozos que se van a entregar
 	for i in range(cantidad):
 
 		var trozo: Polygon2D = trozos_actuales[i]
-
 		trozos_entregados.append(trozo)
 
-	# Retirarlos de la lista del alimento principal
 	for trozo in trozos_entregados:
 		trozos_actuales.erase(trozo)
 
-	# Enviarlos al plato
 	plato.recibir_trozos(
 		trozos_entregados,
 		func():
@@ -103,7 +106,6 @@ func animar_siguiente_fraccion(
 
 	tween_transicion = create_tween()
 
-	# Los trozos restantes salen hacia la izquierda
 	tween_transicion.tween_property(
 		self,
 		"position:x",
@@ -111,10 +113,8 @@ func animar_siguiente_fraccion(
 		0.4
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 
-	# La pieza anterior ya está fuera de pantalla
 	tween_transicion.tween_callback(func():
 
-		# Eliminar los trozos restantes
 		for trozo in trozos_actuales:
 			trozo.queue_free()
 
@@ -122,20 +122,17 @@ func animar_siguiente_fraccion(
 
 		total_porciones_previo = -1
 
-		# Colocar la vista a la derecha
 		position = Vector2(
 			posicion_centro.x + ancho_pantalla,
 			posicion_centro.y
 		)
 
-		# Generar la siguiente fracción
 		if on_oculto_callback.is_valid():
 			on_oculto_callback.call()
 		else:
 			actualizar_vista(0, 1)
 	)
 
-	# Entrada del nuevo alimento
 	tween_transicion.tween_property(
 		self,
 		"position",
@@ -143,7 +140,6 @@ func animar_siguiente_fraccion(
 		0.45
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
-	# Fin de la transición
 	tween_transicion.tween_callback(func():
 
 		if on_completado_callback.is_valid():
@@ -170,7 +166,6 @@ func animar_reinicio(
 
 	tween_transicion = create_tween()
 
-	# Salida hacia abajo
 	tween_transicion.tween_property(
 		self,
 		"position:y",
@@ -178,7 +173,6 @@ func animar_reinicio(
 		0.3
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 
-	# Reconstrucción
 	tween_transicion.tween_callback(func():
 
 		total_porciones_previo = -1
@@ -194,7 +188,6 @@ func animar_reinicio(
 			actualizar_vista(0, 1)
 	)
 
-	# Entrada desde arriba
 	tween_transicion.tween_property(
 		self,
 		"position",
@@ -232,6 +225,7 @@ func _animar_entrada_desde_derecha() -> void:
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	tween_transicion.tween_callback(func():
+
 		entrada_inicial_completada.emit()
 	)
 
@@ -256,6 +250,7 @@ func actualizar_vista(
 	if sprite_referencia:
 		escala_deseada = sprite_referencia.scale
 
+	# Generar los trozos cuando cambia el corte
 	if es_nuevo_corte or trozos_actuales.is_empty():
 
 		for trozo in trozos_actuales:
@@ -289,24 +284,74 @@ func actualizar_vista(
 
 		trozo.scale = escala_deseada
 
-		var factor_centrado: float = (
-			float(i) - float(n_trozos - 1) / 2.0
-		)
+		var posicion_destino := Vector2.ZERO
 
-		var pos_x: float = factor_centrado * separacion_pixeles
+		# ------------------------------------------
+		# PIZZA: DESPLAZAMIENTO RADIAL
+		# ------------------------------------------
 
-		var pos_y: float = 0.0
+		if tipo_corte == GeneradorCortes2D.TipoCorte.CIRCULAR:
 
-		if i < porciones_seleccionadas:
-			pos_y = -14.0
-			trozo.modulate = Color(1.2, 1.2, 0.9, 1.0)
+			var direccion: Vector2 = trozo.get_meta(
+				"direccion_radial",
+				Vector2.ZERO
+			)
+
+			# Separación inicial de todas las porciones.
+			var distancia: float = separacion_pixeles
+
+			# Separación adicional de las seleccionadas.
+			if i < porciones_seleccionadas:
+
+				distancia += SEPARACION_SELECCION_CIRCULAR
+
+				trozo.modulate = Color(
+					1.2, 1.2, 0.9, 1.0
+				)
+
+			else:
+
+				trozo.modulate = Color.WHITE
+
+			posicion_destino = direccion * distancia
+
+		# ------------------------------------------
+		# PAN: DESPLAZAMIENTO ORIGINAL
+		# ------------------------------------------
+
 		else:
-			trozo.modulate = Color(1.0, 1.0, 1.0, 1.0)
 
-		var posicion_destino := Vector2(pos_x, pos_y)
+			var factor_centrado: float = (
+				float(i) - float(n_trozos - 1) / 2.0
+			)
 
-		if not es_nuevo_corte:
-			trozo.position.x = pos_x
+			var pos_x: float = (
+				factor_centrado * separacion_pixeles
+			)
+
+			var pos_y: float = 0.0
+
+			if i < porciones_seleccionadas:
+
+				pos_y = -14.0
+
+				trozo.modulate = Color(
+					1.2, 1.2, 0.9, 1.0
+				)
+
+			else:
+
+				trozo.modulate = Color.WHITE
+
+			posicion_destino = Vector2(
+				pos_x,
+				pos_y
+			)
+
+		# Al cambiar el corte, la animación comienza
+		# desde el centro de la pieza.
+		if es_nuevo_corte:
+			trozo.position = Vector2.ZERO
 
 		tween_animacion.tween_property(
 			trozo,

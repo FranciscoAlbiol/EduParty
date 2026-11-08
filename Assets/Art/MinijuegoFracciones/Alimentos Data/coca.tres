@@ -7,4 +7,5 @@
 script = ExtResource("1_fvgy3")
 nombre = "Coca"
 textura = ExtResource("2_w6s4r")
+tipo_corte = 2
 metadata/_custom_type_script = "uid://bn4ssd7gnk1cf"
