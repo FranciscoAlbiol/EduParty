@@ -9,6 +9,8 @@ signal entrada_inicial_completada
 @export var separacion_pixeles: float = 12.0
 
 const SEPARACION_SELECCION_CIRCULAR: float = 14.0
+const SEPARACION_SELECCION_REJILLA: float = 14.0
+
 
 var textura_alimento: Texture2D
 var tipo_corte: GeneradorCortes2D.TipoCorte = GeneradorCortes2D.TipoCorte.RODAJA_1D
@@ -19,6 +21,11 @@ var tween_animacion: Tween
 var tween_transicion: Tween
 
 var total_porciones_previo: int = -1
+
+# Distribución de los cortes de rejilla.
+var grid_columns: int = 1
+var grid_rows: int = 1
+var siguiente_corte_vertical: bool = true
 
 @onready var posicion_centro: Vector2 = position
 
@@ -38,12 +45,48 @@ func establecer_alimento(alimento: AlimentoData) -> void:
 	textura_alimento = alimento.textura
 	tipo_corte = alimento.tipo_corte
 
+	_reiniciar_distribucion_rejilla()
+	total_porciones_previo = -1
+
 	actualizar_vista(0, 1)
 
 
-func iniciar_entrada_inicial() -> void:
+func _reiniciar_distribucion_rejilla() -> void:
 
-	_animar_entrada_desde_derecha()
+	grid_columns = 1
+	grid_rows = 1
+	siguiente_corte_vertical = true
+
+
+func _actualizar_distribucion_rejilla(
+	total_porciones: int
+) -> void:
+
+	if tipo_corte != GeneradorCortes2D.TipoCorte.REJILLA_2D:
+		return
+
+	# Una pieza nueva o un reinicio.
+	if total_porciones_previo <= 0 or total_porciones <= 1:
+		_reiniciar_distribucion_rejilla()
+		return
+
+	# Calculamos el multiplicador de esta operación.
+	if total_porciones_previo > 0:
+
+		var factor: int = int(
+			total_porciones / total_porciones_previo
+		)
+
+		if factor <= 1:
+			return
+
+		if siguiente_corte_vertical:
+			grid_columns *= factor
+		else:
+			grid_rows *= factor
+
+		# La siguiente operación tendrá otra orientación.
+		siguiente_corte_vertical = not siguiente_corte_vertical
 
 
 # --------------------------------------------------
@@ -77,7 +120,6 @@ func animar_entrega(
 	plato.recibir_trozos(
 		trozos_entregados,
 		func():
-
 			if on_completado.is_valid():
 				on_completado.call()
 	)
@@ -121,6 +163,7 @@ func animar_siguiente_fraccion(
 		trozos_actuales.clear()
 
 		total_porciones_previo = -1
+		_reiniciar_distribucion_rejilla()
 
 		position = Vector2(
 			posicion_centro.x + ancho_pantalla,
@@ -148,7 +191,7 @@ func animar_siguiente_fraccion(
 
 
 # --------------------------------------------------
-# REINICIO R2
+# REINICIO
 # --------------------------------------------------
 
 func animar_reinicio(
@@ -176,6 +219,7 @@ func animar_reinicio(
 	tween_transicion.tween_callback(func():
 
 		total_porciones_previo = -1
+		_reiniciar_distribucion_rejilla()
 
 		position = Vector2(
 			posicion_centro.x,
@@ -225,9 +269,13 @@ func _animar_entrada_desde_derecha() -> void:
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	tween_transicion.tween_callback(func():
-
 		entrada_inicial_completada.emit()
 	)
+
+
+func iniciar_entrada_inicial() -> void:
+
+	_animar_entrada_desde_derecha()
 
 
 # --------------------------------------------------
@@ -243,6 +291,9 @@ func actualizar_vista(
 		total_porciones != total_porciones_previo
 	)
 
+	if es_nuevo_corte:
+		_actualizar_distribucion_rejilla(total_porciones)
+
 	total_porciones_previo = total_porciones
 
 	var escala_deseada := Vector2.ONE
@@ -250,7 +301,6 @@ func actualizar_vista(
 	if sprite_referencia:
 		escala_deseada = sprite_referencia.scale
 
-	# Generar los trozos cuando cambia el corte
 	if es_nuevo_corte or trozos_actuales.is_empty():
 
 		for trozo in trozos_actuales:
@@ -261,7 +311,9 @@ func actualizar_vista(
 		trozos_actuales = GeneradorCortes2D.generar_trozos(
 			textura_alimento,
 			total_porciones,
-			tipo_corte
+			tipo_corte,
+			grid_columns,
+			grid_rows
 		)
 
 		for trozo in trozos_actuales:
@@ -297,13 +349,51 @@ func actualizar_vista(
 				Vector2.ZERO
 			)
 
-			# Separación inicial de todas las porciones.
 			var distancia: float = separacion_pixeles
 
-			# Separación adicional de las seleccionadas.
 			if i < porciones_seleccionadas:
 
 				distancia += SEPARACION_SELECCION_CIRCULAR
+
+				trozo.modulate = Color(1.2, 1.2, 0.9, 1.0)
+
+			else:
+				trozo.modulate = Color.WHITE
+
+			posicion_destino = direccion * distancia
+
+		# ------------------------------------------
+		# COCA Y CHOCOLATE: REJILLA
+		# ------------------------------------------
+
+		elif tipo_corte == GeneradorCortes2D.TipoCorte.REJILLA_2D:
+
+			var direccion: Vector2 = trozo.get_meta(
+				"direccion_rejilla",
+				Vector2.ZERO
+			)
+
+			# Calculamos el tamaño de la celda.
+			var dimension_celda: float = minf(
+				float(textura_alimento.get_width()) / float(grid_columns),
+				float(textura_alimento.get_height()) / float(grid_rows)
+			)
+
+			# Cuanto más pequeña sea la celda,
+			# mayor será la separación.
+			var distancia: float = separacion_pixeles * (
+				128.0 / dimension_celda
+			)
+
+			distancia = clampf(
+				distancia,
+				separacion_pixeles,
+				separacion_pixeles * 3.0
+			)
+
+			if i < porciones_seleccionadas:
+
+				distancia += SEPARACION_SELECCION_REJILLA
 
 				trozo.modulate = Color(
 					1.2, 1.2, 0.9, 1.0
@@ -335,21 +425,13 @@ func actualizar_vista(
 
 				pos_y = -14.0
 
-				trozo.modulate = Color(
-					1.2, 1.2, 0.9, 1.0
-				)
+				trozo.modulate = Color(1.2, 1.2, 0.9, 1.0)
 
 			else:
-
 				trozo.modulate = Color.WHITE
 
-			posicion_destino = Vector2(
-				pos_x,
-				pos_y
-			)
+			posicion_destino = Vector2(pos_x, pos_y)
 
-		# Al cambiar el corte, la animación comienza
-		# desde el centro de la pieza.
 		if es_nuevo_corte:
 			trozo.position = Vector2.ZERO
 

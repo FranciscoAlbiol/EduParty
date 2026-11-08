@@ -8,7 +8,9 @@ enum TipoCorte { RODAJA_1D, REJILLA_2D, CIRCULAR }
 static func generar_trozos(
 	texture: Texture2D,
 	total_porciones: int,
-	tipo: TipoCorte
+	tipo: TipoCorte,
+	grid_columns: int = 1,
+	grid_rows: int = 1
 ) -> Array[Polygon2D]:
 
 	var trozos: Array[Polygon2D] = []
@@ -28,6 +30,15 @@ static func generar_trozos(
 
 	if poligonos_base.is_empty():
 		return trozos
+		
+	if tipo == TipoCorte.REJILLA_2D:
+		return _generar_trozos_rejilla(
+			poligonos_base,
+			texture,
+			rect_usado,
+			grid_columns,
+			grid_rows
+		)
 
 	# CORTE CIRCULAR
 	if tipo == TipoCorte.CIRCULAR:
@@ -279,3 +290,90 @@ static func _crear_nodo_polygon(
 	poli.texture = texture
 
 	return poli
+	
+# --------------------------------------------------
+# GENERACIÓN DE PORCIONES EN REJILLA
+# --------------------------------------------------
+
+static func _generar_trozos_rejilla(
+	poligonos_base: Array[PackedVector2Array],
+	texture: Texture2D,
+	rect: Rect2i,
+	columnas: int,
+	filas: int
+) -> Array[Polygon2D]:
+
+	var trozos: Array[Polygon2D] = []
+
+	columnas = maxi(1, columnas)
+	filas = maxi(1, filas)
+
+	var ancho_celda: float = float(rect.size.x) / float(columnas)
+	var alto_celda: float = float(rect.size.y) / float(filas)
+
+	var centro_textura: Vector2 = texture.get_size() / 2.0
+
+	for fila in range(filas):
+
+		for columna in range(columnas):
+
+			var x0: float = rect.position.x + columna * ancho_celda
+			var y0: float = rect.position.y + fila * alto_celda
+
+			var x1: float = rect.position.x + (columna + 1) * ancho_celda
+			var y1: float = rect.position.y + (fila + 1) * alto_celda
+
+			# Rectángulo que define esta celda.
+			var celda := PackedVector2Array([
+				Vector2(x0, y0),
+				Vector2(x1, y0),
+				Vector2(x1, y1),
+				Vector2(x0, y1)
+			])
+
+			var centro_celda := Vector2(
+				(x0 + x1) / 2.0,
+				(y0 + y1) / 2.0
+			)
+
+			var direccion: Vector2 = (
+				centro_celda - centro_textura
+			).normalized()
+
+			if direccion.is_zero_approx():
+				direccion = Vector2.UP
+
+			# Recortamos cada celda con la silueta
+			# original para respetar la transparencia.
+			for poli_base in poligonos_base:
+
+				var resultado: Array[PackedVector2Array] = (
+					Geometry2D.intersect_polygons(
+						poli_base,
+						celda
+					)
+				)
+
+				for poli_resultante in resultado:
+
+					if poli_resultante.size() < 3:
+						continue
+
+					var trozo: Polygon2D = _crear_nodo_polygon(
+						poli_resultante,
+						texture
+					)
+
+					trozo.set_meta(
+						"direccion_rejilla",
+						direccion
+					)
+
+					trozo.set_meta(
+						"indice_rejilla",
+						fila * columnas + columna
+					)
+
+					trozos.append(trozo)
+
+	return trozos
