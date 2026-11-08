@@ -32,13 +32,12 @@ script = ExtResource("3_361fe")
 
 [node name="VistaPieza2D" type="Node2D" parent="." unique_id=1538832752 node_paths=PackedStringArray("sprite_referencia")]
 z_index = 2
-position = Vector2(576, 370)
+position = Vector2(576, 380)
 script = ExtResource("4_by8qh")
 sprite_referencia = NodePath("AlimentoReferencia")
 
 [node name="AlimentoReferencia" type="Sprite2D" parent="VistaPieza2D" unique_id=2086642003]
-visible = false
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.35, 0.35)
 texture = ExtResource("6_w2c6y")
 
 [node name="HudFracciones" parent="." unique_id=196385560 instance=ExtResource("3_qrku0")]
@@ -49,8 +48,8 @@ scale = Vector2(0.36957148, 0.36957145)
 texture = ExtResource("5_bbuum")
 
 [node name="Plato" type="Sprite2D" parent="." unique_id=1729757959]
-position = Vector2(160, 70)
-scale = Vector2(0.3, 0.3)
+position = Vector2(158, 34.000004)
+scale = Vector2(0.35, 0.35)
 texture = ExtResource("6_kkl03")
 script = ExtResource("9_w2c6y")
 

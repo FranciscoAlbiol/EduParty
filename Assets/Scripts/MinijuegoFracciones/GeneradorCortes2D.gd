@@ -147,9 +147,11 @@ static func _generar_trozos_circulares(
 	)
 
 	# Comenzamos arriba y avanzamos en sentido horario.
-	var angulo_inicial: float = PI 
+	var angulo_inicial: float = -PI / 2.0 
 
-	for i in range(partes):
+	for orden in range(partes):
+		
+		var i: int = (partes - 1 + orden) % partes
 
 		var angulo_inicio: float = (
 			angulo_inicial + TAU * float(i) / float(partes)
@@ -336,13 +338,6 @@ static func _generar_trozos_rejilla(
 				(y0 + y1) / 2.0
 			)
 
-			var direccion: Vector2 = (
-				centro_celda - centro_textura
-			).normalized()
-
-			if direccion.is_zero_approx():
-				direccion = Vector2.UP
-
 			# Recortamos cada celda con la silueta
 			# original para respetar la transparencia.
 			for poli_base in poligonos_base:
@@ -364,15 +359,16 @@ static func _generar_trozos_rejilla(
 						texture
 					)
 
-					trozo.set_meta(
-						"direccion_rejilla",
-						direccion
-					)
+					trozo.set_meta("fila_rejilla", fila)
+					trozo.set_meta("columna_rejilla", columna)
 
 					trozo.set_meta(
-						"indice_rejilla",
-						fila * columnas + columna
+						"centro_celda_local",
+						centro_celda - centro_textura
 					)
+
+					trozo.set_meta("ancho_celda", ancho_celda)
+					trozo.set_meta("alto_celda", alto_celda)
 
 					trozos.append(trozo)
 

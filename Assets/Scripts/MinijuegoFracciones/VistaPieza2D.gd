@@ -368,42 +368,64 @@ func actualizar_vista(
 
 		elif tipo_corte == GeneradorCortes2D.TipoCorte.REJILLA_2D:
 
-			var direccion: Vector2 = trozo.get_meta(
-				"direccion_rejilla",
+			var fila: int = int(
+				trozo.get_meta("fila_rejilla", 0)
+			)
+
+			var columna: int = int(
+				trozo.get_meta("columna_rejilla", 0)
+			)
+
+			var centro_original: Vector2 = trozo.get_meta(
+				"centro_celda_local",
 				Vector2.ZERO
 			)
 
-			# Calculamos el tamaño de la celda.
-			var dimension_celda: float = minf(
-				float(textura_alimento.get_width()) / float(grid_columns),
-				float(textura_alimento.get_height()) / float(grid_rows)
+			var ancho_celda: float = float(
+				trozo.get_meta("ancho_celda", 0.0)
 			)
 
-			# Cuanto más pequeña sea la celda,
-			# mayor será la separación.
-			var distancia: float = separacion_pixeles * (
-				128.0 / dimension_celda
+			var alto_celda: float = float(
+				trozo.get_meta("alto_celda", 0.0)
 			)
 
-			distancia = clampf(
-				distancia,
-				separacion_pixeles,
-				separacion_pixeles * 3.0
+			# Separación entre centros de las celdas.
+			var paso_x: float = (
+				ancho_celda * escala_deseada.x
+				+ separacion_pixeles
 			)
+
+			var paso_y: float = (
+				alto_celda * escala_deseada.y
+				+ separacion_pixeles
+			)
+
+			# Posición de cada celda en la cuadrícula.
+			var centro_destino := Vector2(
+				(
+					float(columna)
+					- float(grid_columns - 1) / 2.0
+				) * paso_x,
+
+				(
+					float(fila)
+					- float(grid_rows - 1) / 2.0
+				) * paso_y
+			)
+
+			# Corregimos su posición original.
+			posicion_destino = (
+				centro_destino
+				- centro_original * escala_deseada
+			)
+
 
 			if i < porciones_seleccionadas:
-
-				distancia += SEPARACION_SELECCION_REJILLA
-
-				trozo.modulate = Color(
-					1.2, 1.2, 0.9, 1.0
-				)
-
+				posicion_destino.y -= SEPARACION_SELECCION_REJILLA
+				trozo.modulate = Color(1.2, 1.2, 0.9, 1.0)
 			else:
-
 				trozo.modulate = Color.WHITE
 
-			posicion_destino = direccion * distancia
 
 		# ------------------------------------------
 		# PAN: DESPLAZAMIENTO ORIGINAL
