@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bpdr67jw36004"]
+
+[ext_resource type="Script" uid="uid://bydel6v1p87t4" path="res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_planetas_4j.gd" id="1_ea0ec"]
+[ext_resource type="PackedScene" uid="uid://duj2x4a2dg3ch" path="res://Assets/Scenes/MinijuegoPlanetas/MiniuegoPlanetas.tscn" id="1_tupvj"]
+[ext_resource type="PackedScene" uid="uid://dn8smkbpb4ien" path="res://Assets/Prefabs/ui_minigames_general.tscn" id="3_sbya3"]
+
+[node name="MinijuegoPlanetas 4J" type="Node2D" unique_id=542503473]
+script = ExtResource("1_ea0ec")
+
+[node name="MiniuegoPlanetas P1" parent="." unique_id=1545666963 instance=ExtResource("1_tupvj")]
+position = Vector2(2, -26)
+scale = Vector2(0.5, 0.5)
+
+[node name="MiniuegoPlanetas P2" parent="." unique_id=433896657 instance=ExtResource("1_tupvj")]
+position = Vector2(598, -26)
+scale = Vector2(0.5, 0.5)
+player = 2
+
+[node name="MiniuegoPlanetas P3" parent="." unique_id=1928099978 instance=ExtResource("1_tupvj")]
+position = Vector2(2, 324)
+scale = Vector2(0.5, 0.5)
+player = 3
+
+[node name="MiniuegoPlanetas P4" parent="." unique_id=978660610 instance=ExtResource("1_tupvj")]
+position = Vector2(600, 322)
+scale = Vector2(0.5, 0.5)
+player = 4
+
+[node name="UI" parent="." unique_id=416768749 instance=ExtResource("3_sbya3")]

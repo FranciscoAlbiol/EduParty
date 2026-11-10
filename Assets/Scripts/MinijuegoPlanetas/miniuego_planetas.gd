@@ -1,4 +1,5 @@
 extends Node2D
+class_name Minijuego_Planetas
 
 signal minigame_ended
 
@@ -7,6 +8,7 @@ const TOTAL_SLOTS = 8
 
 
 @export var planet_data : Array[Planeta_data] = []
+@export var player : int = 1
 
 var escena_planeta = preload("res://Assets/Scenes/MinijuegoPlanetas/planeta.tscn")
 
@@ -32,14 +34,14 @@ func _process(_delta):
 	if ocupado:
 		return
 
-	if Input.is_action_just_pressed("mover_derecha"):
+	if Input.is_action_just_pressed("MANDO" + str(player) + "_Derecha"):
 		indice_seleccionado = wrapi(indice_seleccionado + 1, 0, TOTAL_SLOTS)
 		mover_garra_a_slot(indice_seleccionado, true)
-	elif Input.is_action_just_pressed("mover_izquierda"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_Izquierda"):
 		indice_seleccionado = wrapi(indice_seleccionado - 1, 0, TOTAL_SLOTS)
 		mover_garra_a_slot(indice_seleccionado, true)
 
-	if Input.is_action_just_pressed("confirmar"):
+	if Input.is_action_just_pressed("MANDO" + str(player) + "_Confirmar"):
 		ejecutar_bajada_y_subida()
 
 func mover_garra_a_slot(slot_idx: int, animado: bool = true):
