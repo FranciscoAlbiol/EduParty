@@ -13,7 +13,6 @@
 [ext_resource type="Resource" uid="uid://b6y30dvplj6kd" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/chocolate.tres" id="6_6vsln"]
 [ext_resource type="Texture2D" uid="uid://dijxouixel3x4" path="res://Assets/Art/MinijuegoFracciones/Plato.png" id="6_kkl03"]
 [ext_resource type="Texture2D" uid="uid://befuxpkp7hvqd" path="res://Assets/Art/MinijuegoFracciones/Pizza-recortada.png" id="6_w2c6y"]
-[ext_resource type="Texture2D" uid="uid://bxp5spct4t1ea" path="res://Assets/Art/MinijuegoFracciones/Pizza.png" id="7_jgdd4"]
 [ext_resource type="Script" uid="uid://dihivs3kiei0o" path="res://Assets/Scripts/MinijuegoFracciones/Plato2D.gd" id="9_w2c6y"]
 [ext_resource type="Texture2D" uid="uid://dvw5grqfb423r" path="res://Assets/Art/MinijuegoFracciones/CuchilloMedio.png" id="16_1c6m5"]
 [ext_resource type="Script" uid="uid://melsa01ynu0h" path="res://Assets/Scripts/MinijuegoFracciones/Cuchillos.gd" id="16_cw8y2"]
@@ -60,7 +59,7 @@ script = ExtResource("9_w2c6y")
 [node name="Pizza" type="Sprite2D" parent="." unique_id=513928696]
 visible = false
 scale = Vector2(0.3192993, 0.3192993)
-texture = ExtResource("7_jgdd4")
+texture = ExtResource("6_w2c6y")
 
 [node name="PlatoReferencia" type="Marker2D" parent="." unique_id=344214761]
 position = Vector2(175, 175)

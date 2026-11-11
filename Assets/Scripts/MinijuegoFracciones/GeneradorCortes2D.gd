@@ -27,6 +27,17 @@ static func generar_trozos(
 	var poligonos_base: Array[PackedVector2Array] = (
 		bitmap.opaque_to_polygons(rect_usado)
 	)
+	
+	print("========== DEBUG BITMAP ==========")
+	print("Polígonos base: ", poligonos_base.size())
+
+	for i in range(poligonos_base.size()):
+		print(
+			"Polígono base ", i,
+			" -> vértices: ",
+			poligonos_base[i].size()
+		)
+	print("================================")
 
 	if poligonos_base.is_empty():
 		return trozos
@@ -314,10 +325,13 @@ static func _generar_trozos_rejilla(
 	var alto_celda: float = float(rect.size.y) / float(filas)
 
 	var centro_textura: Vector2 = texture.get_size() / 2.0
+	#para ver qué falla
+	var total_poligonos_generados: int = 0
 
 	for fila in range(filas):
 
 		for columna in range(columnas):
+			var poligonos_por_celda: int = 0
 
 			var x0: float = rect.position.x + columna * ancho_celda
 			var y0: float = rect.position.y + fila * alto_celda
@@ -361,6 +375,11 @@ static func _generar_trozos_rejilla(
 
 					trozo.set_meta("fila_rejilla", fila)
 					trozo.set_meta("columna_rejilla", columna)
+					
+					trozo.set_meta(
+						"indice_celda",
+						fila * columnas + columna
+					)
 
 					trozo.set_meta(
 						"centro_celda_local",
@@ -369,7 +388,14 @@ static func _generar_trozos_rejilla(
 
 					trozo.set_meta("ancho_celda", ancho_celda)
 					trozo.set_meta("alto_celda", alto_celda)
+					# DEBUG: contar polígonos
+					poligonos_por_celda += 1
+					total_poligonos_generados += 1
 
 					trozos.append(trozo)
-
+	# DEBUG: resumen final
+	print("========== DEBUG REJILLA ==========")
+	print("Celdas lógicas: ", filas * columnas)
+	print("Polígonos generados: ", total_poligonos_generados)
+	print("=================================")
 	return trozos

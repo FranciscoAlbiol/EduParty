@@ -93,6 +93,7 @@ func _actualizar_distribucion_rejilla(
 # FASE 1: ENTREGA AL PLATO
 # --------------------------------------------------
 
+
 func animar_entrega(
 	plato: Plato2D,
 	cantidad_seleccionada: int,
@@ -102,20 +103,50 @@ func animar_entrega(
 	if tween_animacion and tween_animacion.is_running():
 		tween_animacion.kill()
 
-	var cantidad: int = mini(
-		cantidad_seleccionada,
-		trozos_actuales.size()
-	)
-
 	var trozos_entregados: Array[Polygon2D] = []
 
-	for i in range(cantidad):
+	# ------------------------------------------
+	# REJILLA: entregar todas las piezas
+	# pertenecientes a las celdas seleccionadas
+	# ------------------------------------------
 
-		var trozo: Polygon2D = trozos_actuales[i]
-		trozos_entregados.append(trozo)
+	if tipo_corte == GeneradorCortes2D.TipoCorte.REJILLA_2D:
+
+		for trozo in trozos_actuales:
+
+			var indice_celda: int = int(
+				trozo.get_meta("indice_celda", -1)
+			)
+
+			if indice_celda >= 0 and indice_celda < cantidad_seleccionada:
+				trozos_entregados.append(trozo)
+
+	# ------------------------------------------
+	# PIZZA Y PAN: comportamiento original
+	# ------------------------------------------
+
+	else:
+
+		var cantidad: int = mini(
+			cantidad_seleccionada,
+			trozos_actuales.size()
+		)
+
+		for i in range(cantidad):
+
+			var trozo: Polygon2D = trozos_actuales[i]
+			trozos_entregados.append(trozo)
+
+	# ------------------------------------------
+	# ELIMINAR LOS TROZOS ENTREGADOS
+	# ------------------------------------------
 
 	for trozo in trozos_entregados:
 		trozos_actuales.erase(trozo)
+
+	# ------------------------------------------
+	# ENTREGAR AL PLATO
+	# ------------------------------------------
 
 	plato.recibir_trozos(
 		trozos_entregados,
@@ -123,6 +154,7 @@ func animar_entrega(
 			if on_completado.is_valid():
 				on_completado.call()
 	)
+
 
 
 # --------------------------------------------------
@@ -420,7 +452,11 @@ func actualizar_vista(
 			)
 
 
-			if i < porciones_seleccionadas:
+			var indice_celda: int = int(
+				trozo.get_meta("indice_celda", -1)
+			)
+
+			if indice_celda >= 0 and indice_celda < porciones_seleccionadas:
 				posicion_destino.y -= SEPARACION_SELECCION_REJILLA
 				trozo.modulate = Color(1.2, 1.2, 0.9, 1.0)
 			else:
