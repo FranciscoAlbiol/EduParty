@@ -18,6 +18,21 @@
 [ext_resource type="Script" uid="uid://melsa01ynu0h" path="res://Assets/Scripts/MinijuegoFracciones/Cuchillos.gd" id="16_cw8y2"]
 [ext_resource type="Texture2D" uid="uid://dyi8ehhse5c07" path="res://Assets/Art/MinijuegoFracciones/CuchilloTercio.png" id="17_cw8y2"]
 [ext_resource type="Texture2D" uid="uid://cd7dpshp7eng8" path="res://Assets/Art/MinijuegoFracciones/CuchilloQuinto.png" id="18_udnjd"]
+[ext_resource type="Texture2D" uid="uid://dt76x87qtngy0" path="res://Assets/Art/MinijuegoFracciones/BotónMarcapáginas.PNG" id="19_cw8y2"]
+[ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="20_udnjd"]
+[ext_resource type="Texture2D" uid="uid://bd42ngx3x0gya" path="res://Assets/Art/MinijuegoFracciones/CajaInfo.png" id="21_hn6dd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_va18v"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.39607844, 0.09019608, 0.08627451, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="MinijuegoFracciones" type="Node2D" unique_id=1945011361]
 script = ExtResource("1_362n5")
@@ -44,6 +59,8 @@ scale = Vector2(0.35, 0.35)
 texture = ExtResource("6_w2c6y")
 
 [node name="HudFracciones" parent="." unique_id=196385560 instance=ExtResource("3_qrku0")]
+offset = Vector2(250, 0)
+transform = Transform2D(1, 0, 0, 1, 250, 0)
 
 [node name="Mesa" type="Sprite2D" parent="." unique_id=1531496573]
 position = Vector2(575.1114, 323.62497)
@@ -55,14 +72,6 @@ position = Vector2(158, 34.000004)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("6_kkl03")
 script = ExtResource("9_w2c6y")
-
-[node name="Pizza" type="Sprite2D" parent="." unique_id=513928696]
-visible = false
-scale = Vector2(0.3192993, 0.3192993)
-texture = ExtResource("6_w2c6y")
-
-[node name="PlatoReferencia" type="Marker2D" parent="." unique_id=344214761]
-position = Vector2(175, 175)
 
 [node name="Cuchillos" type="Node2D" parent="." unique_id=1620768385]
 script = ExtResource("16_cw8y2")
@@ -93,3 +102,69 @@ texture = ExtResource("18_udnjd")
 
 [node name="DestinoCorte" type="Marker2D" parent="Cuchillos" unique_id=516821022]
 position = Vector2(579, 500)
+
+[node name="BotónMarcapáginas" type="Sprite2D" parent="." unique_id=1290460608]
+position = Vector2(826.00006, 73)
+rotation = 1.5707964
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("19_cw8y2")
+
+[node name="Panel" type="Panel" parent="." unique_id=1317915031]
+offset_left = 801.0
+offset_top = 58.0
+offset_right = 851.0
+offset_bottom = 70.0
+theme = ExtResource("20_udnjd")
+theme_override_styles/panel = SubResource("StyleBoxFlat_va18v")
+
+[node name="NotaAviso" type="Control" parent="." unique_id=2060652882]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 417.0
+offset_right = 44.0
+offset_bottom = 457.0
+
+[node name="CajaInfo" type="Sprite2D" parent="NotaAviso" unique_id=402957815]
+z_index = 4
+position = Vector2(172, 282.00006)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("21_hn6dd")
+
+[node name="TextoDenominador" type="Label" parent="NotaAviso" unique_id=1759754062]
+z_index = 5
+layout_mode = 0
+offset_left = 10.0
+offset_top = 25.0
+offset_right = 591.0
+offset_bottom = 190.0
+theme = ExtResource("20_udnjd")
+theme_override_font_sizes/font_size = 40
+text = "¡Ups! No has dividido el
+alimento en las partes que
+indica el denominador."
+
+[node name="TextoNumerador" type="Label" parent="NotaAviso" unique_id=1720837878]
+z_index = 5
+layout_mode = 0
+offset_left = 70.0
+offset_top = 9.0
+offset_right = 519.0
+offset_bottom = 174.0
+theme = ExtResource("20_udnjd")
+theme_override_font_sizes/font_size = 40
+text = "¡Casi! Selecciona las
+partes que indica
+el numerador."
+
+[node name="TextoPorciones" type="Label" parent="NotaAviso" unique_id=626780713]
+z_index = 5
+layout_mode = 0
+offset_left = 11.0
+offset_top = 24.0
+offset_right = 592.0
+offset_bottom = 171.0
+theme = ExtResource("20_udnjd")
+theme_override_font_sizes/font_size = 40
+text = "¡Has hecho demasiadas
+porciones! Inténtalo otra vez."

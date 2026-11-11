@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ct2tfm6f28n3m"
-path="res://.godot/imported/Brownie2prueba.png-6a5f5414bc8c409984bdfbbae08fde24.ctex"
+uid="uid://bd42ngx3x0gya"
+path="res://.godot/imported/CajaInfo.png-4f2bee5e5b1b373fa535fcd484027420.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/MinijuegoFracciones/Brownie2prueba.png"
-dest_files=["res://.godot/imported/Brownie2prueba.png-6a5f5414bc8c409984bdfbbae08fde24.ctex"]
+source_file="res://Assets/Art/MinijuegoFracciones/CajaInfo.png"
+dest_files=["res://.godot/imported/CajaInfo.png-4f2bee5e5b1b373fa535fcd484027420.ctex"]
 
 [params]
 

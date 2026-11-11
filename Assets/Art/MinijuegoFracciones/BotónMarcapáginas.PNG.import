@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6oolpnwma4ho"
-path="res://.godot/imported/cocaplaceholder.png-b09d1cf3078fffcbc5839e0eac9e5aaa.ctex"
+uid="uid://dt76x87qtngy0"
+path="res://.godot/imported/BotónMarcapáginas.PNG-2add6dae5b4f4638b05e779c31640135.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/MinijuegoFracciones/cocaplaceholder.png"
-dest_files=["res://.godot/imported/cocaplaceholder.png-b09d1cf3078fffcbc5839e0eac9e5aaa.ctex"]
+source_file="res://Assets/Art/MinijuegoFracciones/BotónMarcapáginas.PNG"
+dest_files=["res://.godot/imported/BotónMarcapáginas.PNG-2add6dae5b4f4638b05e779c31640135.ctex"]
 
 [params]
 

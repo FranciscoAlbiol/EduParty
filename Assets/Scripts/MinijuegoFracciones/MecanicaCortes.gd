@@ -44,8 +44,19 @@ func cambiar_seleccion(cantidad: int) -> void:
 	fraccion_actualizada.emit(porciones_seleccionadas, total_porciones)
 
 
+
 func confirmar_entrega() -> void:
-	if total_porciones == denominador_objetivo and porciones_seleccionadas == numerador_objetivo:
-		fraccion_completada.emit()
-	else:
-		intento_fallido.emit("La fracción seleccionada no coincide con la objetivo.")
+
+	if total_porciones != denominador_objetivo:
+		intento_fallido.emit(
+			"El número de porciones cortadas no coincide con el denominador."
+		)
+		return
+
+	if porciones_seleccionadas != numerador_objetivo:
+		intento_fallido.emit(
+			"El número de porciones seleccionadas no coincide con el numerador."
+		)
+		return
+
+	fraccion_completada.emit()

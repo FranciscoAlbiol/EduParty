@@ -7,11 +7,16 @@ extends Node2D
 @onready var vista_pieza: VistaPieza2D = $VistaPieza2D
 @onready var plato: Plato2D = $Plato
 @onready var cuchillos: Cuchillos = $Cuchillos
+@onready var nota_aviso: Control = $NotaAviso
+@onready var texto_denominador: Label = $NotaAviso/TextoDenominador
+@onready var texto_numerador: Label = $NotaAviso/TextoNumerador
+@onready var texto_porciones: Label = $NotaAviso/TextoPorciones
 
 var reinicio_en_curso: bool = false
 var transicion_en_curso: bool = true
 var juego_completado: bool = false
 var accion_cuchillo_en_curso: bool = false
+var posicion_final_nota: Vector2
 
 # Control de las dos animaciones de la fase 2
 var movimiento_alimento_terminado: bool = false
@@ -28,6 +33,9 @@ var ronda_actual: int = 0
 
 
 func _ready() -> void:
+	posicion_final_nota = nota_aviso.position
+	_ocultar_mensajes()
+	nota_aviso.hide()
 
 	_preparar_alimentos()
 
@@ -121,6 +129,8 @@ func _ejecutar_corte(numero: int) -> void:
 
 	if accion_cuchillo_en_curso:
 		return
+		
+	_ocultar_nota()
 
 	accion_cuchillo_en_curso = true
 
@@ -135,6 +145,8 @@ func _cambiar_seleccion_y_devolver(direccion: int) -> void:
 
 	if accion_cuchillo_en_curso:
 		return
+		
+	_ocultar_nota()
 
 	accion_cuchillo_en_curso = true
 
@@ -157,6 +169,7 @@ func _confirmar_entrega_con_cuchillo() -> void:
 
 
 func _reiniciar_con_cuchillo() -> void:
+	_ocultar_nota()
 
 	accion_cuchillo_en_curso = true
 
@@ -329,7 +342,89 @@ func _on_intento_fallido(mensaje: String) -> void:
 
 	print("ERROR: ", mensaje)
 
+	texto_denominador.hide()
+	texto_numerador.hide()
+	texto_porciones.hide()
+
+	if mecanica_cortes.total_porciones != mecanica_cortes.denominador_objetivo:
+		_mostrar_aviso(texto_denominador)
+	else:
+		_mostrar_aviso(texto_numerador)
+
 
 func _on_piezas_demasiado_pequenas(mensaje: String) -> void:
 
 	print("AVISO: ", mensaje)
+
+	texto_denominador.hide()
+	texto_numerador.hide()
+	_mostrar_aviso(texto_porciones)
+	
+func _ocultar_mensajes() -> void:
+
+	texto_denominador.hide()
+	texto_numerador.hide()
+	texto_porciones.hide()
+	
+func _mostrar_mensaje_animado(label: Label) -> void:
+
+	label.pivot_offset = label.size / 2.0
+	label.scale = Vector2(0.5, 0.5)
+	label.show()
+
+	var tween := create_tween()
+
+	tween.set_trans(Tween.TRANS_BACK)
+	tween.set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		label,
+		"scale",
+		Vector2(1.04, 1.04),
+		0.2
+	)
+
+	tween.tween_property(
+		label,
+		"scale",
+		Vector2.ONE,
+		0.1
+	)
+	
+func _mostrar_aviso(label: Label) -> void:
+	_ocultar_mensajes()
+
+	label.show()
+	nota_aviso.show()
+
+	nota_aviso.position.x = -600
+	nota_aviso.position.y = posicion_final_nota.y
+
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		nota_aviso,
+		"position",
+		posicion_final_nota,
+		0.8
+	)
+
+
+func _ocultar_nota() -> void:
+	if not nota_aviso.visible:
+		return
+
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.set_ease(Tween.EASE_IN)
+
+	tween.tween_property(
+		nota_aviso,
+		"position:x",
+		-600,
+		0.8
+	)
+
+	tween.tween_callback(nota_aviso.hide)
