@@ -193,10 +193,10 @@ reflected_light_source = 1
 script = ExtResource("1_qjfec")
 players = [NodePath("Players/Learling_P1/Pawn_002"), NodePath("Players/Learling_P2/Pawn_002"), NodePath("Players/Learling_P3/Pawn_002"), NodePath("Players/Learling_P4/Pawn_002")]
 color_buttons = [NodePath("CanvasLayer/UI/Botones color/ColorRect"), NodePath("CanvasLayer/UI/Botones color/ColorRect2"), NodePath("CanvasLayer/UI/Botones color/ColorRect3"), NodePath("CanvasLayer/UI/Botones color/ColorRect9"), NodePath("CanvasLayer/UI/Botones color/ColorRect11"), NodePath("CanvasLayer/UI/Botones color/ColorRect5"), NodePath("CanvasLayer/UI/Botones color/ColorRect4"), NodePath("CanvasLayer/UI/Botones color/ColorRect6"), NodePath("CanvasLayer/UI/Botones color/ColorRect12"), NodePath("CanvasLayer/UI/Botones color/ColorRect7"), NodePath("CanvasLayer/UI/Botones color/ColorRect8"), NodePath("CanvasLayer/UI/Botones color/ColorRect10")]
+main_game_scene = "res://Assets/Scenes/Main_Game.tscn"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1848006159]
 transform = Transform3D(1, 0, 0, 0, -0.015891641, -0.9998737, 0, 0.9998737, -0.015891641, 0, 0, -0.42790687)
-visible = false
 mesh = SubResource("PlaneMesh_fg4av")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2094066190]

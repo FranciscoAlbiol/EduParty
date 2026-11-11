@@ -1,7 +1,9 @@
 extends Node2D
 
 var players_finished = 0
-var total_players = 4
+var total_players = 2
+
+signal all_players_finished_minigame
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,6 +17,6 @@ func check_end_minigame():
 	players_finished += 1
 	if players_finished >= total_players:
 		print("Everyone finished")
-		return
+		all_players_finished_minigame.emit()
 	
 	print("Players done: ", players_finished)

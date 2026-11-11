@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bhjhyq5kkhwfi" path="res://Assets/Scenes/ui_testing.tscn" id="1_j0ywt"]
 [ext_resource type="Script" uid="uid://gn30e1m0780" path="res://Assets/DEBUG/DEBUG_camera_3d.gd" id="1_j66jq"]
 [ext_resource type="PackedScene" uid="uid://gq6tjri8e6ey" path="res://Assets/Scenes/dice3D.tscn" id="4_xketf"]
-[ext_resource type="PackedScene" uid="uid://083igbd3mger" path="res://Assets/Art/3D Models/PawnSmooth.fbx" id="5_f65e8"]
+[ext_resource type="PackedScene" uid="uid://cnnu3yehkpbpy" path="res://Assets/Art/3D Models/PawnSmooth.fbx" id="5_f65e8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tf7yg"]
 
@@ -39,7 +39,7 @@ script = ExtResource("1_5t2i4")
 camera_3d = NodePath("Camera3D")
 dice = NodePath("Dice")
 players = [NodePath("Path3D/Player 1"), NodePath("Path3D/Player 2")]
-minigames = Array[String](["res://Assets/Scenes/MinijuegoPlanetas/MiniuegoPlanetas.tscn"])
+minigames = Array[String](["res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_planetas_4j.tscn"])
 
 [node name="Board_Controller" type="Node" parent="." unique_id=1990421084]
 

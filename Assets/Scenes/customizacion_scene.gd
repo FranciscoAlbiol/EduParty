@@ -7,6 +7,9 @@ extends Node3D
 @export var rows : int = 2
 @export var columns : int = 6 
 
+@export_category("Escena a cargar")
+@export var main_game_scene : String
+
 # Player 1 (Row 0, Col 0)
 var p1_color : ColorButton
 var p1_index_x : int = 0
@@ -97,7 +100,7 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 				print("Color del jugador ", player_id + 1, ": ", p4_color.color)
 		
 		if p1_locked and p2_locked and p3_locked and p4_locked:
-			print("Empezamos el juego")
+			start_game()
 		
 		return
 	
@@ -143,7 +146,10 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 		return
 		
 
-
+func start_game() :
+	print("Empieza el juego !!")
+	get_tree().change_scene_to_file(main_game_scene)
+	
 func change_player_color(player : int, color : Color) :
 	var current_player = players[player]
 	

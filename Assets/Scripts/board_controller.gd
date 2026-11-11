@@ -64,8 +64,8 @@ func trigger_minigame():
 	active_minigame = minigame_scene.instantiate()
 	get_tree().root.add_child(active_minigame)
 	
-	if active_minigame.has_signal("minigame_ended"):
-		active_minigame.minigame_ended.connect(_on_minigame_ended)
+	if active_minigame.has_signal("all_players_finished_minigame"):
+		active_minigame.all_players_finished_minigame.connect(_on_minigame_ended)
 	
 
 func _on_minigame_ended():
