@@ -11,7 +11,6 @@ signal entrada_inicial_completada
 const SEPARACION_SELECCION_CIRCULAR: float = 14.0
 const SEPARACION_SELECCION_REJILLA: float = 14.0
 
-
 var textura_alimento: Texture2D
 var tipo_corte: GeneradorCortes2D.TipoCorte = GeneradorCortes2D.TipoCorte.RODAJA_1D
 
@@ -22,7 +21,6 @@ var tween_transicion: Tween
 
 var total_porciones_previo: int = -1
 
-# Distribución de los cortes de rejilla.
 var grid_columns: int = 1
 var grid_rows: int = 1
 var siguiente_corte_vertical: bool = true
@@ -31,13 +29,11 @@ var siguiente_corte_vertical: bool = true
 
 
 func _ready() -> void:
-
 	if sprite_referencia:
 		sprite_referencia.visible = false
 
 
 func establecer_alimento(alimento: AlimentoData) -> void:
-
 	if alimento == null:
 		return
 
@@ -52,27 +48,20 @@ func establecer_alimento(alimento: AlimentoData) -> void:
 
 
 func _reiniciar_distribucion_rejilla() -> void:
-
 	grid_columns = 1
 	grid_rows = 1
 	siguiente_corte_vertical = true
 
 
-func _actualizar_distribucion_rejilla(
-	total_porciones: int
-) -> void:
-
+func _actualizar_distribucion_rejilla(total_porciones: int) -> void:
 	if tipo_corte != GeneradorCortes2D.TipoCorte.REJILLA_2D:
 		return
 
-	# Una pieza nueva o un reinicio.
 	if total_porciones_previo <= 0 or total_porciones <= 1:
 		_reiniciar_distribucion_rejilla()
 		return
 
-	# Calculamos el multiplicador de esta operación.
 	if total_porciones_previo > 0:
-
 		var factor: int = int(
 			total_porciones / total_porciones_previo
 		)
@@ -85,13 +74,7 @@ func _actualizar_distribucion_rejilla(
 		else:
 			grid_rows *= factor
 
-		# La siguiente operación tendrá otra orientación.
 		siguiente_corte_vertical = not siguiente_corte_vertical
-
-
-# --------------------------------------------------
-# FASE 1: ENTREGA AL PLATO
-# --------------------------------------------------
 
 
 func animar_entrega(
@@ -99,54 +82,31 @@ func animar_entrega(
 	cantidad_seleccionada: int,
 	on_completado: Callable = Callable()
 ) -> void:
-
 	if tween_animacion and tween_animacion.is_running():
 		tween_animacion.kill()
 
 	var trozos_entregados: Array[Polygon2D] = []
 
-	# ------------------------------------------
-	# REJILLA: entregar todas las piezas
-	# pertenecientes a las celdas seleccionadas
-	# ------------------------------------------
-
 	if tipo_corte == GeneradorCortes2D.TipoCorte.REJILLA_2D:
-
 		for trozo in trozos_actuales:
-
 			var indice_celda: int = int(
 				trozo.get_meta("indice_celda", -1)
 			)
 
 			if indice_celda >= 0 and indice_celda < cantidad_seleccionada:
 				trozos_entregados.append(trozo)
-
-	# ------------------------------------------
-	# PIZZA Y PAN: comportamiento original
-	# ------------------------------------------
-
 	else:
-
 		var cantidad: int = mini(
 			cantidad_seleccionada,
 			trozos_actuales.size()
 		)
 
 		for i in range(cantidad):
-
 			var trozo: Polygon2D = trozos_actuales[i]
 			trozos_entregados.append(trozo)
 
-	# ------------------------------------------
-	# ELIMINAR LOS TROZOS ENTREGADOS
-	# ------------------------------------------
-
 	for trozo in trozos_entregados:
 		trozos_actuales.erase(trozo)
-
-	# ------------------------------------------
-	# ENTREGAR AL PLATO
-	# ------------------------------------------
 
 	plato.recibir_trozos(
 		trozos_entregados,
@@ -156,17 +116,11 @@ func animar_entrega(
 	)
 
 
-
-# --------------------------------------------------
-# FASE 2: DESCARTE Y SIGUIENTE FRACCIÓN
-# --------------------------------------------------
-
 func animar_siguiente_fraccion(
 	nueva_textura: Texture2D = null,
 	on_oculto_callback: Callable = Callable(),
 	on_completado_callback: Callable = Callable()
 ) -> void:
-
 	if tween_transicion and tween_transicion.is_running():
 		tween_transicion.kill()
 
@@ -188,7 +142,6 @@ func animar_siguiente_fraccion(
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 
 	tween_transicion.tween_callback(func():
-
 		for trozo in trozos_actuales:
 			trozo.queue_free()
 
@@ -216,21 +169,15 @@ func animar_siguiente_fraccion(
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	tween_transicion.tween_callback(func():
-
 		if on_completado_callback.is_valid():
 			on_completado_callback.call()
 	)
 
 
-# --------------------------------------------------
-# REINICIO
-# --------------------------------------------------
-
 func animar_reinicio(
 	on_oculto_callback: Callable = Callable(),
 	on_completado_callback: Callable = Callable()
 ) -> void:
-
 	if tween_transicion and tween_transicion.is_running():
 		tween_transicion.kill()
 
@@ -249,7 +196,6 @@ func animar_reinicio(
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 
 	tween_transicion.tween_callback(func():
-
 		total_porciones_previo = -1
 		_reiniciar_distribucion_rejilla()
 
@@ -272,18 +218,12 @@ func animar_reinicio(
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	tween_transicion.tween_callback(func():
-
 		if on_completado_callback.is_valid():
 			on_completado_callback.call()
 	)
 
 
-# --------------------------------------------------
-# ENTRADA INICIAL
-# --------------------------------------------------
-
 func _animar_entrada_desde_derecha() -> void:
-
 	var ancho_pantalla: float = get_viewport_rect().size.x
 
 	position = Vector2(
@@ -306,19 +246,13 @@ func _animar_entrada_desde_derecha() -> void:
 
 
 func iniciar_entrada_inicial() -> void:
-
 	_animar_entrada_desde_derecha()
 
-
-# --------------------------------------------------
-# ACTUALIZACIÓN DE PIEZAS
-# --------------------------------------------------
 
 func actualizar_vista(
 	porciones_seleccionadas: int,
 	total_porciones: int
 ) -> void:
-
 	var es_nuevo_corte: bool = (
 		total_porciones != total_porciones_previo
 	)
@@ -334,7 +268,6 @@ func actualizar_vista(
 		escala_deseada = sprite_referencia.scale
 
 	if es_nuevo_corte or trozos_actuales.is_empty():
-
 		for trozo in trozos_actuales:
 			trozo.queue_free()
 
@@ -363,19 +296,13 @@ func actualizar_vista(
 	var n_trozos: int = trozos_actuales.size()
 
 	for i in range(n_trozos):
-
 		var trozo: Polygon2D = trozos_actuales[i]
 
 		trozo.scale = escala_deseada
 
 		var posicion_destino := Vector2.ZERO
 
-		# ------------------------------------------
-		# PIZZA: DESPLAZAMIENTO RADIAL
-		# ------------------------------------------
-
 		if tipo_corte == GeneradorCortes2D.TipoCorte.CIRCULAR:
-
 			var direccion: Vector2 = trozo.get_meta(
 				"direccion_radial",
 				Vector2.ZERO
@@ -384,22 +311,14 @@ func actualizar_vista(
 			var distancia: float = separacion_pixeles
 
 			if i < porciones_seleccionadas:
-
 				distancia += SEPARACION_SELECCION_CIRCULAR
-
 				trozo.modulate = Color(1.2, 1.2, 0.9, 1.0)
-
 			else:
 				trozo.modulate = Color.WHITE
 
 			posicion_destino = direccion * distancia
 
-		# ------------------------------------------
-		# COCA Y CHOCOLATE: REJILLA
-		# ------------------------------------------
-
 		elif tipo_corte == GeneradorCortes2D.TipoCorte.REJILLA_2D:
-
 			var fila: int = int(
 				trozo.get_meta("fila_rejilla", 0)
 			)
@@ -421,7 +340,6 @@ func actualizar_vista(
 				trozo.get_meta("alto_celda", 0.0)
 			)
 
-			# Separación entre centros de las celdas.
 			var paso_x: float = (
 				ancho_celda * escala_deseada.x
 				+ separacion_pixeles
@@ -432,25 +350,21 @@ func actualizar_vista(
 				+ separacion_pixeles
 			)
 
-			# Posición de cada celda en la cuadrícula.
 			var centro_destino := Vector2(
 				(
 					float(columna)
 					- float(grid_columns - 1) / 2.0
 				) * paso_x,
-
 				(
 					float(fila)
 					- float(grid_rows - 1) / 2.0
 				) * paso_y
 			)
 
-			# Corregimos su posición original.
 			posicion_destino = (
 				centro_destino
 				- centro_original * escala_deseada
 			)
-
 
 			var indice_celda: int = int(
 				trozo.get_meta("indice_celda", -1)
@@ -462,13 +376,7 @@ func actualizar_vista(
 			else:
 				trozo.modulate = Color.WHITE
 
-
-		# ------------------------------------------
-		# PAN: DESPLAZAMIENTO ORIGINAL
-		# ------------------------------------------
-
 		else:
-
 			var factor_centrado: float = (
 				float(i) - float(n_trozos - 1) / 2.0
 			)
@@ -480,11 +388,8 @@ func actualizar_vista(
 			var pos_y: float = 0.0
 
 			if i < porciones_seleccionadas:
-
 				pos_y = -14.0
-
 				trozo.modulate = Color(1.2, 1.2, 0.9, 1.0)
-
 			else:
 				trozo.modulate = Color.WHITE
 

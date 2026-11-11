@@ -4,7 +4,6 @@ extends Node
 
 enum TipoCorte { RODAJA_1D, REJILLA_2D, CIRCULAR }
 
-
 static func generar_trozos(
 	texture: Texture2D,
 	total_porciones: int,
@@ -27,21 +26,10 @@ static func generar_trozos(
 	var poligonos_base: Array[PackedVector2Array] = (
 		bitmap.opaque_to_polygons(rect_usado)
 	)
-	
-	print("========== DEBUG BITMAP ==========")
-	print("Polígonos base: ", poligonos_base.size())
-
-	for i in range(poligonos_base.size()):
-		print(
-			"Polígono base ", i,
-			" -> vértices: ",
-			poligonos_base[i].size()
-		)
-	print("================================")
 
 	if poligonos_base.is_empty():
 		return trozos
-		
+
 	if tipo == TipoCorte.REJILLA_2D:
 		return _generar_trozos_rejilla(
 			poligonos_base,
@@ -51,7 +39,6 @@ static func generar_trozos(
 			grid_rows
 		)
 
-	# CORTE CIRCULAR
 	if tipo == TipoCorte.CIRCULAR:
 
 		if total_porciones == 1:
@@ -67,34 +54,23 @@ static func generar_trozos(
 			total_porciones
 		)
 
-	# CORTE EN RODAJAS
-	var lineas_corte: Array[PackedVector2Array] = []
-
-	match tipo:
-		TipoCorte.RODAJA_1D:
-			lineas_corte = _generar_lineas_rodaja(
-				rect_usado,
-				total_porciones
-			)
-
-		TipoCorte.REJILLA_2D:
-			pass
+	var lineas_corte: Array[PackedVector2Array] = (
+		_generar_lineas_rodaja(
+			rect_usado,
+			total_porciones
+		)
+	)
 
 	if total_porciones == 1 or lineas_corte.is_empty():
-
 		for poli_base in poligonos_base:
 			trozos.append(
 				_crear_nodo_polygon(poli_base, texture)
 			)
-
 		return trozos
 
-	var poligonos_actuales: Array[PackedVector2Array] = (
-		poligonos_base
-	)
+	var poligonos_actuales: Array[PackedVector2Array] = poligonos_base
 
 	for linea in lineas_corte:
-
 		var linea_inflada: Array[PackedVector2Array] = (
 			Geometry2D.offset_polyline(linea, 0.01)
 		)
@@ -105,7 +81,6 @@ static func generar_trozos(
 		var nuevos_poligonos: Array[PackedVector2Array] = []
 
 		for poli in poligonos_actuales:
-
 			var resultado_corte: Array[PackedVector2Array] = (
 				Geometry2D.clip_polygons(
 					poli,
@@ -120,7 +95,6 @@ static func generar_trozos(
 
 		poligonos_actuales = nuevos_poligonos
 
-	# Ordenar de izquierda a derecha
 	poligonos_actuales.sort_custom(
 		func(a: PackedVector2Array, b: PackedVector2Array) -> bool:
 			return _obtener_centro_x(a) < _obtener_centro_x(b)
@@ -134,10 +108,6 @@ static func generar_trozos(
 	return trozos
 
 
-# --------------------------------------------------
-# GENERACIÓN DE PORCIONES CIRCULARES
-# --------------------------------------------------
-
 static func _generar_trozos_circulares(
 	poligonos_base: Array[PackedVector2Array],
 	texture: Texture2D,
@@ -147,21 +117,16 @@ static func _generar_trozos_circulares(
 	var trozos: Array[Polygon2D] = []
 
 	var centro: Vector2 = texture.get_size() / 2.0
-
-	# Radio suficiente para cubrir toda la textura.
 	var radio: float = Vector2(texture.get_size()).length() + 10.0
 
-	# Resolución de la curva circular.
 	var pasos_arco: int = maxi(
 		4,
 		int(ceil(64.0 / float(partes)))
 	)
 
-	# Comenzamos arriba y avanzamos en sentido horario.
-	var angulo_inicial: float = -PI / 2.0 
+	var angulo_inicial: float = -PI / 2.0
 
 	for orden in range(partes):
-		
 		var i: int = (partes - 1 + orden) % partes
 
 		var angulo_inicio: float = (
@@ -172,12 +137,10 @@ static func _generar_trozos_circulares(
 			angulo_inicial + TAU * float(i + 1) / float(partes)
 		)
 
-		# Crear el sector circular.
 		var sector := PackedVector2Array()
 		sector.append(centro)
 
 		for j in range(pasos_arco + 1):
-
 			var progreso: float = (
 				float(j) / float(pasos_arco)
 			)
@@ -195,7 +158,6 @@ static func _generar_trozos_circulares(
 
 			sector.append(punto)
 
-		# Dirección radial de esta porción.
 		var angulo_medio: float = (
 			angulo_inicio + angulo_final
 		) / 2.0
@@ -205,9 +167,7 @@ static func _generar_trozos_circulares(
 			sin(angulo_medio)
 		)
 
-		# Recortar la textura con el sector.
 		for poli_base in poligonos_base:
-
 			var resultado: Array[PackedVector2Array] = (
 				Geometry2D.intersect_polygons(
 					poli_base,
@@ -216,33 +176,18 @@ static func _generar_trozos_circulares(
 			)
 
 			for poli_resultante in resultado:
-
-				var trozo: Polygon2D = (
-					_crear_nodo_polygon(
-						poli_resultante,
-						texture
-					)
+				var trozo: Polygon2D = _crear_nodo_polygon(
+					poli_resultante,
+					texture
 				)
 
-				# Guardamos la dirección para las animaciones.
-				trozo.set_meta(
-					"direccion_radial",
-					direccion_radial
-				)
-
-				trozo.set_meta(
-					"indice_porcion",
-					i
-				)
+				trozo.set_meta("direccion_radial", direccion_radial)
+				trozo.set_meta("indice_porcion", i)
 
 				trozos.append(trozo)
 
 	return trozos
 
-
-# --------------------------------------------------
-# FUNCIONES AUXILIARES
-# --------------------------------------------------
 
 static func _obtener_centro_x(
 	vertices: PackedVector2Array
@@ -265,7 +210,6 @@ static func _generar_lineas_rodaja(
 	var paso_x: float = float(rect.size.x) / float(partes)
 
 	for i in range(1, partes):
-
 		var pos_x: float = (
 			rect.position.x + paso_x * i
 		)
@@ -289,11 +233,9 @@ static func _crear_nodo_polygon(
 ) -> Polygon2D:
 
 	var poli := Polygon2D.new()
-
 	poli.uv = vertices
 
 	var centro: Vector2 = texture.get_size() / 2.0
-
 	var vertices_centrados := PackedVector2Array()
 
 	for v in vertices:
@@ -303,10 +245,7 @@ static func _crear_nodo_polygon(
 	poli.texture = texture
 
 	return poli
-	
-# --------------------------------------------------
-# GENERACIÓN DE PORCIONES EN REJILLA
-# --------------------------------------------------
+
 
 static func _generar_trozos_rejilla(
 	poligonos_base: Array[PackedVector2Array],
@@ -325,21 +264,15 @@ static func _generar_trozos_rejilla(
 	var alto_celda: float = float(rect.size.y) / float(filas)
 
 	var centro_textura: Vector2 = texture.get_size() / 2.0
-	#para ver qué falla
-	var total_poligonos_generados: int = 0
 
 	for fila in range(filas):
-
 		for columna in range(columnas):
-			var poligonos_por_celda: int = 0
-
 			var x0: float = rect.position.x + columna * ancho_celda
 			var y0: float = rect.position.y + fila * alto_celda
 
 			var x1: float = rect.position.x + (columna + 1) * ancho_celda
 			var y1: float = rect.position.y + (fila + 1) * alto_celda
 
-			# Rectángulo que define esta celda.
 			var celda := PackedVector2Array([
 				Vector2(x0, y0),
 				Vector2(x1, y0),
@@ -352,10 +285,7 @@ static func _generar_trozos_rejilla(
 				(y0 + y1) / 2.0
 			)
 
-			# Recortamos cada celda con la silueta
-			# original para respetar la transparencia.
 			for poli_base in poligonos_base:
-
 				var resultado: Array[PackedVector2Array] = (
 					Geometry2D.intersect_polygons(
 						poli_base,
@@ -364,7 +294,6 @@ static func _generar_trozos_rejilla(
 				)
 
 				for poli_resultante in resultado:
-
 					if poli_resultante.size() < 3:
 						continue
 
@@ -375,27 +304,14 @@ static func _generar_trozos_rejilla(
 
 					trozo.set_meta("fila_rejilla", fila)
 					trozo.set_meta("columna_rejilla", columna)
-					
-					trozo.set_meta(
-						"indice_celda",
-						fila * columnas + columna
-					)
-
+					trozo.set_meta("indice_celda", fila * columnas + columna)
 					trozo.set_meta(
 						"centro_celda_local",
 						centro_celda - centro_textura
 					)
-
 					trozo.set_meta("ancho_celda", ancho_celda)
 					trozo.set_meta("alto_celda", alto_celda)
-					# DEBUG: contar polígonos
-					poligonos_por_celda += 1
-					total_poligonos_generados += 1
 
 					trozos.append(trozo)
-	# DEBUG: resumen final
-	print("========== DEBUG REJILLA ==========")
-	print("Celdas lógicas: ", filas * columnas)
-	print("Polígonos generados: ", total_poligonos_generados)
-	print("=================================")
+
 	return trozos

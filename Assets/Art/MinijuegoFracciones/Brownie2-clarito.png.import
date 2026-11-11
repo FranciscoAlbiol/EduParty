@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvs204r13yfd"
-path="res://.godot/imported/JUPITER.png-4e0de20bcad46b0a615f2264787476ea.ctex"
+uid="uid://ddobdyjyk00xs"
+path="res://.godot/imported/Brownie2-clarito.png-43aabe7a30d45185b139b86237a8b0d7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/MinijuegoPlanetas/JUPITER.png"
-dest_files=["res://.godot/imported/JUPITER.png-4e0de20bcad46b0a615f2264787476ea.ctex"]
+source_file="res://Assets/Art/MinijuegoFracciones/Brownie2-clarito.png"
+dest_files=["res://.godot/imported/Brownie2-clarito.png-43aabe7a30d45185b139b86237a8b0d7.ctex"]
 
 [params]
 

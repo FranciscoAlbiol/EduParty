@@ -27,12 +27,10 @@ const Z_CORTE := 10
 
 func _ready() -> void:
 
-	# Guardamos las posiciones originales de los pivotes.
 	posiciones_iniciales[pivot_2] = pivot_2.position
 	posiciones_iniciales[pivot_3] = pivot_3.position
 	posiciones_iniciales[pivot_5] = pivot_5.position
 
-	# Orden inicial en la mesa.
 	pivot_2.z_index = Z_MESA
 	pivot_3.z_index = Z_MESA
 	pivot_5.z_index = Z_MESA
@@ -45,20 +43,16 @@ func mover_a_corte(numero: int) -> void:
 	if pivot == null:
 		return
 
-	# Esperamos a que termine cualquier movimiento anterior.
 	if tween_actual and tween_actual.is_running():
 		await tween_actual.finished
 
-	# Si había otro cuchillo activo, lo devolvemos.
 	if cuchillo_activo != null:
 		await _devolver_cuchillo_activo()
 
 	cuchillo_activo = _obtener_cuchillo(numero)
 
-	# Pasamos el cuchillo al primer plano.
 	pivot.z_index = Z_CORTE
 
-	# Movimiento hacia la posición de corte.
 	tween_actual = create_tween()
 	tween_actual.set_trans(Tween.TRANS_SINE)
 	tween_actual.set_ease(Tween.EASE_OUT)
@@ -72,10 +66,8 @@ func mover_a_corte(numero: int) -> void:
 
 	await tween_actual.finished
 
-	# Realizamos el gesto de corte.
 	await realizar_gesto_corte(pivot)
 
-	# Iniciamos el regreso sin esperar a que termine.
 	devolver_a_mesa()
 
 
@@ -85,7 +77,6 @@ func realizar_gesto_corte(pivot: Node2D) -> void:
 	tween_actual.set_trans(Tween.TRANS_SINE)
 	tween_actual.set_ease(Tween.EASE_IN_OUT)
 
-	# Giro horario.
 	tween_actual.tween_property(
 		pivot,
 		"rotation_degrees",
@@ -93,7 +84,6 @@ func realizar_gesto_corte(pivot: Node2D) -> void:
 		DURACION_GIRO
 	)
 
-	# Regreso a la orientación original.
 	tween_actual.tween_property(
 		pivot,
 		"rotation_degrees",
@@ -138,7 +128,6 @@ func _devolver_cuchillo_activo() -> void:
 
 	await tween_actual.finished
 
-	# Recuperamos el orden de dibujo de la mesa.
 	pivot.z_index = Z_MESA
 
 	cuchillo_activo = null
