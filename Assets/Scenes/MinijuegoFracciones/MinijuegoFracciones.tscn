@@ -2,12 +2,202 @@
 
 [ext_resource type="Script" uid="uid://bct2qmkugbheo" path="res://Assets/Scripts/MinijuegoFracciones/MinijuegoFracciones.gd" id="1_362n5"]
 [ext_resource type="Script" uid="uid://cf551q3u4wg7l" path="res://Assets/Scripts/MinijuegoFracciones/FraccionManager.gd" id="1_q4mjs"]
+[ext_resource type="Resource" uid="uid://dcm8gsx3d3n3r" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/pan.tres" id="2_7t1fx"]
+[ext_resource type="Resource" uid="uid://bfoduqrbg0bxf" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/pizza.tres" id="3_2cjcd"]
+[ext_resource type="Script" uid="uid://c7yfkdavjcy5e" path="res://Assets/Scripts/MinijuegoFracciones/MecanicaCortes.gd" id="3_361fe"]
 [ext_resource type="PackedScene" uid="uid://dwux8qovwmjur" path="res://Assets/Scenes/MinijuegoFracciones/HUDFracciones.tscn" id="3_qrku0"]
+[ext_resource type="Script" uid="uid://ylejgjj11wc4" path="res://Assets/Scripts/MinijuegoFracciones/VistaPieza2D.gd" id="4_by8qh"]
+[ext_resource type="Resource" uid="uid://blo56faghlg8x" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/coca.tres" id="4_e2j4g"]
+[ext_resource type="Texture2D" uid="uid://cmdhuti4wqy7t" path="res://Assets/Art/MinijuegoFracciones/Mesa.png" id="5_bbuum"]
+[ext_resource type="Resource" uid="uid://dlg8md6roie4q" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/tarta.tres" id="5_g02cy"]
+[ext_resource type="Resource" uid="uid://b6y30dvplj6kd" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/chocolate.tres" id="6_6vsln"]
+[ext_resource type="Texture2D" uid="uid://dijxouixel3x4" path="res://Assets/Art/MinijuegoFracciones/Plato.png" id="6_kkl03"]
+[ext_resource type="Texture2D" uid="uid://befuxpkp7hvqd" path="res://Assets/Art/MinijuegoFracciones/Pizza-recortada.png" id="6_w2c6y"]
+[ext_resource type="Script" uid="uid://dihivs3kiei0o" path="res://Assets/Scripts/MinijuegoFracciones/Plato2D.gd" id="9_w2c6y"]
+[ext_resource type="Texture2D" uid="uid://dvw5grqfb423r" path="res://Assets/Art/MinijuegoFracciones/CuchilloMedio.png" id="16_1c6m5"]
+[ext_resource type="Script" uid="uid://melsa01ynu0h" path="res://Assets/Scripts/MinijuegoFracciones/Cuchillos.gd" id="16_cw8y2"]
+[ext_resource type="Texture2D" uid="uid://dyi8ehhse5c07" path="res://Assets/Art/MinijuegoFracciones/CuchilloTercio.png" id="17_cw8y2"]
+[ext_resource type="Texture2D" uid="uid://cd7dpshp7eng8" path="res://Assets/Art/MinijuegoFracciones/CuchilloQuinto.png" id="18_udnjd"]
+[ext_resource type="Texture2D" uid="uid://dt76x87qtngy0" path="res://Assets/Art/MinijuegoFracciones/BotónMarcapáginas.PNG" id="19_cw8y2"]
+[ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="20_udnjd"]
+[ext_resource type="Texture2D" uid="uid://bd42ngx3x0gya" path="res://Assets/Art/MinijuegoFracciones/CajaInfo.png" id="21_hn6dd"]
+[ext_resource type="FontFile" uid="uid://c5jbnynqi3nyq" path="res://Assets/Art/Fonts/KGPerfectPenmanship.ttf" id="22_bgv0m"]
+[ext_resource type="FontFile" uid="uid://doug1c31liv3a" path="res://Assets/Art/Fonts/Canda Tawa Regular.ttf" id="22_pfvjm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_va18v"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.39607844, 0.09019608, 0.08627451, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="MinijuegoFracciones" type="Node2D" unique_id=1945011361]
 script = ExtResource("1_362n5")
+alimento_pan = ExtResource("2_7t1fx")
+alimento_pizza = ExtResource("3_2cjcd")
+alimento_coca = ExtResource("4_e2j4g")
+alimento_tarta = ExtResource("5_g02cy")
+alimento_chocolate = ExtResource("6_6vsln")
 
 [node name="FraccionManager" type="Node" parent="." unique_id=2093196676]
 script = ExtResource("1_q4mjs")
 
+[node name="MecanicaCortes" type="Node" parent="." unique_id=1918262034]
+script = ExtResource("3_361fe")
+
+[node name="VistaPieza2D" type="Node2D" parent="." unique_id=1538832752 node_paths=PackedStringArray("sprite_referencia")]
+z_index = 2
+position = Vector2(576, 380)
+script = ExtResource("4_by8qh")
+sprite_referencia = NodePath("AlimentoReferencia")
+
+[node name="AlimentoReferencia" type="Sprite2D" parent="VistaPieza2D" unique_id=2086642003]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("6_w2c6y")
+
 [node name="HudFracciones" parent="." unique_id=196385560 instance=ExtResource("3_qrku0")]
+offset = Vector2(250, 0)
+transform = Transform2D(1, 0, 0, 1, 250, 0)
+
+[node name="BarraDivision" type="Panel" parent="." unique_id=1317915031]
+z_index = 2
+offset_left = 801.0
+offset_top = 58.0
+offset_right = 851.0
+offset_bottom = 70.0
+theme = ExtResource("20_udnjd")
+theme_override_styles/panel = SubResource("StyleBoxFlat_va18v")
+
+[node name="Mesa" type="Sprite2D" parent="." unique_id=1531496573]
+position = Vector2(575.1114, 323.62497)
+scale = Vector2(0.36957148, 0.36957145)
+texture = ExtResource("5_bbuum")
+
+[node name="Plato" type="Sprite2D" parent="." unique_id=1729757959]
+position = Vector2(158, 34.000004)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("6_kkl03")
+script = ExtResource("9_w2c6y")
+
+[node name="Cuchillos" type="Node2D" parent="." unique_id=1620768385]
+script = ExtResource("16_cw8y2")
+
+[node name="Pivot2" type="Node2D" parent="Cuchillos" unique_id=681821719]
+position = Vector2(920, 300)
+
+[node name="Cuchillo2" type="Sprite2D" parent="Cuchillos/Pivot2" unique_id=1566486396]
+position = Vector2(8.999939, -98.000015)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("16_1c6m5")
+
+[node name="Pivot3" type="Node2D" parent="Cuchillos" unique_id=30982466]
+position = Vector2(1003, 300)
+
+[node name="Cuchillo3" type="Sprite2D" parent="Cuchillos/Pivot3" unique_id=1133123467]
+position = Vector2(8.999939, -98)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("17_cw8y2")
+
+[node name="Pivot5" type="Node2D" parent="Cuchillos" unique_id=1029401827]
+position = Vector2(1080, 300)
+
+[node name="Cuchillo5" type="Sprite2D" parent="Cuchillos/Pivot5" unique_id=1496280133]
+position = Vector2(9, -98)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("18_udnjd")
+
+[node name="DestinoCorte" type="Marker2D" parent="Cuchillos" unique_id=516821022]
+position = Vector2(579, 500)
+
+[node name="Postit" type="Sprite2D" parent="." unique_id=1290460608]
+position = Vector2(826.00006, 73)
+rotation = 1.5707964
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("19_cw8y2")
+
+[node name="NotaAviso" type="Control" parent="." unique_id=2060652882]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 417.0
+offset_right = 44.0
+offset_bottom = 457.0
+
+[node name="CajaInfo" type="Sprite2D" parent="NotaAviso" unique_id=402957815]
+z_index = 4
+position = Vector2(172, 282.00006)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("21_hn6dd")
+
+[node name="TextoDenominador" type="Label" parent="NotaAviso" unique_id=1759754062]
+visible = false
+z_index = 5
+layout_mode = 0
+offset_left = 16.0
+offset_top = 21.0
+offset_right = 597.0
+offset_bottom = 198.0
+theme = ExtResource("20_udnjd")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("22_pfvjm")
+theme_override_font_sizes/font_size = 50
+text = "¡Ups! No has dividido el
+alimento en las partes que
+indica el denominador."
+horizontal_alignment = 1
+
+[node name="TextoNumerador" type="Label" parent="NotaAviso" unique_id=1720837878]
+visible = false
+z_index = 5
+layout_mode = 0
+offset_left = 42.0
+offset_top = 43.0
+offset_right = 538.0
+offset_bottom = 214.0
+theme = ExtResource("20_udnjd")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("22_pfvjm")
+theme_override_font_sizes/font_size = 50
+text = "¡Casi! Selecciona las partes
+que indica el numerador."
+horizontal_alignment = 1
+
+[node name="TextoPorciones" type="Label" parent="NotaAviso" unique_id=626780713]
+visible = false
+z_index = 5
+layout_mode = 0
+offset_left = 12.0
+offset_top = 23.0
+offset_right = 593.0
+offset_bottom = 170.0
+theme = ExtResource("20_udnjd")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("22_pfvjm")
+theme_override_font_sizes/font_size = 50
+text = "¡Has hecho demasiadas
+porciones! Inténtalo otra vez."
+horizontal_alignment = 1
+
+[node name="Enhorabuena" type="Label" parent="." unique_id=1006073003]
+visible = false
+z_index = 5
+offset_left = 283.0
+offset_top = 303.0
+offset_right = 872.0
+offset_bottom = 513.0
+theme = ExtResource("20_udnjd")
+theme_override_colors/font_outline_color = Color(0.39607844, 0.6156863, 0.08627451, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("22_bgv0m")
+theme_override_font_sizes/font_size = 75
+text = "¡¡ENHORABUENA!!
+"
+horizontal_alignment = 1

@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://dwux8qovwmjur"]
 
 [ext_resource type="Script" uid="uid://gy4tpwlsr3om" path="res://Assets/Scripts/MinijuegoFracciones/HUDFracciones.gd" id="1_weqsk"]
+[ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="2_5b5c4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_weqsk"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_va18v"]
-color = Color(1, 1, 1, 1)
+color = Color(1, 1, 1, 0)
 grow_begin = -20.0
 grow_end = -20.0
 thickness = 3
@@ -32,6 +33,9 @@ layout_mode = 2
 
 [node name="LabelNumerador" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1035824699]
 layout_mode = 2
+theme = ExtResource("2_5b5c4")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.39607844, 0.09019608, 0.08627451, 1)
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -42,6 +46,9 @@ theme_override_styles/separator = SubResource("StyleBoxLine_va18v")
 
 [node name="LabelDenominador" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1802194903]
 layout_mode = 2
+theme = ExtResource("2_5b5c4")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.39607844, 0.09019608, 0.08627451, 1)
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 vertical_alignment = 1

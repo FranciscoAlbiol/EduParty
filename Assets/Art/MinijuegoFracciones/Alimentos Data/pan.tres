@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AlimentoData" format=3 uid="uid://dcm8gsx3d3n3r"]
+
+[ext_resource type="Script" uid="uid://bn4ssd7gnk1cf" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/AlimentoData.gd" id="1_dbe21"]
+[ext_resource type="Texture2D" uid="uid://7onmh4wl8k8l" path="res://Assets/Art/MinijuegoFracciones/Pan-recortada.png" id="2_dbe21"]
+
+[resource]
+script = ExtResource("1_dbe21")
+nombre = "Pan"
+textura = ExtResource("2_dbe21")
+metadata/_custom_type_script = "uid://bn4ssd7gnk1cf"
