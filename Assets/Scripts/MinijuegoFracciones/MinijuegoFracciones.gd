@@ -11,7 +11,7 @@ extends Node2D
 @onready var texto_denominador: Label = $NotaAviso/TextoDenominador
 @onready var texto_numerador: Label = $NotaAviso/TextoNumerador
 @onready var texto_porciones: Label = $NotaAviso/TextoPorciones
-@onready var texto_enhorabuena: Label = $Enhorabuena
+@onready var texto_enhorabuena: Sprite2D = $EnhorabuenaTexto
 @onready var barra_hud: Panel = $BarraDivision
 @onready var postit: Sprite2D = $Postit
 
@@ -313,11 +313,12 @@ func _ocultar_mensajes() -> void:
 	texto_numerador.hide()
 	texto_porciones.hide()
 	
-func _mostrar_mensaje_animado(label: Label) -> void:
 
-	label.pivot_offset = label.size / 2.0
-	label.scale = Vector2(0.5, 0.5)
-	label.show()
+func _mostrar_mensaje_animado(texto: Sprite2D) -> void:
+
+	texto.centered = true
+	texto.scale = Vector2(0.5, 0.5)
+	texto.show()
 
 	var tween := create_tween()
 
@@ -325,18 +326,19 @@ func _mostrar_mensaje_animado(label: Label) -> void:
 	tween.set_ease(Tween.EASE_OUT)
 
 	tween.tween_property(
-		label,
+		texto,
 		"scale",
 		Vector2(1.04, 1.04),
 		0.2
 	)
 
 	tween.tween_property(
-		label,
+		texto,
 		"scale",
 		Vector2.ONE,
 		0.1
 	)
+
 	
 func _mostrar_aviso(label: Label) -> void:
 	_ocultar_mensajes()

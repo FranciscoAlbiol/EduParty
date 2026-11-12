@@ -18,11 +18,11 @@
 [ext_resource type="Script" uid="uid://melsa01ynu0h" path="res://Assets/Scripts/MinijuegoFracciones/Cuchillos.gd" id="16_cw8y2"]
 [ext_resource type="Texture2D" uid="uid://dyi8ehhse5c07" path="res://Assets/Art/MinijuegoFracciones/CuchilloTercio.png" id="17_cw8y2"]
 [ext_resource type="Texture2D" uid="uid://cd7dpshp7eng8" path="res://Assets/Art/MinijuegoFracciones/CuchilloQuinto.png" id="18_udnjd"]
-[ext_resource type="Texture2D" uid="uid://dt76x87qtngy0" path="res://Assets/Art/MinijuegoFracciones/BotónMarcapáginas.PNG" id="19_cw8y2"]
+[ext_resource type="Texture2D" uid="uid://b0jd703yqtw17" path="res://Assets/Art/UI/BotónMarcapáginas.PNG" id="20_i7fgb"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="20_udnjd"]
-[ext_resource type="Texture2D" uid="uid://bd42ngx3x0gya" path="res://Assets/Art/MinijuegoFracciones/CajaInfo.png" id="21_hn6dd"]
-[ext_resource type="FontFile" uid="uid://c5jbnynqi3nyq" path="res://Assets/Art/Fonts/KGPerfectPenmanship.ttf" id="22_bgv0m"]
+[ext_resource type="Texture2D" uid="uid://uvqoxky11j7c" path="res://Assets/Art/UI/CajaInfo.png" id="21_nx6ov"]
 [ext_resource type="FontFile" uid="uid://doug1c31liv3a" path="res://Assets/Art/Fonts/Canda Tawa Regular.ttf" id="22_pfvjm"]
+[ext_resource type="Texture2D" uid="uid://cxf5lkotqhot8" path="res://Assets/Art/UI/EnhorabuenaTexto.png" id="24_yn1kk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_va18v"]
 bg_color = Color(1, 1, 1, 1)
@@ -118,7 +118,7 @@ position = Vector2(579, 500)
 position = Vector2(826.00006, 73)
 rotation = 1.5707964
 scale = Vector2(0.3, 0.3)
-texture = ExtResource("19_cw8y2")
+texture = ExtResource("20_i7fgb")
 
 [node name="NotaAviso" type="Control" parent="." unique_id=2060652882]
 layout_mode = 3
@@ -132,7 +132,7 @@ offset_bottom = 457.0
 z_index = 4
 position = Vector2(172, 282.00006)
 scale = Vector2(0.35, 0.35)
-texture = ExtResource("21_hn6dd")
+texture = ExtResource("21_nx6ov")
 
 [node name="TextoDenominador" type="Label" parent="NotaAviso" unique_id=1759754062]
 visible = false
@@ -186,18 +186,7 @@ text = "¡Has hecho demasiadas
 porciones! Inténtalo otra vez."
 horizontal_alignment = 1
 
-[node name="Enhorabuena" type="Label" parent="." unique_id=1006073003]
-visible = false
+[node name="EnhorabuenaTexto" type="Sprite2D" parent="." unique_id=656798051]
 z_index = 5
-offset_left = 283.0
-offset_top = 303.0
-offset_right = 872.0
-offset_bottom = 513.0
-theme = ExtResource("20_udnjd")
-theme_override_colors/font_outline_color = Color(0.39607844, 0.6156863, 0.08627451, 1)
-theme_override_constants/outline_size = 30
-theme_override_fonts/font = ExtResource("22_bgv0m")
-theme_override_font_sizes/font_size = 75
-text = "¡¡ENHORABUENA!!
-"
-horizontal_alignment = 1
+position = Vector2(568, 354)
+texture = ExtResource("24_yn1kk")

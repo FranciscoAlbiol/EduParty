@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dt76x87qtngy0"
-path="res://.godot/imported/BotónMarcapáginas.PNG-2add6dae5b4f4638b05e779c31640135.ctex"
+uid="uid://ciw0fvqs5u5sh"
+path="res://.godot/imported/pizzaejemplo2.png-1edd4fa5e4339e5f886f35fcee257343.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/MinijuegoFracciones/BotónMarcapáginas.PNG"
-dest_files=["res://.godot/imported/BotónMarcapáginas.PNG-2add6dae5b4f4638b05e779c31640135.ctex"]
+source_file="res://Assets/Art/UI/pizzaejemplo2.png"
+dest_files=["res://.godot/imported/pizzaejemplo2.png-1edd4fa5e4339e5f886f35fcee257343.ctex"]
 
 [params]
 
