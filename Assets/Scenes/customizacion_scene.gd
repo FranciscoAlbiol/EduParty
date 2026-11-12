@@ -151,6 +151,7 @@ func start_game() :
 	get_tree().change_scene_to_file(main_game_scene)
 	
 func change_player_color(player : int, color : Color) :
+	DataManager.set_player_color(player + 1, color)
 	var current_player = players[player]
 	
 	var mat = current_player.get_active_material(0) as StandardMaterial3D

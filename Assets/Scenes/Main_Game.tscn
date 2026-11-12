@@ -119,4 +119,5 @@ dice = [NodePath("Dice1")]
 visible = false
 
 [editable path="CanvasLayer"]
+[editable path="Path3D/Player 1/PawnSmooth"]
 [editable path="Dice"]

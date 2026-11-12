@@ -1,0 +1,53 @@
+extends Node
+
+class customization:
+	var player_color: Color
+	var player_hat: int
+
+@export_group("Minigames")
+@export var minigames : Array[String] = [] #esto, en algun punto, moverlo a un "data" autoload
+var active_minigame
+
+#PLAYER DATA
+var player_data : Dictionary[int, customization]
+
+
+func _ready() -> void:
+	#INICIALIZAR LOS VALORES DE LOS JUGADORES
+	var p1_data = customization.new()
+	p1_data.player_color = Color.RED
+	p1_data.player_hat = 0
+	
+	var p2_data = customization.new()
+	p2_data.player_color = Color.ORANGE
+	p2_data.player_hat = 0
+	
+	var p3_data = customization.new()
+	p3_data.player_color = Color.LAWN_GREEN
+	p3_data.player_hat = 0
+	
+	var p4_data = customization.new()
+	p4_data.player_color = Color.SKY_BLUE
+	p4_data.player_hat = 0
+	
+
+	player_data = {
+		1: p1_data,
+		2: p2_data,
+		3: p3_data,
+		4: p4_data
+	}
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+	
+func set_player_color(player : int, new_color : Color) :
+	player_data[player].player_color = new_color
+	
+func get_player_color(player : int) -> Color:
+	return player_data[player].player_color
+
+func set_player_hat(player : int, new_hat : int) :
+	player_data[player].player_hat = new_hat
