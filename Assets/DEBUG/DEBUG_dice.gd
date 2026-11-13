@@ -1,18 +1,33 @@
 extends Button
 
+
 var rng = RandomNumberGenerator.new()
 @export var follower : Follower
 @onready var dice: Node3D = $"../../Dice"
+@onready var dice_1: Dice = $"../../Dice/Dice1"
+@onready var extra_dice : Dice = $"../../Dice/Dice2"
+
 @onready var board: Node3D = $"../.."
 
 var dice_thrown = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	var first_place : DataManager.dice_reward = DataManager.dice_reward.new()
+	first_place.reward = [dice_1, extra_dice]
+	
+	var second_place : DataManager.dice_reward = DataManager.dice_reward.new()
+	second_place.reward = [dice_1]
+	
+	var third_place : DataManager.dice_reward = DataManager.dice_reward.new()
+	third_place.reward = [dice_1]
+	
+	var last_place : DataManager.dice_reward = DataManager.dice_reward.new()
+	last_place.reward = [dice_1]
+	
+	DataManager.minigame_rewards = [first_place, second_place, third_place, last_place]
 
 func _unhandled_input(event: InputEvent) -> void:
-	print("MANDO" + str(board.current_turn) + "_Derecha")
 	if Input.is_action_just_pressed("MANDO" + str(board.current_turn) + "_Confirmar"):
 		if not board.dice_thrown_this_turn : throw_dice()
 
@@ -22,10 +37,17 @@ func _process(delta: float) -> void:
 
 func throw_dice():
 	board.dice_thrown_this_turn = true
-	var num = dice.calculate_points()
+	var die = get_player_dice()
+	var num = dice.calculate_points(die)
 	await get_tree().create_timer(1.5 + 2).timeout #1.5 : roll_duration (esto esta cogido con pinzas)
 	follower.move(num)
 	print(num)
+
+func get_player_dice() -> Array[Dice] :
+	var position = DataManager.get_player_win_position(board.current_turn)
+	print("POSICION ", position)
+	
+	return DataManager.minigame_rewards[position - 1].reward
 
 func _on_pressed() -> void:
 	var num = dice.calculate_points()

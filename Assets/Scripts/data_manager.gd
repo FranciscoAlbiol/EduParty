@@ -1,8 +1,18 @@
 extends Node
 
+class dice_reward:
+	var reward : Array[Dice]
+
 class customization:
 	var player_color: Color
 	var player_hat: int
+
+enum dice_type {
+	d6,
+	d4,
+	d0,
+	nd4
+}
 
 @export_group("Minigames")
 @export var minigames : Array[String] = [] #esto, en algun punto, moverlo a un "data" autoload
@@ -13,11 +23,12 @@ var player_data : Dictionary[int, customization]
 
 var win_order_minigame : Dictionary[int, int]  = { #jugador / posicion
 	1: 0,
-	2: 0,
-	3: 0,
-	4: 0
+	2: 1,
+	3: 2,
+	4: 3
 }
 
+var minigame_rewards : Array[dice_reward] = []
 
 func _ready() -> void:
 	#INICIALIZAR LOS VALORES DE LOS JUGADORES
@@ -52,8 +63,13 @@ func _process(delta: float) -> void:
 
 func set_player_win_position(player : int, position : int) :
 	win_order_minigame[player] = position
+	print("Jugador ", player, " en posicion ", win_order_minigame[player])
+	print("Recompensa ", minigame_rewards[position])
 
 func get_player_win_position(player : int) -> int :
+	print("Cogiendo resultados:")
+	print("Jugador: ", player)
+	print("Posición: ", win_order_minigame[player])
 	return win_order_minigame[player]
 
 func set_player_color(player : int, new_color : Color) :

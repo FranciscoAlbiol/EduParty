@@ -13,8 +13,9 @@ func _ready() -> void:
 			minigame.minigame_ended.connect(check_end_minigame)
 
 
-func check_end_minigame():
-	players_finished += 1
+func check_end_minigame(player : int):
+	players_finished += 1 #del 1 al 4
+	DataManager.set_player_win_position(player, players_finished)
 	if players_finished >= total_players:
 		print("Everyone finished")
 		all_players_finished_minigame.emit()

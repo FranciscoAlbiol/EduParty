@@ -1,4 +1,5 @@
 extends Node3D
+class_name Dice
 
 const FACE_VECTORS = {
 	6: Vector3.UP,     4: Vector3.RIGHT, 1: Vector3.FORWARD,
