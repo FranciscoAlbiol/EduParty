@@ -12,6 +12,9 @@
 [ext_resource type="Resource" uid="uid://cf2eaevgelh35" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Neptuno.tres" id="10_cskbd"]
 [ext_resource type="Texture2D" uid="uid://cwkmladsqg6gk" path="res://Assets/Art/MinijuegoPlanetas/FondoOrbitas.png" id="11_60l5h"]
 [ext_resource type="Texture2D" uid="uid://bqq2vko34maid" path="res://Assets/Art/MinijuegoPlanetas/Garra.png" id="12_60l5h"]
+[ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="13_0f1tt"]
+[ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="14_ipx8q"]
+[ext_resource type="Texture2D" uid="uid://cxf5lkotqhot8" path="res://Assets/Art/UI/EnhorabuenaTexto.png" id="15_ipx8q"]
 
 [node name="MiniuegoPlanetas" type="Node2D" unique_id=1545666963]
 script = ExtResource("1_84n76")
@@ -63,3 +66,22 @@ texture = ExtResource("12_60l5h")
 
 [node name="GrabPoint" type="Marker2D" parent="Garra" unique_id=1115812863]
 position = Vector2(0, 336)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=709166434]
+
+[node name="NombrePlaneta" type="Label" parent="CanvasLayer" unique_id=1987859991]
+offset_left = 161.0
+offset_top = 425.0
+offset_right = 271.0
+offset_bottom = 460.0
+theme = ExtResource("13_0f1tt")
+theme_override_fonts/font = ExtResource("14_ipx8q")
+theme_override_font_sizes/font_size = 30
+text = "Neptuno"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnhorabuenaTexto" type="Sprite2D" parent="." unique_id=32604620]
+z_index = 5
+position = Vector2(642, 249)
+texture = ExtResource("15_ipx8q")
