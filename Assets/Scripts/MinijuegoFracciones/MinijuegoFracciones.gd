@@ -1,6 +1,8 @@
 
 extends Node2D
 
+@export var player = 1
+
 @onready var fraccion_manager: FraccionManager = $FraccionManager
 @onready var hud_fracciones: CanvasLayer = $HudFracciones
 @onready var mecanica_cortes: MecanicaCortes = $MecanicaCortes
@@ -93,25 +95,25 @@ func _process(_delta: float) -> void:
 	if reinicio_en_curso or transicion_en_curso or accion_cuchillo_en_curso:
 		return
 
-	if Input.is_action_just_pressed("MANDO1_Arriba"):
+	if Input.is_action_just_pressed("MANDO" + str(player) + "_Arriba"):
 		_cambiar_seleccion_y_devolver(1)
 
-	elif Input.is_action_just_pressed("MANDO1_Abajo"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_Abajo"):
 		_cambiar_seleccion_y_devolver(-1)
 
-	elif Input.is_action_just_pressed("MANDO1_BotonArriba"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_BotonArriba"):
 		_ejecutar_corte(2)
 
-	elif Input.is_action_just_pressed("MANDO1_BotonIzquierda"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_BotonIzquierda"):
 		_ejecutar_corte(3)
 
-	elif Input.is_action_just_pressed("MANDO1_Cancelar"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_Cancelar"):
 		_ejecutar_corte(5)
 
-	elif Input.is_action_just_pressed("MANDO1_Confirmar"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_Confirmar"):
 		_confirmar_entrega_con_cuchillo()
 
-	elif Input.is_action_just_pressed("MANDO1_R2"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_R2"):
 		_reiniciar_con_cuchillo()
 
 func _ejecutar_corte(numero: int) -> void:
