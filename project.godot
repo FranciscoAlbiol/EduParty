@@ -14,6 +14,10 @@ config/name="Didacticos"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://buvskeh3d3f2g"
 
+[autoload]
+
+DataManager="*uid://b4c6crfc4tkyt"
+
 [display]
 
 window/stretch/mode="canvas_items"

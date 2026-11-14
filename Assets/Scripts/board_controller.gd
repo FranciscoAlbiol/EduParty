@@ -5,6 +5,8 @@ var current_turn : int = 1
 
 var load_minigame_next = false
 
+var dice_thrown_this_turn = false
+
 @export_group("Game Objects")
 @export var camera_3d : Camera3D
 @export var dice : Node3D

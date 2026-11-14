@@ -18,6 +18,20 @@ var current_player
 @onready var camera_3d: Camera3D = $"../Camera3D"
 @onready var board_controller : Node = $".."
 
+func _ready() -> void:
+	set_players_colors()
+
+func set_players_colors():
+	var current_player = player_1.get_child(0).get_child(0)
+	var mat = current_player.get_active_material(0) as StandardMaterial3D
+	if mat:
+		mat.albedo_color = DataManager.get_player_color(1)
+	
+	current_player = player_2.get_child(0)
+	mat = current_player.get_active_material(0) as StandardMaterial3D
+	if mat:
+		mat.albedo_color = DataManager.get_player_color(2)
+
 func go_to_point(point : int, player : Node3D, duration : int):
 	var point_position: Vector3 = curve.get_point_position(point)
 		
@@ -28,6 +42,7 @@ func go_to_point(point : int, player : Node3D, duration : int):
 	var tween = create_tween()
 	tween.tween_property(player, "progress_ratio", target_ratio, duration*0.8)
 	await tween.finished
+	board_controller.dice_thrown_this_turn = false
 	
 func move(add: int) -> void:
 	var active_player_index = board_controller.players.find(board_controller.current_player)

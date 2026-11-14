@@ -6,7 +6,7 @@ extends Node3D
 func _ready() -> void:
 	pass # Replace with function body.
 
-func calculate_points() -> int:
+func calculate_points(dice : Array[Dice]) -> int:
 	var total_points = 0
 	
 	for die in dice:
@@ -22,5 +22,4 @@ func calculate_points() -> int:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("ui_accept"):
-		print(calculate_points())
+	pass

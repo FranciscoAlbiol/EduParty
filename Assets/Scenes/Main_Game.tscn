@@ -115,8 +115,12 @@ mesh = SubResource("PlaneMesh_fg4av")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0532718, 0)
 dice = [NodePath("Dice1")]
 
+[node name="Dice2" parent="Dice" index="1" unique_id=1557108031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3151121, 0, 0)
+
 [node name="NegativeDice" parent="Dice" index="2" unique_id=2030331914]
 visible = false
 
 [editable path="CanvasLayer"]
+[editable path="Path3D/Player 1/PawnSmooth"]
 [editable path="Dice"]
