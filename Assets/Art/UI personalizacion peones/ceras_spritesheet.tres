@@ -1,8 +1,3 @@
 [gd_resource type="AtlasTexture" format=3 uid="uid://gu1ph178b7w6"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l261x"]
-load_path = "res://.godot/imported/Ceras.png-cdbcada17c492a21bfbf1f6da9217a0a.ctex"
-
 [resource]
-atlas = SubResource("CompressedTexture2D_l261x")
-region = Rect2(20, 23, 129, 481)
