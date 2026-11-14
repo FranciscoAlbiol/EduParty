@@ -42,8 +42,8 @@ scale = Vector2(0.35, 0.35)
 texture = ExtResource("2_412of")
 
 [node name="Fracciones" type="Sprite2D" parent="Fondos" unique_id=232385255]
-position = Vector2(578.3992, 324.5)
-scale = Vector2(1.3451144, 1.3451145)
+position = Vector2(570.35345, 328.99997)
+scale = Vector2(1.3638253, 1.3638254)
 texture = ExtResource("1_3bv03")
 
 [node name="Panel" type="Panel" parent="Fondos" unique_id=3375682]
@@ -59,19 +59,17 @@ position = Vector2(923, 523.99994)
 scale = Vector2(0.35, 0.35)
 script = ExtResource("1_ydsl3")
 
-[node name="TítuloTutorial" type="Sprite2D" parent="ControladorPantallas" unique_id=1436452490]
-visible = false
-z_index = 3
-position = Vector2(-851.4282, -1231.4282)
-scale = Vector2(0.9999998, 0.9999998)
-texture = ExtResource("3_2lopr")
-
 [node name="Fracciones" type="Node2D" parent="ControladorPantallas" unique_id=1841935061]
 position = Vector2(-2637.1426, -1497.1426)
 scale = Vector2(2.8571427, 2.8571427)
 
+[node name="TituloTutorial" type="Sprite2D" parent="ControladorPantallas/Fracciones" unique_id=1436452490]
+z_index = 3
+position = Vector2(625, 93)
+scale = Vector2(0.34999993, 0.34999993)
+texture = ExtResource("3_2lopr")
+
 [node name="PantallaVideo" type="Node2D" parent="ControladorPantallas/Fracciones" unique_id=1691282368]
-visible = false
 
 [node name="MarcoVideo" type="Panel" parent="ControladorPantallas/Fracciones/PantallaVideo" unique_id=1096881753]
 z_index = 7
@@ -136,16 +134,16 @@ stretch_mode = 0
 
 [node name="Label" type="Label" parent="ControladorPantallas/Fracciones/PantallaVideo/BotonReglas" unique_id=1864396003]
 layout_mode = 0
-offset_left = 77.14285
-offset_top = 31.428743
-offset_right = 360.14285
-offset_bottom = 146.42874
+offset_left = 88.57156
+offset_top = 34.28592
+offset_right = 371.57156
+offset_bottom = 149.28592
 theme = ExtResource("4_022sv")
 theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
 theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
 theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("10_ydsl3")
-theme_override_font_sizes/font_size = 90
+theme_override_font_sizes/font_size = 80
 text = "Reglas"
 
 [node name="Pantalla1" type="Node2D" parent="ControladorPantallas/Fracciones" unique_id=66374833]
@@ -387,6 +385,7 @@ scale = Vector2(0.10895706, 0.108957045)
 texture = ExtResource("11_rsk7j")
 
 [node name="Pantalla2" type="Node2D" parent="ControladorPantallas/Fracciones" unique_id=1097719279]
+visible = false
 
 [node name="BotonAtras2" type="TextureButton" parent="ControladorPantallas/Fracciones/Pantalla2" unique_id=1538734896]
 z_index = 7
@@ -417,6 +416,35 @@ theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("10_ydsl3")
 theme_override_font_sizes/font_size = 80
 text = "Atrás"
+
+[node name="BotonControles" type="TextureButton" parent="ControladorPantallas/Fracciones/Pantalla2" unique_id=1290850016]
+z_index = 7
+offset_left = 923.0
+offset_top = 541.99994
+offset_right = 1366.4854
+offset_bottom = 719.14294
+scale = Vector2(0.35, 0.35)
+texture_normal = ExtResource("14_hocoa")
+texture_pressed = ExtResource("9_005jw")
+texture_hover = ExtResource("10_bqc55")
+texture_disabled = ExtResource("14_hocoa")
+texture_focused = ExtResource("14_hocoa")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ControladorPantallas/Fracciones/Pantalla2/BotonControles" unique_id=1248342062]
+layout_mode = 0
+offset_left = 34.28763
+offset_top = 37.142975
+offset_right = 397.28763
+offset_bottom = 152.14297
+theme = ExtResource("4_022sv")
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("10_ydsl3")
+theme_override_font_sizes/font_size = 80
+text = "Controles"
 
 [node name="Label12" type="Label" parent="ControladorPantallas/Fracciones/Pantalla2" unique_id=1542851304]
 z_index = 4
@@ -538,14 +566,15 @@ text = "El NUMERADOR es el número de porciones que tienes que SELECCIONAR."
 autowrap_mode = 2
 
 [node name="PantallaControles" type="Node2D" parent="ControladorPantallas/Fracciones" unique_id=1848157882]
+visible = false
 
-[node name="TítuloTutorial2" type="Sprite2D" parent="ControladorPantallas/Fracciones/PantallaControles" unique_id=1180231638]
+[node name="TituloControles" type="Sprite2D" parent="ControladorPantallas/Fracciones/PantallaControles" unique_id=1180231638]
 z_index = 3
-position = Vector2(625, 93)
-scale = Vector2(0.34999993, 0.34999993)
+position = Vector2(621.99994, 92.99995)
+scale = Vector2(0.39392737, 0.3939274)
 texture = ExtResource("18_bqc55")
 
-[node name="BotonAtras2" type="TextureButton" parent="ControladorPantallas/Fracciones/PantallaControles" unique_id=284919544]
+[node name="BotonAtras3" type="TextureButton" parent="ControladorPantallas/Fracciones/PantallaControles" unique_id=284919544]
 z_index = 7
 offset_left = 289.99988
 offset_top = 542.0
@@ -560,12 +589,12 @@ texture_focused = ExtResource("14_hocoa")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="ControladorPantallas/Fracciones/PantallaControles/BotonAtras2" unique_id=2023223035]
+[node name="Label" type="Label" parent="ControladorPantallas/Fracciones/PantallaControles/BotonAtras3" unique_id=2023223035]
 layout_mode = 0
-offset_left = 280.00003
-offset_top = 37.14262
-offset_right = 643.0
-offset_bottom = 152.14262
+offset_left = 308.5714
+offset_top = 37.142796
+offset_right = 671.5713
+offset_bottom = 152.14279
 scale = Vector2(-1, 1)
 theme = ExtResource("4_022sv")
 theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
@@ -573,7 +602,36 @@ theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1
 theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("10_ydsl3")
 theme_override_font_sizes/font_size = 80
-text = "Atrás"
+text = "Reglas"
+
+[node name="BotonJugar" type="TextureButton" parent="ControladorPantallas/Fracciones/PantallaControles" unique_id=950578681]
+z_index = 7
+offset_left = 922.99994
+offset_top = 541.9999
+offset_right = 1366.4854
+offset_bottom = 719.1429
+scale = Vector2(0.35, 0.35)
+texture_normal = ExtResource("14_hocoa")
+texture_pressed = ExtResource("9_005jw")
+texture_hover = ExtResource("10_bqc55")
+texture_disabled = ExtResource("14_hocoa")
+texture_focused = ExtResource("14_hocoa")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ControladorPantallas/Fracciones/PantallaControles/BotonJugar" unique_id=1376339232]
+layout_mode = 0
+offset_left = 102.85916
+offset_top = 37.142975
+offset_right = 465.85916
+offset_bottom = 152.14297
+theme = ExtResource("4_022sv")
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("10_ydsl3")
+theme_override_font_sizes/font_size = 80
+text = "Jugar"
 
 [node name="Label12" type="Label" parent="ControladorPantallas/Fracciones/PantallaControles" unique_id=207703142]
 z_index = 4
@@ -692,4 +750,6 @@ autowrap_mode = 2
 [connection signal="pressed" from="ControladorPantallas/Fracciones/Pantalla1/BotonSiguiente" to="ControladorPantallas" method="_on_boton_siguiente_pressed"]
 [connection signal="pressed" from="ControladorPantallas/Fracciones/Pantalla1/BotonAtras" to="ControladorPantallas" method="_on_boton_atras_pressed"]
 [connection signal="pressed" from="ControladorPantallas/Fracciones/Pantalla2/BotonAtras2" to="ControladorPantallas" method="_on_boton_atras_2_pressed"]
-[connection signal="pressed" from="ControladorPantallas/Fracciones/PantallaControles/BotonAtras2" to="ControladorPantallas" method="_on_boton_atras_2_pressed"]
+[connection signal="pressed" from="ControladorPantallas/Fracciones/Pantalla2/BotonControles" to="ControladorPantallas" method="_on_boton_controles_pressed"]
+[connection signal="pressed" from="ControladorPantallas/Fracciones/PantallaControles/BotonAtras3" to="ControladorPantallas" method="_on_boton_atras_3_pressed"]
+[connection signal="pressed" from="ControladorPantallas/Fracciones/PantallaControles/BotonJugar" to="ControladorPantallas" method="_on_boton_jugar_pressed"]
