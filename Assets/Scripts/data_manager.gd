@@ -22,8 +22,8 @@ var active_minigame
 var player_data : Dictionary[int, customization]
 
 var win_order_minigame : Dictionary[int, int]  = { #jugador / posicion
-	1: 0,
-	2: 1,
+	1: 1,
+	2: 0,
 	3: 2,
 	4: 3
 }
@@ -62,14 +62,11 @@ func _process(delta: float) -> void:
 	pass
 
 func set_player_win_position(player : int, position : int) :
-	win_order_minigame[player] = position
-	print("Jugador ", player, " en posicion ", win_order_minigame[player])
-	print("Recompensa ", minigame_rewards[position])
+	var index = position - 1
+	win_order_minigame[player] = index
+	print("Jugador ", player, " en posición de índice ", index)
 
 func get_player_win_position(player : int) -> int :
-	print("Cogiendo resultados:")
-	print("Jugador: ", player)
-	print("Posición: ", win_order_minigame[player])
 	return win_order_minigame[player]
 
 func set_player_color(player : int, new_color : Color) :

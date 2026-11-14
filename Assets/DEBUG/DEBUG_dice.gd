@@ -44,12 +44,9 @@ func throw_dice():
 	print(num)
 
 func get_player_dice() -> Array[Dice] :
-	var position = DataManager.get_player_win_position(board.current_turn)
-	print("POSICION ", position)
-	
-	return DataManager.minigame_rewards[position - 1].reward
+	var position_index = DataManager.get_player_win_position(board.current_turn)
+	print("POSICION INDICE: ", position_index)
+	return DataManager.minigame_rewards[position_index].reward
 
 func _on_pressed() -> void:
-	var num = dice.calculate_points()
-	await get_tree().create_timer(1.5 + 2).timeout #1.5 : roll_duration (esto esta cogido con pinzas)
-	print(num)
+	throw_dice()
