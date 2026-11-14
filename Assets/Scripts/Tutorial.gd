@@ -1,53 +1,88 @@
+
 extends Node
 
-@onready var pantalla_video: Node2D = $Fracciones/PantallaVideo
-@onready var pantalla_1: Node2D = $Fracciones/Pantalla1
-@onready var pantalla_2: Node2D = $Fracciones/Pantalla2
-@onready var pantalla_controles: Node2D = $Fracciones/PantallaControles
-@onready var titulo_tutorial: Sprite2D = $Fracciones/TituloTutorial
+@onready var pantalla_video: Node2D = $Pantallas/PantallaVideo
+@onready var pantalla_1: Node2D = $Pantallas/Pantalla1
+@onready var pantalla_2 = get_node_or_null("Pantallas/Pantalla2")
+@onready var pantalla_controles: Node2D = $Pantallas/PantallaControles
+@onready var titulo_tutorial: Sprite2D = $Pantallas/TituloTutorial
+
+@export var tiene_dos_pantallas: bool = true
+
 
 func _ready() -> void:
 	titulo_tutorial.show()
 	pantalla_video.show()
 	pantalla_1.hide()
-	pantalla_2.hide()
 	pantalla_controles.hide()
-	
+
+	if pantalla_2 != null:
+		pantalla_2.hide()
+
+
+# VIDEO -> REGLAS
 func _on_boton_reglas_pressed() -> void:
 	titulo_tutorial.show()
 	pantalla_video.hide()
 	pantalla_1.show()
 
+
+# PANTALLA 1 -> PANTALLA 2
 func _on_boton_siguiente_pressed() -> void:
-	titulo_tutorial.show()
+	if pantalla_2 == null:
+		return
+
 	pantalla_1.hide()
 	pantalla_2.show()
 
 
+# PANTALLA 1 -> CONTROLES (una página)
+func _on_boton_controles_1_pressed() -> void:
+	titulo_tutorial.hide()
+	pantalla_1.hide()
+	pantalla_controles.show()
+
+
+# PANTALLA 1 -> VIDEO
 func _on_boton_atras_pressed() -> void:
-	titulo_tutorial.show()
 	pantalla_1.hide()
 	pantalla_video.show()
 
 
+# PANTALLA 2 -> PANTALLA 1
 func _on_boton_atras_2_pressed() -> void:
+	if pantalla_2 == null:
+		return
+
 	pantalla_2.hide()
 	pantalla_1.show()
-	
 
 
-func _on_boton_controles_pressed() -> void:
+# PANTALLA 2 -> CONTROLES (dos páginas)
+func _on_boton_controles_2_pressed() -> void:
+	if pantalla_2 == null:
+		return
+
 	titulo_tutorial.hide()
 	pantalla_2.hide()
 	pantalla_controles.show()
-	
 
 
+# CONTROLES -> VOLVER A REGLAS
 func _on_boton_atras_3_pressed() -> void:
 	titulo_tutorial.show()
 	pantalla_controles.hide()
-	pantalla_2.show()
+
+	if tiene_dos_pantallas and pantalla_2 != null:
+		pantalla_2.show()
+	else:
+		pantalla_1.show()
 
 
+# CONTROLES -> JUGAR
 func _on_boton_jugar_pressed() -> void:
+	pass
+
+
+func _on_boton_prueba_pressed() -> void:
 	pass # Replace with function body.
