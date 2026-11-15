@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bhc5g2bsburqh" path="res://Assets/Art/UI personalizacion peones/CajaCeras.png" id="3_e2133"]
 [ext_resource type="Script" uid="uid://di17x7av0vcfc" path="res://Assets/Scripts/Pantalla Customizacion/color_button.gd" id="4_w2nye"]
 [ext_resource type="Texture2D" uid="uid://dhnty83m2cgfe" path="res://Assets/Art/UI personalizacion peones/TapaCajaCeras.png" id="5_w2nye"]
+[ext_resource type="PackedScene" uid="uid://bf227370y8dd2" path="res://Assets/Scenes/selector_gorrito.tscn" id="7_sscre"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6g3i"]
 albedo_color = Color(0.7489787, 0, 0.08030068, 1)
@@ -426,6 +427,9 @@ environment = SubResource("Environment_qjfec")
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=983873517]
 transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 0.17614776, 0)
 texture = ExtResource("2_w2nye")
+
+[node name="Node3D" parent="." unique_id=1691650859 instance=ExtResource("7_sscre")]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.47565866, 0.5304435, 0.33116913)
 
 [connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect" to="." method="change_player_color"]
 [connection signal="pressed" from="CanvasLayer/UI/Botones color/ColorRect" to="CanvasLayer/UI/Botones color/ColorRect" method="select_color"]

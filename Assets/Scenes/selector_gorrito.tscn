@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bf227370y8dd2"]
+
+[ext_resource type="Texture2D" uid="uid://82i470qeu54a" path="res://Assets/Art/UI personalizacion peones/BocadilloAccesorios.png" id="1_y2xpr"]
+[ext_resource type="Script" uid="uid://dptgbv44kivji" path="res://Assets/Scripts/Pantalla Customizacion/hat_list.gd" id="2_l5a4n"]
+[ext_resource type="ArrayMesh" uid="uid://b6k3x4rtyiu68" path="res://Assets/Art/3D Models/Gorritos/eduparty_conotrafico.glb" id="3_ygtgb"]
+[ext_resource type="ArrayMesh" uid="uid://cuoe4hqddfbi" path="res://Assets/Art/3D Models/Gorritos/eduparty_hojita.glb" id="4_l5a4n"]
+
+[node name="Node3D" type="Sprite3D" unique_id=1691650859]
+texture = ExtResource("1_y2xpr")
+
+[node name="Hat_List" type="MeshInstance3D" parent="." unique_id=1665358584]
+transform = Transform3D(-0.8897339, 4.4227235e-09, 0, -7.778301e-08, -0.050590064, 0, 0, 0, 1, 0, -0.8535938, 0)
+mesh = ExtResource("3_ygtgb")
+script = ExtResource("2_l5a4n")
+list = Array[Mesh]([ExtResource("3_ygtgb"), ExtResource("4_l5a4n")])
