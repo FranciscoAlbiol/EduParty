@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Control
 
 @onready var label_numerador: Label = $PanelContainer/VBoxContainer/LabelNumerador
 @onready var label_denominador: Label = $PanelContainer/VBoxContainer/LabelDenominador

@@ -4,20 +4,49 @@
 
 [node name="Minijuego_Fracciones_4j" type="Node2D" unique_id=643070565]
 
-[node name="MinijuegoFracciones_J1" parent="." unique_id=1945011361 instance=ExtResource("1_bybs7")]
-scale = Vector2(0.45, 0.45)
+[node name="Cuadrante1" type="Control" parent="." unique_id=1316387653]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 576.0
+offset_bottom = 324.0
 
-[node name="MinijuegoFracciones_J2" parent="." unique_id=1648392155 instance=ExtResource("1_bybs7")]
-position = Vector2(630, 0)
-scale = Vector2(0.45, 0.45)
+[node name="MinijuegoFracciones_J1" parent="Cuadrante1" unique_id=1945011361 instance=ExtResource("1_bybs7")]
+scale = Vector2(0.5, 0.5)
+
+[node name="Cuadrante2" type="Control" parent="." unique_id=981212403]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 576.0
+offset_right = 1152.0
+offset_bottom = 324.0
+
+[node name="MinijuegoFracciones_J2" parent="Cuadrante2" unique_id=1648392155 instance=ExtResource("1_bybs7")]
+scale = Vector2(0.5, 0.5)
 player = 2
 
-[node name="MinijuegoFracciones_J3" parent="." unique_id=1495330119 instance=ExtResource("1_bybs7")]
-position = Vector2(0, 362)
-scale = Vector2(0.45, 0.45)
+[node name="Cuadrante3" type="Control" parent="." unique_id=1305035338]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_top = 324.0
+offset_right = 576.0
+offset_bottom = 648.0
+
+[node name="MinijuegoFracciones_J3" parent="Cuadrante3" unique_id=1495330119 instance=ExtResource("1_bybs7")]
+scale = Vector2(0.5, 0.5)
 player = 3
 
-[node name="MinijuegoFracciones_J4" parent="." unique_id=1722791367 instance=ExtResource("1_bybs7")]
-position = Vector2(630, 362)
-scale = Vector2(0.45, 0.45)
+[node name="Cuadrante4" type="Control" parent="." unique_id=628623696]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="MinijuegoFracciones_J4" parent="Cuadrante4" unique_id=1722791367 instance=ExtResource("1_bybs7")]
+scale = Vector2(0.5, 0.5)
 player = 4
