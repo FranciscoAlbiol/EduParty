@@ -5,7 +5,7 @@ extends Node3D
 @export_category("Botones de colores")
 @export var color_buttons : Array [ColorButton]
 @export var rows : int = 2
-@export var columns : int = 6 
+@export var columns : int = 12 
 
 @export_category("Escena a cargar")
 @export var main_game_scene : String
@@ -26,24 +26,24 @@ var p2_locked = false
 
 # Player 3 (Row 1, Col 0)
 var p3_color : ColorButton
-var p3_index_x : int = 0
+var p3_index_x : int = 2
 var p3_index_y : int = 1
 
 var p3_locked = true #deberia ser false pero de momento es true porque solo tengo 2 mandos
 
 # Player 4 (Row 1, Col 1)
 var p4_color : ColorButton
-var p4_index_x : int = 1
+var p4_index_x : int = 3
 var p4_index_y : int = 1
 
 var p4_locked = true #deberia ser false pero de momento es true porque solo tengo 2 mandos
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	p1_color = color_buttons[p1_index_y * columns + p1_index_x] #rojo
-	p2_color = color_buttons[p2_index_y * columns + p2_index_x] #naranja
-	p3_color = color_buttons[p3_index_y * columns + p3_index_x] #azul celeste
-	p4_color = color_buttons[p4_index_y * columns + p4_index_x] #rosa
+	p1_color = color_buttons[p1_index_x] #rojo
+	p2_color = color_buttons[p2_index_x] #naranja
+	p3_color = color_buttons[p3_index_x] #azul celeste
+	p4_color = color_buttons[p4_index_x] #rosa
 
 	change_player_color(0, p1_color.color)
 	change_player_color(1, p2_color.color)
@@ -112,12 +112,12 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 	elif Input.is_action_just_pressed(prefix + "_Izquierda"):
 		grid_x -= 1
 		moved = true
-	elif Input.is_action_just_pressed(prefix + "_Arriba"):
+	'''elif Input.is_action_just_pressed(prefix + "_Arriba"):
 		grid_y -= 1
 		moved = true
 	elif Input.is_action_just_pressed(prefix + "_Abajo"):
 		grid_y += 1
-		moved = true
+		moved = true'''
 
 	if moved:
 		grid_x = clamp(grid_x, 0, columns - 1)
