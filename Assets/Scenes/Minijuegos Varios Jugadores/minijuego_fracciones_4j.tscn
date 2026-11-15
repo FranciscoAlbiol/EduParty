@@ -1,25 +1,52 @@
 [gd_scene format=3 uid="uid://jbufl8bgn8mg"]
 
 [ext_resource type="PackedScene" uid="uid://d1gqu8lvpxbhi" path="res://Assets/Scenes/MinijuegoFracciones/MinijuegoFracciones.tscn" id="1_bybs7"]
-[ext_resource type="Script" uid="uid://brwt6af0raajf" path="res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_fracciones_4j.gd" id="1_caash"]
 
 [node name="Minijuego_Fracciones_4j" type="Node2D" unique_id=643070565]
-script = ExtResource("1_caash")
 
-[node name="MinijuegoFracciones_J1" parent="." unique_id=1945011361 instance=ExtResource("1_bybs7")]
+[node name="Cuadrante1" type="Control" parent="." unique_id=1316387653]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 576.0
+offset_bottom = 324.0
+
+[node name="MinijuegoFracciones_J1" parent="Cuadrante1" unique_id=1945011361 instance=ExtResource("1_bybs7")]
 scale = Vector2(0.5, 0.5)
 
-[node name="MinijuegoFracciones_J2" parent="." unique_id=1648392155 instance=ExtResource("1_bybs7")]
-position = Vector2(576, 0)
+[node name="Cuadrante2" type="Control" parent="." unique_id=981212403]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 576.0
+offset_right = 1152.0
+offset_bottom = 324.0
+
+[node name="MinijuegoFracciones_J2" parent="Cuadrante2" unique_id=1648392155 instance=ExtResource("1_bybs7")]
 scale = Vector2(0.5, 0.5)
 player = 2
 
-[node name="MinijuegoFracciones_J3" parent="." unique_id=1495330119 instance=ExtResource("1_bybs7")]
-position = Vector2(0, 324)
+[node name="Cuadrante3" type="Control" parent="." unique_id=1305035338]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_top = 324.0
+offset_right = 576.0
+offset_bottom = 648.0
+
+[node name="MinijuegoFracciones_J3" parent="Cuadrante3" unique_id=1495330119 instance=ExtResource("1_bybs7")]
 scale = Vector2(0.5, 0.5)
 player = 3
 
-[node name="MinijuegoFracciones_J4" parent="." unique_id=1722791367 instance=ExtResource("1_bybs7")]
-position = Vector2(576, 324)
+[node name="Cuadrante4" type="Control" parent="." unique_id=628623696]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="MinijuegoFracciones_J4" parent="Cuadrante4" unique_id=1722791367 instance=ExtResource("1_bybs7")]
 scale = Vector2(0.5, 0.5)
 player = 4

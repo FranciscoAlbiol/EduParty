@@ -9,15 +9,23 @@ const TOTAL_SLOTS = 8
 
 @export var planet_data : Array[Planeta_data] = []
 @export var player : int = 1
+@export var usar_tamano_cuadrante: bool = false
+@export var tamano_cuadrante: Vector2 = Vector2(576, 324)
+
+func obtener_tamano_pantalla() -> Vector2:
+	if usar_tamano_cuadrante:
+		return tamano_cuadrante
+	return get_viewport().get_visible_rect().size
 
 var escena_planeta = preload("res://Assets/Scenes/MinijuegoPlanetas/planeta.tscn")
 
-@onready var orbitas = $Orbitas
-@onready var garra = $Garra
-@onready var grab_point = $Garra/GrabPoint
-@onready var contenedor_planetas = $Planetas
-@onready var label_planeta: Label = $CanvasLayer/NombrePlaneta
-@onready var texto_enhorabuena: Sprite2D = $EnhorabuenaTexto
+@onready var orbitas = $Cuadrante/Orbitas
+@onready var garra = $Cuadrante/Garra
+@onready var grab_point = $Cuadrante/Garra/GrabPoint
+@onready var contenedor_planetas = $Cuadrante/Planetas
+@onready var label_planeta: Label = $Cuadrante/ControlLabel/NombrePlaneta
+@onready var control_label: Control = $Cuadrante/ControlLabel
+@onready var texto_enhorabuena: Sprite2D = $Cuadrante/EnhorabuenaTexto
 
 const OPACIDAD_LABEL := 0.4
 const OPACIDAD_LABEL_AGARRADO := 1.0
@@ -29,6 +37,8 @@ var planeta_agarrado: Node2D = null
 var ocupado: bool = false
 var altura_reposo_y: float = 0.0
 var minijuego_terminado: bool = false
+
+
 
 func _ready():
 	#altura garra
@@ -153,7 +163,7 @@ func comprobar_victoria():
 	minigame_ended.emit(player)
 	
 func actualizar_label_planeta():
-	var viewport_size = get_viewport().get_visible_rect().size
+	var viewport_size = obtener_tamano_pantalla()
 
 	# Altura: 75% de la pantalla
 	var posicion_y = viewport_size.y * ALTURA_LABEL
@@ -164,7 +174,7 @@ func actualizar_label_planeta():
 		label_planeta.modulate.a = OPACIDAD_LABEL_AGARRADO
 
 		# Posición del planeta en pantalla
-		var posicion_pantalla = get_viewport().get_canvas_transform() * planeta_agarrado.global_position
+		var posicion_pantalla = control_label.get_global_transform_with_canvas().affine_inverse() * planeta_agarrado.get_global_transform_with_canvas().origin
 
 		# Centrar label en X respecto al planeta
 		label_planeta.position = Vector2(
@@ -185,7 +195,7 @@ func actualizar_label_planeta():
 
 		# Posición del marcador de órbita en pantalla
 		var slot = orbitas.get_child(indice_seleccionado)
-		var posicion_pantalla = get_viewport().get_canvas_transform() * slot.global_position
+		var posicion_pantalla = control_label.get_global_transform_with_canvas().affine_inverse() * slot.get_global_transform_with_canvas().origin
 
 		# Centrar label en X respecto a la órbita
 		label_planeta.position = Vector2(
