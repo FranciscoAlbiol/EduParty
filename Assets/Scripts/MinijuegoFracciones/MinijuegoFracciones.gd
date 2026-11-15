@@ -4,10 +4,10 @@ extends Node2D
 @export var player = 1
 
 @onready var fraccion_manager: FraccionManager = $FraccionManager
-@onready var hud_fracciones: CanvasLayer = $HudFracciones
+@onready var hud_fracciones: Control = $HudFracciones
 @onready var mecanica_cortes: MecanicaCortes = $MecanicaCortes
 @onready var vista_pieza: VistaPieza2D = $VistaPieza2D
-@onready var plato: Plato2D = $Plato
+@onready var plato: Plato2D = $ControlPlato/Plato
 @onready var cuchillos: Cuchillos = $Cuchillos
 @onready var nota_aviso: Control = $NotaAviso
 @onready var texto_denominador: Label = $NotaAviso/TextoDenominador

@@ -7,6 +7,13 @@ signal entrada_inicial_completada
 @export var alimento_actual: AlimentoData
 @export var sprite_referencia: Sprite2D
 @export var separacion_pixeles: float = 12.0
+@export var usar_tamano_cuadrante: bool = false
+@export var tamano_cuadrante: Vector2 = Vector2(576, 324)
+
+func obtener_tamano_pantalla() -> Vector2:
+	if usar_tamano_cuadrante:
+		return tamano_cuadrante
+	return get_viewport_rect().size
 
 const SEPARACION_SELECCION_CIRCULAR: float = 14.0
 const SEPARACION_SELECCION_REJILLA: float = 14.0
@@ -130,7 +137,7 @@ func animar_siguiente_fraccion(
 	if nueva_textura:
 		textura_alimento = nueva_textura
 
-	var ancho_pantalla: float = get_viewport_rect().size.x
+	var ancho_pantalla: float = obtener_tamano_pantalla().x
 
 	tween_transicion = create_tween()
 
@@ -184,7 +191,7 @@ func animar_reinicio(
 	if tween_animacion and tween_animacion.is_running():
 		tween_animacion.kill()
 
-	var alto_pantalla: float = get_viewport_rect().size.y
+	var alto_pantalla: float = obtener_tamano_pantalla().y
 
 	tween_transicion = create_tween()
 
@@ -224,7 +231,7 @@ func animar_reinicio(
 
 
 func _animar_entrada_desde_derecha() -> void:
-	var ancho_pantalla: float = get_viewport_rect().size.x
+	var ancho_pantalla: float = obtener_tamano_pantalla().x
 
 	position = Vector2(
 		posicion_centro.x + ancho_pantalla,

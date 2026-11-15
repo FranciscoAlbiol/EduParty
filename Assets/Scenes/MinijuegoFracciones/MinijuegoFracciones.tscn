@@ -61,24 +61,34 @@ scale = Vector2(0.35, 0.35)
 texture = ExtResource("6_w2c6y")
 
 [node name="HudFracciones" parent="." unique_id=196385560 instance=ExtResource("3_qrku0")]
-offset = Vector2(250, 0)
-transform = Transform2D(1, 0, 0, 1, 250, 0)
+z_index = 10
+offset_left = 827.0
+offset_top = 15.0
+offset_right = 827.0
+offset_bottom = 15.0
 
 [node name="BarraDivision" type="Panel" parent="." unique_id=1317915031]
 z_index = 2
 offset_left = 801.0
-offset_top = 58.0
+offset_top = 73.0
 offset_right = 851.0
-offset_bottom = 70.0
+offset_bottom = 85.0
 theme = ExtResource("20_udnjd")
 theme_override_styles/panel = SubResource("StyleBoxFlat_va18v")
 
 [node name="Mesa" type="Sprite2D" parent="." unique_id=1531496573]
-position = Vector2(575.1114, 323.62497)
-scale = Vector2(0.36957148, 0.36957145)
+position = Vector2(576.0291, 324.12497)
+scale = Vector2(0.37016127, 0.37014285)
 texture = ExtResource("5_bbuum")
 
-[node name="Plato" type="Sprite2D" parent="." unique_id=1729757959]
+[node name="ControlPlato" type="Control" parent="." unique_id=1052721055]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1158.0
+offset_bottom = 659.0
+
+[node name="Plato" type="Sprite2D" parent="ControlPlato" unique_id=1729757959]
 position = Vector2(158, 34.000004)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("6_kkl03")
@@ -115,22 +125,22 @@ texture = ExtResource("18_udnjd")
 position = Vector2(579, 500)
 
 [node name="Postit" type="Sprite2D" parent="." unique_id=1290460608]
-position = Vector2(826.00006, 73)
+position = Vector2(826.00006, 87.62659)
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.25856495, 0.3)
 texture = ExtResource("20_i7fgb")
 
 [node name="NotaAviso" type="Control" parent="." unique_id=2060652882]
+clip_contents = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = 4.0
 offset_top = 417.0
-offset_right = 44.0
-offset_bottom = 457.0
+offset_right = 603.0
+offset_bottom = 649.0
 
 [node name="CajaInfo" type="Sprite2D" parent="NotaAviso" unique_id=402957815]
 z_index = 4
-position = Vector2(172, 282.00006)
+position = Vector2(172.00002, 289.00006)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("21_nx6ov")
 
