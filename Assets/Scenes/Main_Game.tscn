@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://gn30e1m0780" path="res://Assets/DEBUG/DEBUG_camera_3d.gd" id="1_j66jq"]
 [ext_resource type="PackedScene" uid="uid://gq6tjri8e6ey" path="res://Assets/Scenes/dice3D.tscn" id="4_xketf"]
 [ext_resource type="PackedScene" uid="uid://cnnu3yehkpbpy" path="res://Assets/Art/3D Models/PawnSmooth.fbx" id="5_f65e8"]
+[ext_resource type="PackedScene" uid="uid://daguxi4yfmckw" path="res://Assets/Art/3D Models/eduparty_aureola2.glb" id="7_t78g3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tf7yg"]
 
@@ -120,6 +121,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3151121, 0, 0)
 
 [node name="NegativeDice" parent="Dice" index="2" unique_id=2030331914]
 visible = false
+
+[node name="eduparty_aureola2" parent="." unique_id=779609018 instance=ExtResource("7_t78g3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.014971, 0, 7.5406475)
 
 [editable path="CanvasLayer"]
 [editable path="Path3D/Player 1/PawnSmooth"]
