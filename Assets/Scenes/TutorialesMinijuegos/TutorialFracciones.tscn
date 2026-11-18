@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://5237v41gost5" path="res://Assets/Art/UI/BotonRosaHover.png" id="19_jxdls"]
 [ext_resource type="Texture2D" uid="uid://dk1s4vvvmbbr7" path="res://Assets/Art/UI/pizzaejemplo3.png" id="20_qbftt"]
 [ext_resource type="Texture2D" uid="uid://dgbytdoux80fd" path="res://Assets/Art/UI/ControlesTexto.png" id="21_apcbr"]
+[ext_resource type="Texture2D" uid="uid://dav0nymigyqrf" path="res://Assets/Art/UI/MandoControlesFracciones.png" id="21_bfwrl"]
 [ext_resource type="Texture2D" uid="uid://cf13aojlgjxd8" path="res://Assets/Art/UI/BotonAzul.png" id="22_1fkad"]
 [ext_resource type="Texture2D" uid="uid://duwpix3y0pgg4" path="res://Assets/Art/UI/BotonAzulPress.png" id="23_3deq2"]
 [ext_resource type="Texture2D" uid="uid://dkia1sxcmic0n" path="res://Assets/Art/UI/BotonAzulHover.png" id="24_jfpj0"]
@@ -49,11 +50,13 @@ z_index = 2
 position = Vector2(595.00006, 328)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("1_2nmds")
+metadata/_edit_lock_ = true
 
 [node name="Fracciones" type="Sprite2D" parent="Fondos" unique_id=232385255]
 position = Vector2(570.35345, 328.99997)
 scale = Vector2(1.3638253, 1.3638254)
 texture = ExtResource("2_7g21n")
+metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="Fondos" unique_id=3375682]
 z_index = 1
@@ -62,6 +65,7 @@ offset_top = -9.0
 offset_right = 1157.0
 offset_bottom = 653.0
 mouse_filter = 2
+metadata/_edit_lock_ = true
 
 [node name="ControladorPantallas" type="Node2D" parent="." unique_id=846580925]
 position = Vector2(923, 523.99994)
@@ -73,21 +77,19 @@ position = Vector2(-2637.1426, -1497.1426)
 scale = Vector2(2.8571427, 2.8571427)
 
 [node name="TituloTutorial" type="Sprite2D" parent="ControladorPantallas/Pantallas" unique_id=1436452490]
-visible = false
 z_index = 3
 position = Vector2(625, 93)
 scale = Vector2(0.34999993, 0.34999993)
 texture = ExtResource("4_13xdg")
 
 [node name="PantallaVideo" type="Node2D" parent="ControladorPantallas/Pantallas" unique_id=1691282368]
-visible = false
 
 [node name="MarcoVideo" type="Panel" parent="ControladorPantallas/Pantallas/PantallaVideo" unique_id=1096881753]
 z_index = 7
 offset_left = 344.0
 offset_top = 148.0
 offset_right = 934.0
-offset_bottom = 486.0
+offset_bottom = 484.99994
 theme = ExtResource("5_bfwrl")
 theme_override_styles/panel = SubResource("StyleBoxFlat_8cjq6")
 
@@ -577,6 +579,7 @@ text = "El NUMERADOR es el número de porciones que tienes que SELECCIONAR."
 autowrap_mode = 2
 
 [node name="PantallaControles" type="Node2D" parent="ControladorPantallas/Pantallas" unique_id=1848157882]
+visible = false
 
 [node name="TituloControles" type="Sprite2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1180231638]
 z_index = 3
@@ -672,118 +675,203 @@ theme_override_fonts/font = ExtResource("11_yow4i")
 theme_override_font_sizes/font_size = 80
 text = "Prueba"
 
-[node name="Label12" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=207703142]
-z_index = 4
-custom_minimum_size = Vector2(50, 50)
-offset_left = 824.0
-offset_top = 152.0
-offset_right = 951.0
-offset_bottom = 254.0
-theme = ExtResource("5_bfwrl")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("6_fcrt2")
-theme_override_font_sizes/font_size = 30
-text = "_
-
-"
-autowrap_mode = 2
-
-[node name="Label11" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1895651786]
-z_index = 4
-custom_minimum_size = Vector2(200, 50)
-offset_left = 678.0
-offset_top = 158.0
-offset_right = 878.0
-offset_bottom = 208.0
-theme = ExtResource("5_bfwrl")
-theme_override_colors/font_color = Color(0, 0.6313726, 0.85882354, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("11_yow4i")
-theme_override_font_sizes/font_size = 30
-text = "EJEMPLO:"
-autowrap_mode = 2
-
-[node name="Label10" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1806497582]
-z_index = 4
-custom_minimum_size = Vector2(50, 50)
-offset_left = 825.0
-offset_top = 141.0
-offset_right = 952.0
-offset_bottom = 243.0
-theme = ExtResource("5_bfwrl")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("6_fcrt2")
-theme_override_font_sizes/font_size = 30
-text = "2
-6
-"
-autowrap_mode = 2
-
-[node name="Label" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=2306912]
-z_index = 4
-custom_minimum_size = Vector2(200, 200)
-offset_left = 316.0
-offset_top = 149.0
-offset_right = 848.0
-offset_bottom = 349.0
-theme = ExtResource("5_bfwrl")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("6_fcrt2")
-theme_override_font_sizes/font_size = 30
-text = "2. ¡SELECCIONA!
-Elige las porciones que necesitas."
-autowrap_mode = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="Label2" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1835521576]
-z_index = 4
-custom_minimum_size = Vector2(200, 200)
-offset_left = 320.0
-offset_top = 390.0
-offset_right = 852.0
-offset_bottom = 590.0
-theme = ExtResource("5_bfwrl")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("6_fcrt2")
-theme_override_font_sizes/font_size = 30
-text = "3. ¡CONFIRMA!
-Comprueba si has conseguido la fracción y pasa al siguiente alimento."
-autowrap_mode = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="Label8" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1043875800]
-z_index = 4
-custom_minimum_size = Vector2(200, 50)
-offset_left = 315.0
-offset_top = 295.0
-offset_right = 515.0
-offset_bottom = 345.0
-theme = ExtResource("5_bfwrl")
-theme_override_colors/font_color = Color(0.82, 0.16400003, 0, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("11_yow4i")
-theme_override_font_sizes/font_size = 30
-text = "CONSEJO:"
-autowrap_mode = 2
-
 [node name="Label9" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=2147212456]
 z_index = 4
 custom_minimum_size = Vector2(200, 20)
-offset_left = 457.0
-offset_top = 298.0
-offset_right = 792.0
-offset_bottom = 358.0
+offset_left = 310.9999
+offset_top = 180.99995
+offset_right = 510.9999
+offset_bottom = 240.99995
+scale = Vector2(0.9855092, 0.9584752)
 theme = ExtResource("5_bfwrl")
-theme_override_colors/font_color = Color(0.45882353, 0.45882353, 0.45882353, 1)
-theme_override_constants/outline_size = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.7647059, 0.9137255, 1, 1)
+theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("6_fcrt2")
 theme_override_font_sizes/font_size = 27
-text = "El NUMERADOR es el número de porciones que tienes que SELECCIONAR."
+text = "Seleccionar porción.
+Deseleccionar porción."
 autowrap_mode = 2
+
+[node name="Label13" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1623067388]
+z_index = 4
+custom_minimum_size = Vector2(200, 20)
+offset_left = 787.99994
+offset_top = 203.99995
+offset_right = 987.99994
+offset_bottom = 233.99995
+scale = Vector2(1, 0.98829025)
+theme = ExtResource("5_bfwrl")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.7647059, 0.9137255, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("6_fcrt2")
+theme_override_font_sizes/font_size = 27
+text = "Reiniciar alimento."
+autowrap_mode = 2
+
+[node name="Label14" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1419559458]
+z_index = 4
+custom_minimum_size = Vector2(100, 10)
+offset_left = 844.99994
+offset_top = 367.99997
+offset_right = 1014.99994
+offset_bottom = 397.99997
+scale = Vector2(1, 0.98829025)
+theme = ExtResource("5_bfwrl")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.7647059, 0.9137255, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("6_fcrt2")
+theme_override_font_sizes/font_size = 27
+text = "Confirmar entrega."
+autowrap_mode = 2
+
+[node name="Label15" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=330467968]
+z_index = 4
+custom_minimum_size = Vector2(100, 10)
+offset_left = 844.99994
+offset_top = 340.99997
+offset_right = 1014.99994
+offset_bottom = 370.99997
+scale = Vector2(1, 0.98829025)
+theme = ExtResource("5_bfwrl")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.98039216, 0.9098039, 0.58431375, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("6_fcrt2")
+theme_override_font_sizes/font_size = 27
+text = "Cortar en 2."
+autowrap_mode = 2
+
+[node name="Label16" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=772708260]
+z_index = 4
+custom_minimum_size = Vector2(100, 10)
+offset_left = 844.99994
+offset_top = 315.99997
+offset_right = 1014.99994
+offset_bottom = 345.99997
+scale = Vector2(1, 0.98829025)
+theme = ExtResource("5_bfwrl")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.9490196, 0.7647059, 0.87058824, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("6_fcrt2")
+theme_override_font_sizes/font_size = 27
+text = "Cortar en 3."
+autowrap_mode = 2
+
+[node name="Label17" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1233095796]
+z_index = 4
+custom_minimum_size = Vector2(100, 10)
+offset_left = 844.99994
+offset_top = 394.99997
+offset_right = 1014.99994
+offset_bottom = 424.99997
+scale = Vector2(1, 0.98829025)
+theme = ExtResource("5_bfwrl")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.8784314, 0.7764706, 0.99607843, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("6_fcrt2")
+theme_override_font_sizes/font_size = 27
+text = "Cortar en 5."
+autowrap_mode = 2
+
+[node name="MandoControlesFracciones" type="Sprite2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1742795167]
+z_index = 5
+position = Vector2(621.99994, 379.99997)
+scale = Vector2(0.19728576, 0.19497555)
+texture = ExtResource("21_bfwrl")
+
+[node name="Line2D" type="Line2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=677417536]
+z_index = 10
+position = Vector2(0, 7.999998)
+scale = Vector2(1, 0.98829025)
+points = PackedVector2Array(501.99988, 386.99994, 381.99988, 386.99994, 382, 238)
+width = 3.0
+default_color = Color(0.27, 0.27, 0.27, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+sharp_limit = 1.0
+
+[node name="Line2D2" type="Line2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=864810696]
+z_index = 10
+position = Vector2(1, 2.9999998)
+scale = Vector2(1, 0.98829025)
+points = PackedVector2Array(751.9999, 275.99994, 752, 222, 778.9999, 221.99994)
+width = 3.0
+default_color = Color(0.27, 0.27, 0.27, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line2D3" type="Line2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=994278759]
+z_index = 10
+position = Vector2(1, 82.00001)
+scale = Vector2(1, 0.98829025)
+points = PackedVector2Array(742.9999, 277.99994, 836.9999, 277.99994)
+width = 3.0
+default_color = Color(0.27, 0.27, 0.27, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line2D4" type="Line2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1189686845]
+z_index = 10
+position = Vector2(1, 110)
+scale = Vector2(1, 0.98829025)
+points = PackedVector2Array(768.9999, 277.99994, 836.9999, 277.99994)
+width = 3.0
+default_color = Color(0.27, 0.27, 0.27, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line2D5" type="Line2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=47448416]
+z_index = 10
+position = Vector2(1, 136.00002)
+scale = Vector2(1, 0.98829025)
+points = PackedVector2Array(741.9999, 277.99994, 836.9999, 277.99994)
+width = 3.0
+default_color = Color(0.27, 0.27, 0.27, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line2D6" type="Line2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1723214943]
+z_index = 10
+position = Vector2(2, 135.00002)
+scale = Vector2(1, 0.98829025)
+points = PackedVector2Array(715.9999, 252.99995, 715.9999, 197.99995, 838, 198)
+width = 3.0
+default_color = Color(0.27, 0.27, 0.27, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line2D7" type="Line2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=911098042]
+z_index = 10
+position = Vector2(-291.38403, 120.983955)
+scale = Vector2(1.6250248, 1.6059963)
+points = PackedVector2Array(362.99988, 58.687164, 362.99988, 68.80563, 361, 65.77016, 364.99988, 65.770096, 362.99988, 68.80563)
+width = 2.0
+default_color = Color(0.015686275, 0.015686275, 0.015686275, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line2D8" type="Line2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=305129617]
+z_index = 10
+position = Vector2(-291.384, 296.984)
+scale = Vector2(1.625, -1.606)
+points = PackedVector2Array(362.99988, 58.687164, 362.99988, 68.80563, 361, 65.77016, 364.99988, 65.770096, 362.99988, 68.80563)
+width = 2.0
+default_color = Color(0.015686275, 0.015686275, 0.015686275, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [connection signal="pressed" from="ControladorPantallas/Pantallas/PantallaVideo/BotonReglas" to="ControladorPantallas" method="_on_boton_reglas_pressed"]
 [connection signal="pressed" from="ControladorPantallas/Pantallas/Pantalla1/BotonSiguiente" to="ControladorPantallas" method="_on_boton_siguiente_pressed"]

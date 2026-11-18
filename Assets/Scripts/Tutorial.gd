@@ -1,6 +1,8 @@
 
 extends Node
 
+signal jugar_pressed
+
 @onready var pantalla_video: Node2D = $Pantallas/PantallaVideo
 @onready var pantalla_1: Node2D = $Pantallas/Pantalla1
 @onready var pantalla_2 = get_node_or_null("Pantallas/Pantalla2")
@@ -81,7 +83,7 @@ func _on_boton_atras_3_pressed() -> void:
 
 # CONTROLES -> JUGAR
 func _on_boton_jugar_pressed() -> void:
-	pass
+	jugar_pressed.emit()
 
 
 func _on_boton_prueba_pressed() -> void:

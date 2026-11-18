@@ -2,7 +2,89 @@
 
 [ext_resource type="Script" uid="uid://bydel6v1p87t4" path="res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_planetas_4j.gd" id="1_ea0ec"]
 [ext_resource type="PackedScene" uid="uid://duj2x4a2dg3ch" path="res://Assets/Scenes/MinijuegoPlanetas/MiniuegoPlanetas.tscn" id="1_tupvj"]
+[ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="3_o12m4"]
 [ext_resource type="PackedScene" uid="uid://dn8smkbpb4ien" path="res://Assets/Prefabs/ui_minigames_general.tscn" id="3_sbya3"]
+[ext_resource type="PackedScene" uid="uid://ct5iuqm0goan6" path="res://Assets/Scenes/TutorialesMinijuegos/TutorialPlanetas.tscn" id="5_k0m5w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0m5w"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.7384, 0.46400005, 0.8, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nnldf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.7384, 0.46400005, 0.8, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bk514"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.29450005, 0.93, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_30vfm"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.29411766, 0.92941177, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wa5tx"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.8901961, 0.23137255, 0.16078432, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0y2ls"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.8901961, 0.23137255, 0.16078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1fa3l"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0.75833327, 0.91, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bmbf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0.75686276, 0.9098039, 1)
 
 [node name="MinijuegoPlanetas 4J" type="Node2D" unique_id=542503473]
 script = ExtResource("1_ea0ec")
@@ -25,4 +107,80 @@ position = Vector2(576, 324)
 scale = Vector2(0.5, 0.5)
 player = 4
 
+[node name="MarcoVideo1" type="Panel" parent="." unique_id=1495360478]
+z_index = 7
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0m5w")
+
+[node name="MarcoVideo1Esquinas" type="Panel" parent="MarcoVideo1" unique_id=60829931]
+z_index = 7
+z_as_relative = false
+layout_mode = 0
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_nnldf")
+
+[node name="MarcoVideo2" type="Panel" parent="." unique_id=1266662037]
+z_index = 7
+offset_left = 576.0
+offset_right = 1152.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_bk514")
+
+[node name="MarcoVideo2Esquinas" type="Panel" parent="MarcoVideo2" unique_id=478109995]
+z_index = 7
+z_as_relative = false
+layout_mode = 0
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_30vfm")
+
+[node name="MarcoVideo3" type="Panel" parent="." unique_id=479517022]
+z_index = 7
+offset_top = 324.0
+offset_right = 576.0
+offset_bottom = 648.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_wa5tx")
+
+[node name="MarcoVideo3Esquinas" type="Panel" parent="MarcoVideo3" unique_id=193029410]
+z_index = 7
+z_as_relative = false
+layout_mode = 0
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_0y2ls")
+
+[node name="MarcoVideo4" type="Panel" parent="." unique_id=1780629284]
+z_index = 7
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fa3l")
+
+[node name="MarcoVideo4Esquinas" type="Panel" parent="MarcoVideo4" unique_id=870987505]
+z_index = 7
+z_as_relative = false
+layout_mode = 0
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1bmbf")
+
 [node name="UI" parent="." unique_id=416768749 instance=ExtResource("3_sbya3")]
+z_index = 10
+offset_left = -59.0
+offset_top = -27.0
+offset_right = -19.0
+offset_bottom = 13.0
+
+[node name="TutorialMinijuego" parent="." unique_id=790098909 instance=ExtResource("5_k0m5w")]
+z_index = 11
