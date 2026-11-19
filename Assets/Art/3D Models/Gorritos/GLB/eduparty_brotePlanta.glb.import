@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dxgs8sdd38hu"
-path="res://.godot/imported/eduparty_conotrafico.glb-bbafd0cc52a7bc805e875ad279feefab.scn"
+uid="uid://bu1axomwk1pqs"
+path="res://.godot/imported/eduparty_brotePlanta.glb-99bb5f9d756f2e5525447b662294e84d.scn"
 
 [deps]
 
-source_file="res://Assets/Art/3D Models/eduparty_conotrafico.glb"
-dest_files=["res://.godot/imported/eduparty_conotrafico.glb-bbafd0cc52a7bc805e875ad279feefab.scn"]
+source_file="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_brotePlanta.glb"
+dest_files=["res://.godot/imported/eduparty_brotePlanta.glb-99bb5f9d756f2e5525447b662294e84d.scn"]
 
 [params]
 

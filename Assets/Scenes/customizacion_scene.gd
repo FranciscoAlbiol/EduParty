@@ -44,6 +44,8 @@ func _ready() -> void:
 	p2_color = color_buttons[p2_index_x] #naranja
 	p3_color = color_buttons[p3_index_x] #azul celeste
 	p4_color = color_buttons[p4_index_x] #rosa
+	
+	print(players)
 
 	change_player_color(0, p1_color.color)
 	change_player_color(1, p2_color.color)
@@ -153,8 +155,9 @@ func start_game() :
 func change_player_color(player : int, color : Color) :
 	DataManager.set_player_color(player + 1, color)
 	var current_player = players[player]
-	
-	var mat = current_player.get_active_material(0) as StandardMaterial3D
+	print(current_player)
+	var mat = current_player.get_active_material(0).duplicate() as StandardMaterial3D
 	if mat:
 		mat.albedo_color = color
+		current_player.set_surface_override_material(0, mat)
 	
