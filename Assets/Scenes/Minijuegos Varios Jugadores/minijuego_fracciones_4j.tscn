@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jbufl8bgn8mg"]
 
 [ext_resource type="PackedScene" uid="uid://d1gqu8lvpxbhi" path="res://Assets/Scenes/MinijuegoFracciones/MinijuegoFracciones.tscn" id="1_bybs7"]
+[ext_resource type="Script" uid="uid://bydel6v1p87t4" path="res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_4j.gd" id="1_hiwoj"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="2_caash"]
 [ext_resource type="PackedScene" uid="uid://bqsiljqihwbql" path="res://Assets/Scenes/TutorialesMinijuegos/TutorialFracciones.tscn" id="3_gy1t4"]
 
@@ -85,6 +86,7 @@ border_width_bottom = 8
 border_color = Color(0, 0.75686276, 0.9098039, 1)
 
 [node name="Minijuego_Fracciones_4j" type="Node2D" unique_id=643070565]
+script = ExtResource("1_hiwoj")
 
 [node name="Cuadrante1" type="Control" parent="." unique_id=1316387653]
 clip_contents = true

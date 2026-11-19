@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bpdr67jw36004"]
 
-[ext_resource type="Script" uid="uid://bydel6v1p87t4" path="res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_planetas_4j.gd" id="1_ea0ec"]
+[ext_resource type="Script" uid="uid://bydel6v1p87t4" path="res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_4j.gd" id="1_ea0ec"]
 [ext_resource type="PackedScene" uid="uid://duj2x4a2dg3ch" path="res://Assets/Scenes/MinijuegoPlanetas/MiniuegoPlanetas.tscn" id="1_tupvj"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="3_o12m4"]
 [ext_resource type="PackedScene" uid="uid://dn8smkbpb4ien" path="res://Assets/Prefabs/ui_minigames_general.tscn" id="3_sbya3"]

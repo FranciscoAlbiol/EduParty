@@ -14,24 +14,40 @@ func _ready() -> void:
 	escena_tutorial.show()
 	escena_tutorial.process_mode = Node.PROCESS_MODE_INHERIT
 
-	for minigame in self.get_children():
-		if minigame != escena_tutorial:
-			minigame.hide()
-			minigame.process_mode = Node.PROCESS_MODE_DISABLED
+	for nodo in get_children():#desactivar todo menos el tutorial
+		if nodo != escena_tutorial:
+			nodo.hide()
+			nodo.process_mode = Node.PROCESS_MODE_DISABLED
 
-			if minigame.has_signal("minigame_ended"):
-				minigame.minigame_ended.connect(check_end_minigame)
+	for minigame in get_minigames():
+		minigame.minigame_ended.connect(check_end_minigame)
 
 func start_minigame() -> void:
 	# Ocultar y desactivar tutorial
 	escena_tutorial.hide()
 	escena_tutorial.process_mode = Node.PROCESS_MODE_DISABLED
 
-	# Activar resto de escenas
-	for minigame in self.get_children():
-		if minigame != escena_tutorial:
-			minigame.show()
-			minigame.process_mode = Node.PROCESS_MODE_INHERIT
+	# Activar minijuegos, cronómetro y marcos
+	for nodo in get_children():
+		if nodo != escena_tutorial:
+			nodo.show()
+			nodo.process_mode = Node.PROCESS_MODE_INHERIT
+
+func get_minigames() -> Array:
+	var minigames = []
+
+	for nodo in get_children():
+		if nodo == escena_tutorial:
+			continue
+
+		if nodo.has_signal("minigame_ended"):
+			minigames.append(nodo)
+		else:
+			for hijo in nodo.get_children():
+				if hijo.has_signal("minigame_ended"):
+					minigames.append(hijo)
+
+	return minigames
 
 func check_end_minigame(player : int):
 	players_finished += 1 #del 1 al 4
