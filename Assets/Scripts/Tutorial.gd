@@ -2,6 +2,7 @@
 extends Node
 
 signal jugar_pressed
+signal prueba_pressed
 
 @onready var pantalla_video: Node2D = $Pantallas/PantallaVideo
 @onready var pantalla_1: Node2D = $Pantallas/Pantalla1
@@ -87,4 +88,14 @@ func _on_boton_jugar_pressed() -> void:
 
 
 func _on_boton_prueba_pressed() -> void:
-	pass # Replace with function body.
+	prueba_pressed.emit()
+	
+func volver_a_controles() -> void:
+	pantalla_video.hide()
+	pantalla_1.hide()
+
+	if pantalla_2 != null:
+		pantalla_2.hide()
+
+	pantalla_controles.show()
+	titulo_tutorial.hide()

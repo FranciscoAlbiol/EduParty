@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bydel6v1p87t4" path="res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_4j.gd" id="1_hiwoj"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="2_caash"]
 [ext_resource type="PackedScene" uid="uid://bqsiljqihwbql" path="res://Assets/Scenes/TutorialesMinijuegos/TutorialFracciones.tscn" id="3_gy1t4"]
+[ext_resource type="FontFile" uid="uid://doug1c31liv3a" path="res://Assets/Art/Fonts/Canda Tawa Regular.ttf" id="5_pxxb8"]
+[ext_resource type="Texture2D" uid="uid://7m5lf3x6ybgs" path="res://Assets/Art/UI/PostIt.png" id="6_57voh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gy1t4"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -208,4 +210,125 @@ theme = ExtResource("2_caash")
 theme_override_styles/panel = SubResource("StyleBoxFlat_6lo01")
 
 [node name="TutorialMinijuego" parent="." unique_id=790098909 instance=ExtResource("3_gy1t4")]
+visible = false
 z_index = 10
+
+[node name="MensajePrueba1" type="Control" parent="." unique_id=1178925615]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="MensajePrueba1" unique_id=1156512922]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 251.0
+offset_top = 5.0
+offset_right = 351.0
+offset_bottom = 61.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 20
+text = "Para acabar la prueba pulsa"
+autowrap_mode = 2
+
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba1" unique_id=2138884463]
+z_index = 15
+position = Vector2(296.00003, 42.999996)
+scale = Vector2(0.14785461, 0.1451733)
+texture = ExtResource("6_57voh")
+metadata/_edit_lock_ = true
+
+[node name="MensajePrueba2" type="Control" parent="." unique_id=720769742]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 576.0
+offset_right = 616.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="MensajePrueba2" unique_id=2070228314]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 251.0
+offset_top = 5.0
+offset_right = 351.0
+offset_bottom = 61.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 20
+text = "Para acabar la prueba pulsa"
+autowrap_mode = 2
+
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba2" unique_id=1870513090]
+z_index = 15
+position = Vector2(296.00003, 42.999996)
+scale = Vector2(0.14785461, 0.1451733)
+texture = ExtResource("6_57voh")
+metadata/_edit_lock_ = true
+
+[node name="MensajePrueba3" type="Control" parent="." unique_id=1588195460]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 324.0
+offset_right = 40.0
+offset_bottom = 364.0
+
+[node name="Label" type="Label" parent="MensajePrueba3" unique_id=182076735]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 251.0
+offset_top = 5.0
+offset_right = 351.0
+offset_bottom = 61.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 20
+text = "Para acabar la prueba pulsa"
+autowrap_mode = 2
+
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba3" unique_id=1158848496]
+z_index = 15
+position = Vector2(296.00003, 42.999996)
+scale = Vector2(0.14785461, 0.1451733)
+texture = ExtResource("6_57voh")
+metadata/_edit_lock_ = true
+
+[node name="MensajePrueba4" type="Control" parent="." unique_id=729108282]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 616.0
+offset_bottom = 364.0
+
+[node name="Label" type="Label" parent="MensajePrueba4" unique_id=1536312299]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 251.0
+offset_top = 5.0
+offset_right = 351.0
+offset_bottom = 61.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 20
+text = "Para acabar la prueba pulsa"
+autowrap_mode = 2
+
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba4" unique_id=1192223036]
+z_index = 15
+position = Vector2(296.00003, 42.999996)
+scale = Vector2(0.14785461, 0.1451733)
+texture = ExtResource("6_57voh")
+metadata/_edit_lock_ = true

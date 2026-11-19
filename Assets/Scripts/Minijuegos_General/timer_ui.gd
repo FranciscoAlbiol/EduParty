@@ -3,6 +3,7 @@ extends Control
 @export var minigame_time = 60
 @onready var timer: Timer = $Timer
 @onready var timer_label: Label = $Timer_Label
+@onready var minigame_manager = get_parent()
 
 func _ready() -> void:
 	timer.wait_time = minigame_time
@@ -19,4 +20,6 @@ func _process(delta: float) -> void:
 
 func _on_timer_timeout() -> void:
 	print("Se acabo")
-	get_parent().all_players_finished_minigame.emit()
+	if not minigame_manager.es_prueba():
+		print("Enviando info al tablero")
+		minigame_manager.all_players_finished_minigame.emit()
