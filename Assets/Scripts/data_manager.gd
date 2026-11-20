@@ -5,7 +5,7 @@ class dice_reward:
 
 class customization:
 	var player_color: Color
-	var player_hat: int
+	var player_hat: Gorro_Data
 
 enum dice_type {
 	d6,
@@ -34,19 +34,19 @@ func _ready() -> void:
 	#INICIALIZAR LOS VALORES DE LOS JUGADORES
 	var p1_data = customization.new()
 	p1_data.player_color = Color.RED
-	p1_data.player_hat = 0
+	p1_data.player_hat = null
 	
 	var p2_data = customization.new()
 	p2_data.player_color = Color.ORANGE
-	p2_data.player_hat = 0
+	p2_data.player_hat = null
 	
 	var p3_data = customization.new()
 	p3_data.player_color = Color.LAWN_GREEN
-	p3_data.player_hat = 0
+	p3_data.player_hat = null
 	
 	var p4_data = customization.new()
 	p4_data.player_color = Color.SKY_BLUE
-	p4_data.player_hat = 0
+	p4_data.player_hat = null
 	
 
 	player_data = {
@@ -75,5 +75,8 @@ func set_player_color(player : int, new_color : Color) :
 func get_player_color(player : int) -> Color:
 	return player_data[player].player_color
 
-func set_player_hat(player : int, new_hat : int) :
+func set_player_hat(player : int, new_hat : Gorro_Data) :
 	player_data[player].player_hat = new_hat
+
+func get_player_hat(player : int):
+	return player_data[player].player_hat
