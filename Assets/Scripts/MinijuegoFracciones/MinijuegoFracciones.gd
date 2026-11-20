@@ -3,6 +3,8 @@ extends Node2D
 
 @export var player = 1
 
+signal minigame_ended(player : int)
+
 @onready var fraccion_manager: FraccionManager = $FraccionManager
 @onready var hud_fracciones: Control = $HudFracciones
 @onready var mecanica_cortes: MecanicaCortes = $MecanicaCortes
@@ -264,6 +266,7 @@ func _comprobar_fin_transicion() -> void:
 			barra_hud.hide()
 			postit.hide()
 			_mostrar_mensaje_animado(texto_enhorabuena)
+			minigame_ended.emit(player)
 			return
 
 		transicion_en_curso = false
