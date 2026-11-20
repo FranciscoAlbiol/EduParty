@@ -1,0 +1,578 @@
+[gd_scene format=3 uid="uid://ct5iuqm0goan6"]
+
+[ext_resource type="Texture2D" uid="uid://uvqoxky11j7c" path="res://Assets/Art/UI/CajaInfo.png" id="1_afsbw"]
+[ext_resource type="Texture2D" uid="uid://b01vf3dfee3w8" path="res://Assets/Art/MinijuegoPlanetas/Captura de pantalla 2026-11-14 130325.png" id="2_afsbw"]
+[ext_resource type="Script" uid="uid://bywdfe8av514q" path="res://Assets/Scripts/Tutorial.gd" id="3_14h3a"]
+[ext_resource type="Texture2D" uid="uid://guf1makbaswt" path="res://Assets/Art/UI/TítuloTutorial.PNG" id="4_ckss2"]
+[ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="5_dd0gu"]
+[ext_resource type="FontFile" uid="uid://doug1c31liv3a" path="res://Assets/Art/Fonts/Canda Tawa Regular.ttf" id="6_o2cvr"]
+[ext_resource type="VideoStream" uid="uid://clbvhdfwkx0bx" path="res://Assets/Art/Videos/videofplanetas.ogv" id="7_14h3a"]
+[ext_resource type="Texture2D" uid="uid://b0jd703yqtw17" path="res://Assets/Art/UI/BotónMarcapáginas.PNG" id="8_wscmx"]
+[ext_resource type="Texture2D" uid="uid://byl6h66wjt7tf" path="res://Assets/Art/UI/BotonPress.png" id="9_8p4tj"]
+[ext_resource type="Texture2D" uid="uid://bfvg5rc8nohq1" path="res://Assets/Art/UI/BotonHover.png" id="10_une5o"]
+[ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="11_2uwbe"]
+[ext_resource type="Texture2D" uid="uid://c3tsrl47vsvgo" path="res://Assets/Art/UI/BotonRosa.png" id="12_14h3a"]
+[ext_resource type="Texture2D" uid="uid://dbc368byu1trs" path="res://Assets/Art/UI/BotonRosaPress.png" id="13_ckss2"]
+[ext_resource type="Texture2D" uid="uid://5237v41gost5" path="res://Assets/Art/UI/BotonRosaHover.png" id="14_dd0gu"]
+[ext_resource type="Texture2D" uid="uid://bqq2vko34maid" path="res://Assets/Art/MinijuegoPlanetas/Garra.png" id="14_jnd0n"]
+[ext_resource type="Texture2D" uid="uid://dq4l23bh6cgs" path="res://Assets/Art/MinijuegoPlanetas/SistemaSolarComprimido.png" id="15_jle32"]
+[ext_resource type="Texture2D" uid="uid://dgbytdoux80fd" path="res://Assets/Art/UI/ControlesTexto.png" id="18_06h77"]
+[ext_resource type="Texture2D" uid="uid://cf13aojlgjxd8" path="res://Assets/Art/UI/BotonAzul.png" id="18_o2cvr"]
+[ext_resource type="Texture2D" uid="uid://duwpix3y0pgg4" path="res://Assets/Art/UI/BotonAzulPress.png" id="19_8766n"]
+[ext_resource type="Texture2D" uid="uid://dkia1sxcmic0n" path="res://Assets/Art/UI/BotonAzulHover.png" id="20_wscmx"]
+[ext_resource type="Texture2D" uid="uid://v25hmhn5rnvu" path="res://Assets/Art/UI/BotonMorado.png" id="21_o2cvr"]
+[ext_resource type="Texture2D" uid="uid://cxfpymmulse3n" path="res://Assets/Art/UI/BotonMoradoPress.png" id="22_8766n"]
+[ext_resource type="Texture2D" uid="uid://do5u3h4relowt" path="res://Assets/Art/UI/BotonMoradoHover.png" id="23_wscmx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cjq6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.7384, 0.46400005, 0.8, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_va18v"]
+bg_color = Color(0.39607844, 0.09019608, 0.08627451, 1)
+
+[node name="TutorialMinijuego" type="Node2D" unique_id=790098909]
+
+[node name="Fondos" type="Node2D" parent="." unique_id=1215506112]
+
+[node name="CajaInfo" type="Sprite2D" parent="Fondos" unique_id=1451865181]
+z_index = 2
+position = Vector2(595.00006, 328)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_afsbw")
+
+[node name="Fracciones" type="Sprite2D" parent="Fondos" unique_id=232385255]
+position = Vector2(578.6679, 325.95636)
+scale = Vector2(1.6020281, 1.6100922)
+texture = ExtResource("2_afsbw")
+
+[node name="Panel" type="Panel" parent="Fondos" unique_id=3375682]
+z_index = 1
+offset_left = -5.0
+offset_top = -2.0
+offset_right = 1160.0
+offset_bottom = 660.0
+mouse_filter = 2
+
+[node name="ControladorPantallas" type="Node2D" parent="." unique_id=846580925]
+position = Vector2(923, 523.99994)
+scale = Vector2(0.35, 0.35)
+script = ExtResource("3_14h3a")
+tiene_dos_pantallas = false
+
+[node name="Pantallas" type="Node2D" parent="ControladorPantallas" unique_id=1841935061]
+position = Vector2(-2637.1426, -1497.1426)
+scale = Vector2(2.8571427, 2.8571427)
+
+[node name="TituloTutorial" type="Sprite2D" parent="ControladorPantallas/Pantallas" unique_id=1436452490]
+z_index = 3
+position = Vector2(625, 93)
+scale = Vector2(0.34999993, 0.34999993)
+texture = ExtResource("4_ckss2")
+
+[node name="PantallaVideo" type="Node2D" parent="ControladorPantallas/Pantallas" unique_id=1691282368]
+visible = false
+
+[node name="MarcoVideo" type="Panel" parent="ControladorPantallas/Pantallas/PantallaVideo" unique_id=1096881753]
+z_index = 7
+offset_left = 344.0
+offset_top = 148.0
+offset_right = 934.0
+offset_bottom = 481.99994
+theme = ExtResource("5_dd0gu")
+theme_override_styles/panel = SubResource("StyleBoxFlat_8cjq6")
+
+[node name="Label10" type="Label" parent="ControladorPantallas/Pantallas/PantallaVideo" unique_id=1213193202]
+z_index = 4
+custom_minimum_size = Vector2(200, 200)
+offset_left = 391.0
+offset_top = 514.0
+offset_right = 866.0
+offset_bottom = 714.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_o2cvr")
+theme_override_font_sizes/font_size = 30
+text = "¡El universo está patas arriba!
+Devuelve cada planeta a su órbita."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Control" type="Control" parent="ControladorPantallas/Pantallas/PantallaVideo" unique_id=557308119]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_left = 351.0
+offset_top = 154.0
+offset_right = 914.0
+offset_bottom = 474.0
+mouse_filter = 2
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="ControladorPantallas/Pantallas/PantallaVideo/Control" unique_id=156545046]
+custom_minimum_size = Vector2(500, 0)
+propagate_maximum_size = true
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 646.0
+scale = Vector2(0.5, 0.5)
+stream = ExtResource("7_14h3a")
+autoplay = true
+loop = true
+
+[node name="BotonReglas" type="TextureButton" parent="ControladorPantallas/Pantallas/PantallaVideo" unique_id=213107367]
+z_index = 7
+offset_left = 923.0
+offset_top = 542.0
+offset_right = 1366.4855
+offset_bottom = 719.143
+scale = Vector2(0.35, 0.35)
+texture_normal = ExtResource("8_wscmx")
+texture_pressed = ExtResource("9_8p4tj")
+texture_hover = ExtResource("10_une5o")
+texture_disabled = ExtResource("8_wscmx")
+texture_focused = ExtResource("8_wscmx")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ControladorPantallas/Pantallas/PantallaVideo/BotonReglas" unique_id=1864396003]
+layout_mode = 0
+offset_left = 88.57156
+offset_top = 34.28592
+offset_right = 371.57156
+offset_bottom = 149.28592
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("11_2uwbe")
+theme_override_font_sizes/font_size = 80
+text = "Reglas"
+
+[node name="Pantalla1" type="Node2D" parent="ControladorPantallas/Pantallas" unique_id=66374833]
+visible = false
+
+[node name="BotonControles" type="TextureButton" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=1290850016]
+z_index = 7
+offset_left = 922.99994
+offset_top = 541.9999
+offset_right = 1366.4854
+offset_bottom = 719.1429
+scale = Vector2(0.35, 0.35)
+texture_normal = ExtResource("12_14h3a")
+texture_pressed = ExtResource("13_ckss2")
+texture_hover = ExtResource("14_dd0gu")
+texture_disabled = ExtResource("12_14h3a")
+texture_focused = ExtResource("12_14h3a")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ControladorPantallas/Pantallas/Pantalla1/BotonControles" unique_id=1248342062]
+layout_mode = 0
+offset_left = 34.28763
+offset_top = 37.142975
+offset_right = 397.28763
+offset_bottom = 152.14297
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("11_2uwbe")
+theme_override_font_sizes/font_size = 80
+text = "Controles"
+
+[node name="Garra" type="Sprite2D" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=1113063071]
+z_index = 2
+position = Vector2(897.99994, 131.99994)
+scale = Vector2(0.09201814, 0.092018135)
+texture = ExtResource("14_jnd0n")
+
+[node name="SistemaSolarComprimido" type="Sprite2D" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=407842195]
+z_index = 2
+position = Vector2(898.9999, 209.99994)
+scale = Vector2(0.03962687, 0.03962687)
+texture = ExtResource("15_jle32")
+region_enabled = true
+region_rect = Rect2(4245, 2612, 907, 904)
+
+[node name="BotonAtras" type="TextureButton" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=778851332]
+z_index = 7
+offset_left = 289.9999
+offset_top = 542.00006
+offset_right = 733.48535
+offset_bottom = 719.14307
+scale = Vector2(-0.35, 0.35)
+texture_normal = ExtResource("8_wscmx")
+texture_pressed = ExtResource("9_8p4tj")
+texture_hover = ExtResource("10_une5o")
+texture_disabled = ExtResource("8_wscmx")
+texture_focused = ExtResource("8_wscmx")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ControladorPantallas/Pantallas/Pantalla1/BotonAtras" unique_id=1854523819]
+layout_mode = 0
+offset_left = 280.00003
+offset_top = 37.14262
+offset_right = 643.0
+offset_bottom = 152.14262
+scale = Vector2(-1, 1)
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("11_2uwbe")
+theme_override_font_sizes/font_size = 80
+text = "Atrás"
+
+[node name="Label" type="Label" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=1163686563]
+z_index = 4
+custom_minimum_size = Vector2(10, 10)
+offset_left = 302.9999
+offset_top = 163.99994
+offset_right = 704.99976
+offset_bottom = 197.99994
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_o2cvr")
+theme_override_font_sizes/font_size = 30
+text = "1. Mueve la garra y selecciona un planeta."
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=508858035]
+z_index = 4
+custom_minimum_size = Vector2(10, 10)
+offset_left = 303.9999
+offset_top = 243.99995
+offset_right = 705.99976
+offset_bottom = 277.99994
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_o2cvr")
+theme_override_font_sizes/font_size = 30
+text = "2. Colócalo en su órbita correcta."
+autowrap_mode = 2
+
+[node name="Label3" type="Label" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=1178748873]
+z_index = 4
+custom_minimum_size = Vector2(10, 10)
+offset_left = 304.9999
+offset_top = 322.99994
+offset_right = 868.9999
+offset_bottom = 356.99994
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_o2cvr")
+theme_override_font_sizes/font_size = 30
+text = "3. Repite el proceso hasta ordenar todo el Sistema Solar."
+autowrap_mode = 2
+
+[node name="Label6" type="Label" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=1017132749]
+z_index = 4
+custom_minimum_size = Vector2(200, 20)
+offset_left = 437.9999
+offset_top = 402.99997
+offset_right = 1067.9999
+offset_bottom = 461.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.46, 0.46, 0.46, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_o2cvr")
+theme_override_font_sizes/font_size = 26
+text = "Los planetas ROCOSOS son más PEQUEÑOS y CERCANOS al Sol.
+"
+autowrap_mode = 2
+
+[node name="Label8" type="Label" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=205848586]
+z_index = 4
+custom_minimum_size = Vector2(200, 20)
+offset_left = 411.9999
+offset_top = 484.99997
+offset_right = 990.9999
+offset_bottom = 601.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.46, 0.46, 0.46, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_o2cvr")
+theme_override_font_sizes/font_size = 26
+text = "Al colocar la garra sobre un planeta aparecerá su nombre.
+Cuando agarres un planeta verás su nombre hasta que lo intercambies por otro.
+"
+autowrap_mode = 2
+
+[node name="Label5" type="Label" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=1199319971]
+z_index = 4
+custom_minimum_size = Vector2(200, 50)
+offset_left = 296.9999
+offset_top = 398.99997
+offset_right = 496.9999
+offset_bottom = 449.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.82, 0.16400003, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("11_2uwbe")
+theme_override_font_sizes/font_size = 30
+text = "CONSEJO:"
+autowrap_mode = 2
+
+[node name="Label7" type="Label" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=28292373]
+z_index = 4
+custom_minimum_size = Vector2(200, 50)
+offset_left = 296.9999
+offset_top = 478.99997
+offset_right = 496.9999
+offset_bottom = 529.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.9, 0.54, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("11_2uwbe")
+theme_override_font_sizes/font_size = 30
+text = "AYUDA:"
+autowrap_mode = 2
+
+[node name="Label4" type="Label" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=828352224]
+z_index = 3
+offset_left = 872.99994
+offset_top = 242.99995
+offset_right = 983.99994
+offset_bottom = 290.99994
+scale = Vector2(0.5, 0.5)
+theme = ExtResource("5_dd0gu")
+theme_override_fonts/font = ExtResource("11_2uwbe")
+text = "Tierra"
+
+[node name="Panel" type="Panel" parent="ControladorPantallas/Pantallas/Pantalla1" unique_id=344900683]
+z_index = 2
+offset_left = 880.99994
+offset_top = 252.99997
+offset_right = 920.99994
+offset_bottom = 260.99997
+theme = ExtResource("5_dd0gu")
+theme_override_styles/panel = SubResource("StyleBoxFlat_va18v")
+
+[node name="PantallaControles" type="Node2D" parent="ControladorPantallas/Pantallas" unique_id=1848157882]
+
+[node name="TituloControles" type="Sprite2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1180231638]
+z_index = 3
+position = Vector2(621.99994, 92.99995)
+scale = Vector2(0.39392737, 0.3939274)
+texture = ExtResource("18_06h77")
+
+[node name="BotonAtras3" type="TextureButton" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=284919544]
+z_index = 7
+offset_left = 289.99988
+offset_top = 542.0
+offset_right = 733.48535
+offset_bottom = 719.143
+scale = Vector2(-0.35, 0.35)
+texture_normal = ExtResource("8_wscmx")
+texture_pressed = ExtResource("9_8p4tj")
+texture_hover = ExtResource("10_une5o")
+texture_disabled = ExtResource("8_wscmx")
+texture_focused = ExtResource("8_wscmx")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles/BotonAtras3" unique_id=2023223035]
+layout_mode = 0
+offset_left = 308.5714
+offset_top = 37.142796
+offset_right = 671.5713
+offset_bottom = 152.14279
+scale = Vector2(-1, 1)
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("11_2uwbe")
+theme_override_font_sizes/font_size = 80
+text = "Reglas"
+
+[node name="BotonJugar" type="TextureButton" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=950578681]
+z_index = 7
+offset_left = 922.99994
+offset_top = 541.9999
+offset_right = 1366.4854
+offset_bottom = 719.1429
+scale = Vector2(0.35, 0.35)
+texture_normal = ExtResource("18_o2cvr")
+texture_pressed = ExtResource("19_8766n")
+texture_hover = ExtResource("20_wscmx")
+texture_disabled = ExtResource("18_o2cvr")
+texture_focused = ExtResource("18_o2cvr")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles/BotonJugar" unique_id=1376339232]
+layout_mode = 0
+offset_left = 102.85916
+offset_top = 37.142975
+offset_right = 465.85916
+offset_bottom = 152.14297
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("11_2uwbe")
+theme_override_font_sizes/font_size = 80
+text = "Jugar"
+
+[node name="Label12" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=207703142]
+z_index = 4
+custom_minimum_size = Vector2(50, 50)
+offset_left = 824.0
+offset_top = 152.0
+offset_right = 951.0
+offset_bottom = 254.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_o2cvr")
+theme_override_font_sizes/font_size = 30
+text = "_
+
+"
+autowrap_mode = 2
+
+[node name="Label11" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1895651786]
+z_index = 4
+custom_minimum_size = Vector2(200, 50)
+offset_left = 678.0
+offset_top = 158.0
+offset_right = 878.0
+offset_bottom = 208.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0, 0.6313726, 0.85882354, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("11_2uwbe")
+theme_override_font_sizes/font_size = 30
+text = "EJEMPLO:"
+autowrap_mode = 2
+
+[node name="Label10" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1806497582]
+z_index = 4
+custom_minimum_size = Vector2(50, 50)
+offset_left = 825.0
+offset_top = 141.0
+offset_right = 952.0
+offset_bottom = 243.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_o2cvr")
+theme_override_font_sizes/font_size = 30
+text = "2
+6
+"
+autowrap_mode = 2
+
+[node name="Label" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=2306912]
+z_index = 4
+custom_minimum_size = Vector2(200, 200)
+offset_left = 316.0
+offset_top = 149.0
+offset_right = 848.0
+offset_bottom = 349.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_o2cvr")
+theme_override_font_sizes/font_size = 30
+text = "2. ¡SELECCIONA!
+Elige las porciones que necesitas."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1835521576]
+z_index = 4
+custom_minimum_size = Vector2(200, 200)
+offset_left = 320.0
+offset_top = 390.0
+offset_right = 852.0
+offset_bottom = 590.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_o2cvr")
+theme_override_font_sizes/font_size = 30
+text = "3. ¡CONFIRMA!
+Comprueba si has conseguido la fracción y pasa al siguiente alimento."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label8" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1043875800]
+z_index = 4
+custom_minimum_size = Vector2(200, 50)
+offset_left = 315.0
+offset_top = 295.0
+offset_right = 515.0
+offset_bottom = 345.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.82, 0.16400003, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("11_2uwbe")
+theme_override_font_sizes/font_size = 30
+text = "CONSEJO:"
+autowrap_mode = 2
+
+[node name="Label9" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=2147212456]
+z_index = 4
+custom_minimum_size = Vector2(200, 20)
+offset_left = 457.0
+offset_top = 298.0
+offset_right = 792.0
+offset_bottom = 358.0
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.45882353, 0.45882353, 0.45882353, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_o2cvr")
+theme_override_font_sizes/font_size = 27
+text = "El NUMERADOR es el número de porciones que tienes que SELECCIONAR."
+autowrap_mode = 2
+
+[node name="BotonPrueba" type="TextureButton" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1104884280]
+z_index = 7
+offset_left = 922.99994
+offset_top = 470.99988
+offset_right = 1366.4854
+offset_bottom = 648.1429
+scale = Vector2(0.35, 0.35)
+texture_normal = ExtResource("21_o2cvr")
+texture_pressed = ExtResource("22_8766n")
+texture_hover = ExtResource("23_wscmx")
+texture_disabled = ExtResource("21_o2cvr")
+texture_focused = ExtResource("21_o2cvr")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles/BotonPrueba" unique_id=1446875253]
+layout_mode = 0
+offset_left = 94.28763
+offset_top = 37.142975
+offset_right = 457.28763
+offset_bottom = 152.14297
+theme = ExtResource("5_dd0gu")
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("11_2uwbe")
+theme_override_font_sizes/font_size = 80
+text = "Prueba"
+
+[connection signal="pressed" from="ControladorPantallas/Pantallas/PantallaVideo/BotonReglas" to="ControladorPantallas" method="_on_boton_reglas_pressed"]
+[connection signal="pressed" from="ControladorPantallas/Pantallas/Pantalla1/BotonControles" to="ControladorPantallas" method="_on_boton_controles_1_pressed"]
+[connection signal="pressed" from="ControladorPantallas/Pantallas/Pantalla1/BotonAtras" to="ControladorPantallas" method="_on_boton_atras_pressed"]
+[connection signal="pressed" from="ControladorPantallas/Pantallas/PantallaControles/BotonAtras3" to="ControladorPantallas" method="_on_boton_atras_3_pressed"]
+[connection signal="pressed" from="ControladorPantallas/Pantallas/PantallaControles/BotonJugar" to="ControladorPantallas" method="_on_boton_jugar_pressed"]
+[connection signal="pressed" from="ControladorPantallas/Pantallas/PantallaControles/BotonPrueba" to="ControladorPantallas" method="_on_boton_prueba_pressed"]

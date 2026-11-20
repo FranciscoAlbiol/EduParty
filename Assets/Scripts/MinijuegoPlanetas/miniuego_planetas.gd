@@ -9,28 +9,52 @@ const TOTAL_SLOTS = 8
 
 @export var planet_data : Array[Planeta_data] = []
 @export var player : int = 1
+@export var usar_tamano_cuadrante: bool = false
+@export var tamano_cuadrante: Vector2 = Vector2(576, 324)
+
+func obtener_tamano_pantalla() -> Vector2:
+	if usar_tamano_cuadrante:
+		return tamano_cuadrante
+	return get_viewport().get_visible_rect().size
 
 var escena_planeta = preload("res://Assets/Scenes/MinijuegoPlanetas/planeta.tscn")
 
-@onready var orbitas = $Orbitas
-@onready var garra = $Garra
-@onready var grab_point = $Garra/GrabPoint
-@onready var contenedor_planetas = $Planetas
+@onready var orbitas = $Cuadrante/Orbitas
+@onready var garra = $Cuadrante/Garra
+@onready var grab_point = $Cuadrante/Garra/GrabPoint
+@onready var contenedor_planetas = $Cuadrante/Planetas
+@onready var label_planeta: Label = $Cuadrante/ControlLabel/NombrePlaneta
+@onready var control_label: Control = $Cuadrante/ControlLabel
+@onready var texto_enhorabuena: Sprite2D = $Cuadrante/EnhorabuenaTexto
+
+const OPACIDAD_LABEL := 0.4
+const OPACIDAD_LABEL_AGARRADO := 1.0
+const ALTURA_LABEL := 0.65
 
 var indice_seleccionado: int = 0
 var planetas_en_slots = {} 
 var planeta_agarrado: Node2D = null
 var ocupado: bool = false
 var altura_reposo_y: float = 0.0
+var minijuego_terminado: bool = false
+
+
 
 func _ready():
 	#altura garra
 	altura_reposo_y = garra.global_position.y
-	
+	texto_enhorabuena.hide()
 	generar_y_mezclar_planetas()
 	mover_garra_a_slot(indice_seleccionado, false)
+	label_planeta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label_planeta.modulate.a = OPACIDAD_LABEL
 
 func _process(_delta):
+	if minijuego_terminado:
+		return
+		
+	actualizar_label_planeta()
+	
 	if ocupado:
 		return
 	
@@ -133,6 +157,74 @@ func comprobar_victoria():
 		if planeta == null or planeta.id_correcto != i:
 			return
 			
+	minijuego_terminado = true		
 	print("¡ENHORABUENA! Has ordenado los planetas")
+	_mostrar_mensaje_animado(texto_enhorabuena)
 	minigame_ended.emit(player)
+	
+func actualizar_label_planeta():
+	var viewport_size = obtener_tamano_pantalla()
+
+	# Altura: 75% de la pantalla
+	var posicion_y = viewport_size.y * ALTURA_LABEL
+
+	if planeta_agarrado != null:
+		# PLANETA AGARRADO
+		label_planeta.text = planeta_agarrado.nombre_planeta
+		label_planeta.modulate.a = OPACIDAD_LABEL_AGARRADO
+
+		# Posición del planeta en pantalla
+		var posicion_pantalla = control_label.get_global_transform_with_canvas().affine_inverse() * planeta_agarrado.get_global_transform_with_canvas().origin
+
+		# Centrar label en X respecto al planeta
+		label_planeta.position = Vector2(
+			posicion_pantalla.x - label_planeta.size.x / 2.0,
+			posicion_y
+		)
+
+	else:
+		# PLANETA AL QUE APUNTA LA GARRA
+		var planeta = planetas_en_slots.get(indice_seleccionado, null)
+
+		if planeta != null:
+			label_planeta.text = planeta.nombre_planeta
+		else:
+			label_planeta.text = ""
+
+		label_planeta.modulate.a = OPACIDAD_LABEL
+
+		# Posición del marcador de órbita en pantalla
+		var slot = orbitas.get_child(indice_seleccionado)
+		var posicion_pantalla = control_label.get_global_transform_with_canvas().affine_inverse() * slot.get_global_transform_with_canvas().origin
+
+		# Centrar label en X respecto a la órbita
+		label_planeta.position = Vector2(
+			posicion_pantalla.x - label_planeta.size.x / 2.0,
+			posicion_y
+		)
+		
+func _mostrar_mensaje_animado(texto: Sprite2D) -> void:
+
+	texto.centered = true
+	texto.scale = Vector2(0.5, 0.5)
+	texto.show()
+
+	var tween := create_tween()
+
+	tween.set_trans(Tween.TRANS_BACK)
+	tween.set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		texto,
+		"scale",
+		Vector2(1.04, 1.04),
+		0.2
+	)
+
+	tween.tween_property(
+		texto,
+		"scale",
+		Vector2.ONE,
+		0.1
+	)
 	

@@ -8,21 +8,20 @@
 script = ExtResource("1_ea0ec")
 
 [node name="MiniuegoPlanetas P1" parent="." unique_id=1545666963 instance=ExtResource("1_tupvj")]
-position = Vector2(2, -26)
 scale = Vector2(0.5, 0.5)
 
 [node name="MiniuegoPlanetas P2" parent="." unique_id=433896657 instance=ExtResource("1_tupvj")]
-position = Vector2(598, -26)
+position = Vector2(576, 0)
 scale = Vector2(0.5, 0.5)
 player = 2
 
 [node name="MiniuegoPlanetas P3" parent="." unique_id=1928099978 instance=ExtResource("1_tupvj")]
-position = Vector2(2, 324)
+position = Vector2(0, 324)
 scale = Vector2(0.5, 0.5)
 player = 3
 
 [node name="MiniuegoPlanetas P4" parent="." unique_id=978660610 instance=ExtResource("1_tupvj")]
-position = Vector2(600, 322)
+position = Vector2(576, 324)
 scale = Vector2(0.5, 0.5)
 player = 4
 
