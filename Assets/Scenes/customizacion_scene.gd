@@ -7,6 +7,9 @@ extends Node3D
 @export var rows : int = 2
 @export var columns : int = 12 
 
+@export_category("Jugadores")
+@export var menu_gorros : Array [hat_list]
+
 @export_category("Escena a cargar")
 @export var main_game_scene : String
 
@@ -67,14 +70,23 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 	if Input.is_action_just_pressed(prefix + "_Cancelar"):
 		match player_id: #cancelar eleccion
 			0:
-				p1_locked = false
+				if (p1_locked):
+					p1_locked = false
+					p1_color.offset_transform_position.y += 150
 			1:
-				p2_locked = false
+				if (p2_locked):
+					p2_locked = false
+					p2_color.offset_transform_position.y += 150
 			2:
-				p3_locked = false
+				if (p3_locked):
+					p3_locked = false
+					p3_color.offset_transform_position.y += 150
 			3:
-				p4_locked = false
+				if (p4_locked):
+					p4_locked = false
+					p4_color.offset_transform_position.y += 150
 		
+		menu_gorros[player_id].hide_show(false)
 	
 	match player_id: #check if player already picked a color
 		0:
@@ -90,19 +102,25 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 		match player_id: #cancelar eleccion
 			0:
 				p1_locked = true
+				p1_color.offset_transform_position.y -= 150
 				print("Color del jugador ", player_id + 1, ": ", p1_color.color)
 			1:
 				p2_locked = true
+				p2_color.offset_transform_position.y -= 150
 				print("Color del jugador ", player_id + 1, ": ", p2_color.color)
 			2:
 				p3_locked = true
+				p3_color.offset_transform_position.y -= 150
 				print("Color del jugador ", player_id + 1, ": ", p3_color.color)
 			3:
 				p4_locked = true
+				p4_color.offset_transform_position.y -= 150
 				print("Color del jugador ", player_id + 1, ": ", p4_color.color)
 		
-		if p1_locked and p2_locked and p3_locked and p4_locked:
-			start_game()
+		menu_gorros[player_id].hide_show(true)
+
+		'''if p1_locked and p2_locked and p3_locked and p4_locked:
+			start_game()'''
 		
 		return
 	
@@ -130,15 +148,19 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 			0:
 				p1_index_x = grid_x
 				p1_index_y = grid_y
+				p1_color = color_buttons[p1_index_x]
 			1:
 				p2_index_x = grid_x
 				p2_index_y = grid_y
+				p2_color = color_buttons[p2_index_x]
 			2:
 				p3_index_x = grid_x
 				p3_index_y = grid_y
+				p3_color = color_buttons[p3_index_x]
 			3:
 				p4_index_x = grid_x
 				p4_index_y = grid_y
+				p4_color = color_buttons[p4_index_x]
 
 		var index = grid_y * columns + grid_x
 		if index >= 0 and index < color_buttons.size():
@@ -160,4 +182,3 @@ func change_player_color(player : int, color : Color) :
 	if mat:
 		mat.albedo_color = color
 		current_player.set_surface_override_material(0, mat)
-	

@@ -157,10 +157,11 @@ ambient_light_source = 2
 ambient_light_color = Color(0.83, 0.83, 0.83, 1)
 reflected_light_source = 1
 
-[node name="Customizacion_Scene" type="Node3D" unique_id=1262336475 node_paths=PackedStringArray("players", "color_buttons")]
+[node name="Customizacion_Scene" type="Node3D" unique_id=1262336475 node_paths=PackedStringArray("players", "color_buttons", "menu_gorros")]
 script = ExtResource("1_qjfec")
 players = [NodePath("Players/Learling/Pawn_002"), NodePath("Players/Learling2/Pawn_002"), NodePath("Players/Learling3/Pawn_002"), NodePath("Players/Learling4/Pawn_002")]
 color_buttons = [NodePath("CanvasLayer/UI/Botones color/ColorRect"), NodePath("CanvasLayer/UI/Botones color/ColorRect2"), NodePath("CanvasLayer/UI/Botones color/ColorRect3"), NodePath("CanvasLayer/UI/Botones color/ColorRect9"), NodePath("CanvasLayer/UI/Botones color/ColorRect11"), NodePath("CanvasLayer/UI/Botones color/ColorRect5"), NodePath("CanvasLayer/UI/Botones color/ColorRect4"), NodePath("CanvasLayer/UI/Botones color/ColorRect6"), NodePath("CanvasLayer/UI/Botones color/ColorRect12"), NodePath("CanvasLayer/UI/Botones color/ColorRect7"), NodePath("CanvasLayer/UI/Botones color/ColorRect8"), NodePath("CanvasLayer/UI/Botones color/ColorRect10")]
+menu_gorros = [NodePath("MenuGorro_1/MeshInstance3D"), NodePath("MenuGorro_2/MeshInstance3D"), NodePath("MenuGorro_3/MeshInstance3D"), NodePath("MenuGorro_4/MeshInstance3D")]
 main_game_scene = "res://Assets/Scenes/Main_Game.tscn"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2094066190]
@@ -180,11 +181,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42972952, 0.3648474, 0)
 [node name="Pawn_002" parent="Players/Learling" index="0"]
 mesh = SubResource("ArrayMesh_rnvy0")
 
+[node name="Hat" parent="Players/Learling" index="1" unique_id=673378585]
+visible = false
+
 [node name="Learling2" parent="Players" unique_id=826903724 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16685893, 0.3648474, 0)
 
 [node name="Pawn_002" parent="Players/Learling2" index="0"]
 mesh = SubResource("ArrayMesh_sm1nl")
+
+[node name="Hat" parent="Players/Learling2" index="1" unique_id=673378585]
+visible = false
 
 [node name="Learling3" parent="Players" unique_id=1423584893 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.091975644, 0.3648474, 0)
@@ -192,8 +199,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.091975644, 0.3648474, 0)
 [node name="Pawn_002" parent="Players/Learling3" index="0"]
 mesh = SubResource("ArrayMesh_3u2et")
 
+[node name="Hat" parent="Players/Learling3" index="1" unique_id=673378585]
+visible = false
+
 [node name="Learling4" parent="Players" unique_id=394452968 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37098593, 0.3648474, 0)
+
+[node name="Hat" parent="Players/Learling4" index="1" unique_id=673378585]
+visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=449947358]
 
@@ -383,11 +396,32 @@ environment = SubResource("Environment_qjfec")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1623872576]
 
-[node name="Node3D" parent="." unique_id=1691650859 instance=ExtResource("7_sscre")]
+[node name="MenuGorro_1" parent="." unique_id=1691650859 instance=ExtResource("7_sscre")]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.42840698, 0.55594206, 0.33116913)
 
-[node name="MeshInstance3D" parent="Node3D" index="0" unique_id=401330460 node_paths=PackedStringArray("player_hat")]
+[node name="MeshInstance3D" parent="MenuGorro_1" index="0" unique_id=401330460 node_paths=PackedStringArray("player_hat")]
 player_hat = NodePath("../../Players/Learling/Hat")
+
+[node name="MenuGorro_2" parent="." unique_id=361825764 instance=ExtResource("7_sscre")]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.16524515, 0.55594206, 0.33116913)
+
+[node name="MeshInstance3D" parent="MenuGorro_2" index="0" unique_id=401330460 node_paths=PackedStringArray("player_hat")]
+player = 2
+player_hat = NodePath("../../Players/Learling2/Hat")
+
+[node name="MenuGorro_3" parent="." unique_id=1547586979 instance=ExtResource("7_sscre")]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0.09404668, 0.55594206, 0.33116913)
+
+[node name="MeshInstance3D" parent="MenuGorro_3" index="0" unique_id=401330460 node_paths=PackedStringArray("player_hat")]
+player = 3
+player_hat = NodePath("../../Players/Learling3/Hat")
+
+[node name="MenuGorro_4" parent="." unique_id=215378198 instance=ExtResource("7_sscre")]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0.37268865, 0.55594206, 0.33116913)
+
+[node name="MeshInstance3D" parent="MenuGorro_4" index="0" unique_id=401330460 node_paths=PackedStringArray("player_hat")]
+player = 4
+player_hat = NodePath("../../Players/Learling4/Hat")
 
 [connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect" to="." method="change_player_color"]
 [connection signal="pressed" from="CanvasLayer/UI/Botones color/ColorRect" to="CanvasLayer/UI/Botones color/ColorRect" method="select_color"]
@@ -407,4 +441,7 @@ player_hat = NodePath("../../Players/Learling/Hat")
 [editable path="Players/Learling2"]
 [editable path="Players/Learling3"]
 [editable path="Players/Learling4"]
-[editable path="Node3D"]
+[editable path="MenuGorro_1"]
+[editable path="MenuGorro_2"]
+[editable path="MenuGorro_3"]
+[editable path="MenuGorro_4"]
