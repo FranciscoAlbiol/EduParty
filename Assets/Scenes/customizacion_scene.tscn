@@ -7,6 +7,11 @@
 [ext_resource type="Script" uid="uid://di17x7av0vcfc" path="res://Assets/Scripts/Pantalla Customizacion/color_button.gd" id="4_w2nye"]
 [ext_resource type="Texture2D" uid="uid://dhnty83m2cgfe" path="res://Assets/Art/UI personalizacion peones/TapaCajaCeras.png" id="5_w2nye"]
 [ext_resource type="PackedScene" uid="uid://bf227370y8dd2" path="res://Assets/Scenes/selector_gorrito.tscn" id="7_sscre"]
+[ext_resource type="Texture2D" uid="uid://cf13aojlgjxd8" path="res://Assets/Art/UI/BotonAzul.png" id="8_nr0e1"]
+[ext_resource type="Texture2D" uid="uid://duwpix3y0pgg4" path="res://Assets/Art/UI/BotonAzulPress.png" id="9_sm1nl"]
+[ext_resource type="Texture2D" uid="uid://dkia1sxcmic0n" path="res://Assets/Art/UI/BotonAzulHover.png" id="10_3u2et"]
+[ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="11_6dcm3"]
+[ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="12_fukrr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sscre"]
 
@@ -178,7 +183,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22279283, 0.080749035)
 [node name="Learling" parent="Players" unique_id=1293945333 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42972952, 0.3648474, 0)
 
-[node name="Pawn_002" parent="Players/Learling" index="0"]
+[node name="Pawn_002" parent="Players/Learling" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_rnvy0")
 
 [node name="Hat" parent="Players/Learling" index="1" unique_id=673378585]
@@ -187,7 +192,7 @@ visible = false
 [node name="Learling2" parent="Players" unique_id=826903724 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16685893, 0.3648474, 0)
 
-[node name="Pawn_002" parent="Players/Learling2" index="0"]
+[node name="Pawn_002" parent="Players/Learling2" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_sm1nl")
 
 [node name="Hat" parent="Players/Learling2" index="1" unique_id=673378585]
@@ -196,7 +201,7 @@ visible = false
 [node name="Learling3" parent="Players" unique_id=1423584893 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.091975644, 0.3648474, 0)
 
-[node name="Pawn_002" parent="Players/Learling3" index="0"]
+[node name="Pawn_002" parent="Players/Learling3" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_3u2et")
 
 [node name="Hat" parent="Players/Learling3" index="1" unique_id=673378585]
@@ -422,6 +427,35 @@ transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0.37268865, 0.555942
 [node name="MeshInstance3D" parent="MenuGorro_4" index="0" unique_id=401330460 node_paths=PackedStringArray("player_hat")]
 player = 4
 player_hat = NodePath("../../Players/Learling4/Hat")
+
+[node name="BotonJugar" type="TextureButton" parent="." unique_id=1415666665]
+z_index = 7
+offset_left = 973.0
+offset_top = 563.00006
+offset_right = 1416.4854
+offset_bottom = 740.14307
+scale = Vector2(0.35, 0.35)
+texture_normal = ExtResource("8_nr0e1")
+texture_pressed = ExtResource("9_sm1nl")
+texture_hover = ExtResource("10_3u2et")
+texture_disabled = ExtResource("8_nr0e1")
+texture_focused = ExtResource("8_nr0e1")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="BotonJugar" unique_id=401776855]
+layout_mode = 0
+offset_left = 102.85916
+offset_top = 37.142975
+offset_right = 465.85916
+offset_bottom = 152.14297
+theme = ExtResource("11_6dcm3")
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("12_fukrr")
+theme_override_font_sizes/font_size = 80
+text = "Jugar"
 
 [connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect" to="." method="change_player_color"]
 [connection signal="pressed" from="CanvasLayer/UI/Botones color/ColorRect" to="CanvasLayer/UI/Botones color/ColorRect" method="select_color"]
