@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://rsjajf7gty3h" path="res://Assets/Scripts/Minijuegos_General/mensaje_prueba.gd" id="6_wa5tx"]
 [ext_resource type="Texture2D" uid="uid://7m5lf3x6ybgs" path="res://Assets/Art/UI/PostIt.png" id="7_30vfm"]
 [ext_resource type="Texture2D" uid="uid://cqibfk3ga5dh3" path="res://Assets/Art/UI/FlechasIconoRelleno.png" id="8_30vfm"]
+[ext_resource type="Texture2D" uid="uid://db5cr470frrkp" path="res://Assets/Art/UI/FlechasIcono2.png" id="9_0y2ls"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0m5w"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -244,7 +245,7 @@ metadata/_edit_lock_ = true
 z_index = 20
 position = Vector2(298.99997, 61)
 scale = Vector2(0.0494835, 0.049483504)
-texture = ExtResource("8_30vfm")
+texture = ExtResource("9_0y2ls")
 
 [node name="MensajePrueba2" type="Control" parent="." unique_id=1900714694]
 layout_mode = 3
@@ -297,6 +298,7 @@ texture = ExtResource("7_30vfm")
 metadata/_edit_lock_ = true
 
 [node name="Flecha" type="Sprite2D" parent="MensajePrueba2" unique_id=784661279]
+visible = false
 z_index = 20
 position = Vector2(-277.00003, 61)
 scale = Vector2(0.0494835, 0.049483504)
@@ -353,6 +355,7 @@ texture = ExtResource("7_30vfm")
 metadata/_edit_lock_ = true
 
 [node name="Flecha" type="Sprite2D" parent="MensajePrueba3" unique_id=252323771]
+visible = false
 z_index = 20
 position = Vector2(298.99997, -263)
 scale = Vector2(0.0494835, 0.049483504)
@@ -410,6 +413,7 @@ texture = ExtResource("7_30vfm")
 metadata/_edit_lock_ = true
 
 [node name="Flecha" type="Sprite2D" parent="MensajePrueba4" unique_id=797817829]
+visible = false
 z_index = 20
 position = Vector2(-277.00003, -263)
 scale = Vector2(0.0494835, 0.049483504)
