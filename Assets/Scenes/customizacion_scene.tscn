@@ -215,6 +215,35 @@ visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=449947358]
 
+[node name="BotonJugar" type="TextureButton" parent="CanvasLayer" unique_id=1415666665]
+z_index = 7
+offset_left = 973.0
+offset_top = 563.00006
+offset_right = 1416.4854
+offset_bottom = 740.14307
+scale = Vector2(0.35, 0.35)
+texture_normal = ExtResource("8_nr0e1")
+texture_pressed = ExtResource("9_sm1nl")
+texture_hover = ExtResource("10_3u2et")
+texture_disabled = ExtResource("8_nr0e1")
+texture_focused = ExtResource("8_nr0e1")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/BotonJugar" unique_id=401776855]
+layout_mode = 0
+offset_left = 102.85916
+offset_top = 37.142975
+offset_right = 465.85916
+offset_bottom = 152.14297
+theme = ExtResource("11_6dcm3")
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("12_fukrr")
+theme_override_font_sizes/font_size = 80
+text = "Jugar"
+
 [node name="UI" type="Control" parent="CanvasLayer" unique_id=299000821]
 layout_mode = 3
 anchors_preset = 15
@@ -222,6 +251,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="CajaCeras" type="TextureRect" parent="CanvasLayer/UI" unique_id=2032493606]
 layout_mode = 1
@@ -428,35 +458,7 @@ transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0.37268865, 0.555942
 player = 4
 player_hat = NodePath("../../Players/Learling4/Hat")
 
-[node name="BotonJugar" type="TextureButton" parent="." unique_id=1415666665]
-z_index = 7
-offset_left = 973.0
-offset_top = 563.00006
-offset_right = 1416.4854
-offset_bottom = 740.14307
-scale = Vector2(0.35, 0.35)
-texture_normal = ExtResource("8_nr0e1")
-texture_pressed = ExtResource("9_sm1nl")
-texture_hover = ExtResource("10_3u2et")
-texture_disabled = ExtResource("8_nr0e1")
-texture_focused = ExtResource("8_nr0e1")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="Label" type="Label" parent="BotonJugar" unique_id=401776855]
-layout_mode = 0
-offset_left = 102.85916
-offset_top = 37.142975
-offset_right = 465.85916
-offset_bottom = 152.14297
-theme = ExtResource("11_6dcm3")
-theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
-theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("12_fukrr")
-theme_override_font_sizes/font_size = 80
-text = "Jugar"
-
+[connection signal="pressed" from="CanvasLayer/BotonJugar" to="." method="start_game"]
 [connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect" to="." method="change_player_color"]
 [connection signal="pressed" from="CanvasLayer/UI/Botones color/ColorRect" to="CanvasLayer/UI/Botones color/ColorRect" method="select_color"]
 [connection signal="color_picked" from="CanvasLayer/UI/Botones color/ColorRect2" to="." method="change_player_color"]

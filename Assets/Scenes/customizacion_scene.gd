@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var players : Array [MeshInstance3D]
+@onready var start_button : TextureButton = $CanvasLayer/BotonJugar
 
 @export_category("Botones de colores")
 @export var color_buttons : Array [ColorButton]
@@ -54,6 +55,7 @@ func _ready() -> void:
 	change_player_color(1, p2_color.color)
 	change_player_color(2, p3_color.color)
 	change_player_color(3, p4_color.color)
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -118,9 +120,6 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 				print("Color del jugador ", player_id + 1, ": ", p4_color.color)
 		
 		menu_gorros[player_id].hide_show(true)
-
-		'''if p1_locked and p2_locked and p3_locked and p4_locked:
-			start_game()'''
 		
 		return
 	
