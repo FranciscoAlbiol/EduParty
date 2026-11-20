@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="ArrayMesh"
 importer_version=1
-type="PackedScene"
-uid="uid://del842rc6l3d2"
-path="res://.godot/imported/eduparty_gafitas.glb-da08292c7325c85fde1aab1fffc50912.scn"
+type="ArrayMesh"
+uid="uid://cmd6c8dinjqgp"
+path="res://.godot/imported/eduparty_diceCopper.glb-d161c6d3f0a94b95af37bb94e45481d0.res"
 
 [deps]
 
-source_file="res://Assets/Art/3D Models/eduparty_gafitas.glb"
-dest_files=["res://.godot/imported/eduparty_gafitas.glb-da08292c7325c85fde1aab1fffc50912.scn"]
+source_file="res://Assets/Art/3D Models/Dados/eduparty_diceCopper.glb"
+dest_files=["res://.godot/imported/eduparty_diceCopper.glb-d161c6d3f0a94b95af37bb94e45481d0.res"]
 
 [params]
 

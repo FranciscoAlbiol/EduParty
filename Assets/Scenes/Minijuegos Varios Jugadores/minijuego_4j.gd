@@ -14,6 +14,7 @@ signal all_players_finished_minigame
 @onready var mensaje_prueba_3 = $MensajePrueba3
 @onready var mensaje_prueba_4 = $MensajePrueba4
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	controlador_tutorial.jugar_pressed.connect(start_minigame)
@@ -95,7 +96,7 @@ func finalizar_prueba() -> void:
 
 func check_end_minigame(player : int):
 	players_finished += 1 #del 1 al 4
-	DataManager.set_player_win_position(player, players_finished)
+	DataManager.set_player_win_position(player, players_finished - 1)
 	if players_finished >= total_players:
 		print("Everyone finished")
 		

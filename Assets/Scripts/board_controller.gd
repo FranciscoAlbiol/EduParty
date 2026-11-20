@@ -20,6 +20,9 @@ var current_position : int
 @export var minigames : Array[String] = [] #esto, en algun punto, moverlo a un "data" autoload
 var active_minigame
 
+var ranking_scene = preload("res://Assets/Scenes/Minijuegos Varios Jugadores/ranking.tscn")
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -75,6 +78,12 @@ func _on_minigame_ended():
 	if active_minigame:
 		active_minigame.queue_free()
 		active_minigame = null
+		
+		var ranking_node = ranking_scene.instantiate()
+		camera_3d.add_child(ranking_node)
+		ranking_node.position = Vector3(0, -0.17, -0.83)
+		
+
 	
 	self.process_mode = Node.PROCESS_MODE_INHERIT
 	

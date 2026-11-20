@@ -2,12 +2,13 @@ extends Node3D
 class_name Dice
 
 const FACE_VECTORS = {
-	6: Vector3.UP,     4: Vector3.RIGHT, 1: Vector3.FORWARD,
-	3: Vector3.BACK,   2: Vector3.LEFT,  5: Vector3.DOWN
+	6: Vector3.UP,     3: Vector3.RIGHT, 2: Vector3.FORWARD,
+	5: Vector3.BACK,   4: Vector3.LEFT,  1: Vector3.DOWN
 }
 
 @export var roll_duration: float = 1.5
 @export var is_negative: bool = false
+@export var maximum_value : int = 6
 
 func _ready() -> void:
 	pass

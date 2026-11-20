@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://du6gb72qddo1r"]
+
+[ext_resource type="Script" uid="uid://0u14jxq7dvym" path="res://Assets/Scripts/Ranking/ranking_controller.gd" id="1_j0uec"]
+[ext_resource type="PackedScene" uid="uid://bqbaw474vbxub" path="res://Assets/Prefabs/Learling_Prefab.tscn" id="2_wsqkw"]
+
+[node name="Ranking" type="Node3D" unique_id=1286405564 node_paths=PackedStringArray("player_models")]
+script = ExtResource("1_j0uec")
+player_models = [NodePath("Learling"), NodePath("Learling2"), NodePath("Learling3"), NodePath("Learling4")]
+
+[node name="Learling4" parent="." unique_id=1293945333 instance=ExtResource("2_wsqkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40558404, 0, 0)
+player = 4
+
+[node name="Learling3" parent="." unique_id=632549592 instance=ExtResource("2_wsqkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14443982, 0, 0)
+player = 3
+
+[node name="Learling2" parent="." unique_id=854576887 instance=ExtResource("2_wsqkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13080221, 0, 0)
+player = 2
+
+[node name="Learling" parent="." unique_id=1720062946 instance=ExtResource("2_wsqkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4111703, 0, 0)
+player = 1
