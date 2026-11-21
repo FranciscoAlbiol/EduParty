@@ -175,9 +175,17 @@ func start_game() :
 	
 func change_player_color(player : int, color : Color) :
 	DataManager.set_player_color(player + 1, color)
+	
 	var current_player = players[player]
-	print(current_player)
-	var mat = current_player.get_active_material(0).duplicate() as StandardMaterial3D
-	if mat:
-		mat.albedo_color = color
-		current_player.set_surface_override_material(0, mat)
+	if current_player == null:
+		return
+
+	var base_mat := current_player.get_active_material(0) as StandardMaterial3D
+	if base_mat == null:
+		push_warning("No StandardMaterial3D on surface 0 for player %d (%s)" % [player + 1, current_player.name])
+		return
+
+	var mat := base_mat.duplicate() as StandardMaterial3D
+	print("P", player + 1, " mat id: ", mat.get_instance_id(), " color: ", mat.albedo_color)
+	mat.albedo_color = color
+	current_player.set_surface_override_material(0, mat)

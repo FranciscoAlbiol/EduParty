@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Gorro_Data" format=3 uid="uid://dlfmoa8ps5cpt"]
+
+[ext_resource type="Script" uid="uid://b8en55t8a5hrh" path="res://Assets/Data/Data Gorros/gorro_data.gd" id="2_07gqr"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_atn3a"]
+load_path = "res://.godot/imported/Accesorios.png-09161ae2acbf39d31ba7dc71af89461e.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkde1"]
+atlas = SubResource("CompressedTexture2D_atn3a")
+region = Rect2(208, 448, 256, 96)
+
+[resource]
+script = ExtResource("2_07gqr")
+nombre = "none"
+imagen = SubResource("AtlasTexture_bkde1")
