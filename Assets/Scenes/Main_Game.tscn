@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bhjhyq5kkhwfi" path="res://Assets/Scenes/ui_testing.tscn" id="1_j0ywt"]
 [ext_resource type="Script" uid="uid://gn30e1m0780" path="res://Assets/DEBUG/DEBUG_camera_3d.gd" id="1_j66jq"]
 [ext_resource type="PackedScene" uid="uid://gq6tjri8e6ey" path="res://Assets/Scenes/dice3D.tscn" id="4_xketf"]
-[ext_resource type="PackedScene" uid="uid://cnnu3yehkpbpy" path="res://Assets/Art/3D Models/PawnSmooth.fbx" id="5_f65e8"]
+[ext_resource type="PackedScene" uid="uid://bqbaw474vbxub" path="res://Assets/Prefabs/Learling_Prefab.tscn" id="5_c350y"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tf7yg"]
 
@@ -25,12 +25,6 @@ _data = {
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
 }
 point_count = 6
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f65e8"]
-albedo_color = Color(0.5294118, 0.9529412, 0.56078434, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_u70tl"]
-material = SubResource("StandardMaterial3D_f65e8")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_fg4av"]
 
@@ -75,16 +69,33 @@ dice = NodePath("../Dice")
 transform = Transform3D(-0.70710045, 0, -0.70710045, 0, 1, 0, 0.70710045, 0, -0.70710045, 0.35355338, 0, -0.35355338)
 h_offset = -0.5
 
-[node name="PawnSmooth" parent="Path3D/Player 1" unique_id=1662701121 instance=ExtResource("5_f65e8")]
+[node name="Learling" parent="Path3D/Player 1" unique_id=1293945333 instance=ExtResource("5_c350y")]
 transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
+player = 1
 
 [node name="Player 2" type="PathFollow3D" parent="Path3D" unique_id=1453327452]
 transform = Transform3D(-0.70709586, 0, -0.70709586, 0, 1, 0, 0.70709586, 0, -0.70709586, -0.34648234, 0, 0.34648234)
 h_offset = 0.49
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Path3D/Player 2" unique_id=709046072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8039961, 0)
-mesh = SubResource("CapsuleMesh_u70tl")
+[node name="Learling2" parent="Path3D/Player 2" unique_id=1142196367 instance=ExtResource("5_c350y")]
+transform = Transform3D(7.0000453, 0, 0, 0, 7, 0, 0, 0, 7.0000453, -0.18970168, 0, 0.80031353)
+player = 2
+
+[node name="Player 3" type="PathFollow3D" parent="Path3D" unique_id=463925447]
+transform = Transform3D(-0.70710045, 0, -0.70710045, 0, 1, 0, 0.70710045, 0, -0.70710045, 0.35355338, 0, -0.35355338)
+h_offset = -0.5
+
+[node name="Learling" parent="Path3D/Player 3" unique_id=529545308 instance=ExtResource("5_c350y")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0.72823894, 0, -0.72823894)
+player = 3
+
+[node name="Player 4" type="PathFollow3D" parent="Path3D" unique_id=514822508]
+transform = Transform3D(-0.70709586, 0, -0.70709586, 0, 1, 0, 0.70709586, 0, -0.70709586, -0.34648234, 0, 0.34648234)
+h_offset = 0.49
+
+[node name="Learling2" parent="Path3D/Player 4" unique_id=887220763 instance=ExtResource("5_c350y")]
+transform = Transform3D(7.0000453, 0, 0, 0, 7, 0, 0, 0, 7.0000453, 0.38731712, 0, 0.11728537)
+player = 4
 
 [node name="Casillas" type="Node3D" parent="." unique_id=565620491]
 
@@ -122,5 +133,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3151121, 0, 0)
 visible = false
 
 [editable path="CanvasLayer"]
-[editable path="Path3D/Player 1/PawnSmooth"]
 [editable path="Dice"]

@@ -1,5 +1,20 @@
 [gd_scene format=3 uid="uid://bqbaw474vbxub"]
 
-[ext_resource type="PackedScene" uid="uid://bdti8gyjyf0xp" path="res://Assets/Art/3D Models/PawnSmooth(1).fbx" id="1_dkqtm"]
+[ext_resource type="PackedScene" uid="uid://bpurnbidi14dg" path="res://Assets/Art/3D Models/PawnSmooth(1).fbx" id="1_dkqtm"]
+[ext_resource type="Script" uid="uid://bhoeeuvrl17lm" path="res://Assets/Scripts/set_player_customization.gd" id="2_h71iv"]
+[ext_resource type="Script" uid="uid://r60vtvye0qhj" path="res://Assets/Scripts/Pantalla Customizacion/gorro_jugador.gd" id="2_k2qbq"]
+[ext_resource type="Script" uid="uid://b8en55t8a5hrh" path="res://Assets/Data/Data Gorros/gorro_data.gd" id="3_kdntk"]
+[ext_resource type="Resource" uid="uid://bpdtewmrpdjgq" path="res://Assets/Data/Data Gorros/gorro_cono.tres" id="4_5jvui"]
+[ext_resource type="PackedScene" uid="uid://bfuj6fkfa7isc" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_aureola.glb" id="5_5jvui"]
 
 [node name="Learling" unique_id=1293945333 instance=ExtResource("1_dkqtm")]
+script = ExtResource("2_h71iv")
+
+[node name="Hat" type="MeshInstance3D" parent="." index="1" unique_id=673378585]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.25268304, 0)
+script = ExtResource("2_k2qbq")
+lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui")])
+
+[node name="eduparty_aureola" parent="." index="2" unique_id=452686837 instance=ExtResource("5_5jvui")]
+transform = Transform3D(0.06, 0, 0, 0, 0.08, 0, 0, 0, 0.06, 0, 0.2655188, 0)
+visible = false

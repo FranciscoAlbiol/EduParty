@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://c4iu120uo656m"]
+
+[ext_resource type="PackedScene" uid="uid://bu1axomwk1pqs" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_brotePlanta.glb" id="1_t2gjv"]
+
+[node name="eduparty_brotePlanta" unique_id=1451598059 instance=ExtResource("1_t2gjv")]

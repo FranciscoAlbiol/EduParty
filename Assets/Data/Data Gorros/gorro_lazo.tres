@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Gorro_Data" format=3 uid="uid://cim26cbqwtvei"]
+
+[ext_resource type="PackedScene" uid="uid://bdxh8faa7hq28" path="res://Assets/Art/3D Models/Gorritos/Tamaño Editado/eduparty_lacito_edit.tscn" id="1_k5n45"]
+[ext_resource type="Script" uid="uid://b8en55t8a5hrh" path="res://Assets/Data/Data Gorros/gorro_data.gd" id="2_k2mex"]
+
+[resource]
+script = ExtResource("2_k2mex")
+nombre = "halo"
+modelo = ExtResource("1_k5n45")
+escala = Vector3(0.075, 0.075, 0.075)
+rotacion = Vector3(90, 152, 71)
+posicion = Vector3(0.026728258, 0.24609017, 0.07019592)
