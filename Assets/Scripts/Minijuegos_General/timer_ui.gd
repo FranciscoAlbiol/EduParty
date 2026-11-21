@@ -7,7 +7,9 @@ extends Control
 
 func _ready() -> void:
 	timer.wait_time = minigame_time
+	print(minigame_time)
 	timer.timeout.connect(_on_timer_timeout)
+	start_timer()
 
 func start_timer() -> void:
 	timer.start()
@@ -20,6 +22,4 @@ func _process(delta: float) -> void:
 
 func _on_timer_timeout() -> void:
 	print("Se acabo")
-	if not minigame_manager.es_prueba():
-		print("Enviando info al tablero")
-		minigame_manager.all_players_finished_minigame.emit()
+	minigame_manager.finalizar_minijuego()
