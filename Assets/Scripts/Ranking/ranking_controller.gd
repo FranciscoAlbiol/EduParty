@@ -3,10 +3,10 @@ extends Node3D
 @export var player_models : Array[Node3D]
 
 #POSITIONS
-var first_place : Vector3 = Vector3(-0.45, 0, 0)
-var second_place : Vector3 = Vector3(-0.15, 0, 0)
-var third_place : Vector3 = Vector3(0.15, 0, 0)
-var last_place : Vector3  = Vector3(0.45, 0, 0)
+var first_place : Vector3 = Vector3(-0.478, 0.014, 0.19)
+var second_place : Vector3 = Vector3(-0.168, -0.041, 0.19)
+var third_place : Vector3 = Vector3(0.144, -0.099, 0.19)
+var last_place : Vector3  = Vector3(0.468, -0.142, 0.19)
 
 var dict_positions = {
 	0 : first_place,
@@ -25,3 +25,6 @@ func _ready() -> void:
 		var current_pos = dict_positions[DataManager.get_player_win_position(index)]
 		player.position = current_pos
 		index += 1
+
+func back_to_game() :
+	self.queue_free()

@@ -2,23 +2,82 @@
 
 [ext_resource type="Script" uid="uid://0u14jxq7dvym" path="res://Assets/Scripts/Ranking/ranking_controller.gd" id="1_j0uec"]
 [ext_resource type="PackedScene" uid="uid://bqbaw474vbxub" path="res://Assets/Prefabs/Learling_Prefab.tscn" id="2_wsqkw"]
+[ext_resource type="Texture2D" uid="uid://b4kacaj2x2pwx" path="res://Assets/Art/Podio/Lapiz.png" id="3_cnjpn"]
+[ext_resource type="Texture2D" uid="uid://c0rp6whpk18uj" path="res://Assets/Art/Podio/FondoconEstrellitas.png" id="3_wsqkw"]
+[ext_resource type="Texture2D" uid="uid://dv0pbbflrmqgx" path="res://Assets/Art/Podio/Podio.png" id="4_qp8h8"]
+[ext_resource type="Texture2D" uid="uid://dd00wb6hps835" path="res://Assets/Art/Podio/ResultadosTexto.png" id="5_qp8h8"]
+[ext_resource type="Texture2D" uid="uid://b0jd703yqtw17" path="res://Assets/Art/UI/BotónMarcapáginas.PNG" id="7_ixdcn"]
+[ext_resource type="Texture2D" uid="uid://byl6h66wjt7tf" path="res://Assets/Art/UI/BotonPress.png" id="8_s88gx"]
+[ext_resource type="Texture2D" uid="uid://bfvg5rc8nohq1" path="res://Assets/Art/UI/BotonHover.png" id="9_3j5sm"]
+[ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="10_u0rtg"]
+[ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="11_aopfq"]
 
 [node name="Ranking" type="Node3D" unique_id=1286405564 node_paths=PackedStringArray("player_models")]
 script = ExtResource("1_j0uec")
 player_models = [NodePath("Learling"), NodePath("Learling2"), NodePath("Learling3"), NodePath("Learling4")]
 
 [node name="Learling4" parent="." unique_id=1293945333 instance=ExtResource("2_wsqkw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40558404, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46760708, -0.14242369, 0.19004273)
 player = 4
 
 [node name="Learling3" parent="." unique_id=632549592 instance=ExtResource("2_wsqkw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14443982, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14443982, -0.09877771, 0.19004273)
 player = 3
 
 [node name="Learling2" parent="." unique_id=854576887 instance=ExtResource("2_wsqkw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13080221, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16755682, -0.041348815, 0.19004273)
 player = 2
 
 [node name="Learling" parent="." unique_id=1720062946 instance=ExtResource("2_wsqkw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4111703, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4777878, 0.013782918, 0.19004273)
 player = 1
+
+[node name="LapizDecoracion" type="Sprite3D" parent="." unique_id=573058370]
+transform = Transform3D(0.06338541, 0.012051241, 0, -0.012051241, 0.06338541, 0, 0, 0, 1, -0.597, -0.25485778, 0.03)
+texture = ExtResource("3_cnjpn")
+
+[node name="Podio2" type="Sprite3D" parent="." unique_id=1364255479]
+transform = Transform3D(0.05230129, 0, 0, 0, 0.05230129, 0, 0, 0, 1, 0, -0.11485779, 0.0271132)
+texture = ExtResource("4_qp8h8")
+
+[node name="Podio3" type="Sprite3D" parent="." unique_id=1981565798]
+transform = Transform3D(0.074999556, 0, 0, 0, 0.074999556, 0, 0, 0, 1, 0, 0.4157852, 0.0271132)
+texture = ExtResource("5_qp8h8")
+
+[node name="Fondo" type="Sprite3D" parent="." unique_id=302523356]
+transform = Transform3D(-0.064520866, 0, 0, 0, -0.064520866, 0, 0, 0, 1, 0, 0, 0)
+texture = ExtResource("3_wsqkw")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1241539691]
+
+[node name="BotonEmpezar" type="TextureButton" parent="CanvasLayer" unique_id=2139701708]
+z_index = 7
+offset_left = 923.0
+offset_top = 542.0
+offset_right = 1366.4855
+offset_bottom = 719.143
+scale = Vector2(0.35, 0.35)
+texture_normal = ExtResource("7_ixdcn")
+texture_pressed = ExtResource("8_s88gx")
+texture_hover = ExtResource("9_3j5sm")
+texture_disabled = ExtResource("7_ixdcn")
+texture_focused = ExtResource("7_ixdcn")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/BotonEmpezar" unique_id=2056511717]
+layout_mode = 0
+offset_left = 31.428741
+offset_top = 34.28592
+offset_right = 383.57156
+offset_bottom = 149.28592
+theme = ExtResource("10_u0rtg")
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.09320002, 0.088000014, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("11_aopfq")
+theme_override_font_sizes/font_size = 80
+text = "Empezar"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="CanvasLayer/BotonEmpezar" to="." method="back_to_game"]
