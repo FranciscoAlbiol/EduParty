@@ -4,8 +4,12 @@
 [ext_resource type="Script" uid="uid://bydel6v1p87t4" path="res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_4j.gd" id="1_hiwoj"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="2_caash"]
 [ext_resource type="PackedScene" uid="uid://bqsiljqihwbql" path="res://Assets/Scenes/TutorialesMinijuegos/TutorialFracciones.tscn" id="3_gy1t4"]
+[ext_resource type="Script" uid="uid://bfc4whoki77f0" path="res://Assets/Scripts/color_marco.gd" id="4_57voh"]
 [ext_resource type="FontFile" uid="uid://doug1c31liv3a" path="res://Assets/Art/Fonts/Canda Tawa Regular.ttf" id="5_pxxb8"]
 [ext_resource type="Texture2D" uid="uid://7m5lf3x6ybgs" path="res://Assets/Art/UI/PostIt.png" id="6_57voh"]
+[ext_resource type="Script" uid="uid://rsjajf7gty3h" path="res://Assets/Scripts/Minijuegos_General/mensaje_prueba.gd" id="6_f5bb1"]
+[ext_resource type="Texture2D" uid="uid://cqibfk3ga5dh3" path="res://Assets/Art/UI/FlechasIconoRelleno.png" id="10_3rndp"]
+[ext_resource type="PackedScene" uid="uid://dn8smkbpb4ien" path="res://Assets/Prefabs/ui_minigames_general.tscn" id="10_6n5yn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gy1t4"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -90,6 +94,10 @@ border_color = Color(0, 0.75686276, 0.9098039, 1)
 [node name="Minijuego_Fracciones_4j" type="Node2D" unique_id=643070565]
 script = ExtResource("1_hiwoj")
 
+[node name="TutorialMinijuego" parent="." unique_id=790098909 instance=ExtResource("3_gy1t4")]
+visible = false
+z_index = 10
+
 [node name="Cuadrante1" type="Control" parent="." unique_id=1316387653]
 clip_contents = true
 layout_mode = 3
@@ -144,6 +152,7 @@ offset_right = 576.0
 offset_bottom = 324.0
 theme = ExtResource("2_caash")
 theme_override_styles/panel = SubResource("StyleBoxFlat_gy1t4")
+script = ExtResource("4_57voh")
 
 [node name="MarcoVideo1Esquinas" type="Panel" parent="MarcoVideo1" unique_id=2041036091]
 z_index = 7
@@ -153,6 +162,7 @@ offset_right = 576.0
 offset_bottom = 324.0
 theme = ExtResource("2_caash")
 theme_override_styles/panel = SubResource("StyleBoxFlat_caash")
+script = ExtResource("4_57voh")
 
 [node name="MarcoVideo2" type="Panel" parent="." unique_id=6799775]
 z_index = 7
@@ -162,6 +172,8 @@ offset_right = 1152.0
 offset_bottom = 324.0
 theme = ExtResource("2_caash")
 theme_override_styles/panel = SubResource("StyleBoxFlat_pxxb8")
+script = ExtResource("4_57voh")
+player = 2
 
 [node name="MarcoVideo2Esquinas" type="Panel" parent="MarcoVideo2" unique_id=1092221580]
 z_index = 7
@@ -171,6 +183,8 @@ offset_right = 576.0
 offset_bottom = 324.0
 theme = ExtResource("2_caash")
 theme_override_styles/panel = SubResource("StyleBoxFlat_57voh")
+script = ExtResource("4_57voh")
+player = 2
 
 [node name="MarcoVideo3" type="Panel" parent="." unique_id=669683833]
 z_index = 7
@@ -180,6 +194,8 @@ offset_right = 576.0
 offset_bottom = 648.0
 theme = ExtResource("2_caash")
 theme_override_styles/panel = SubResource("StyleBoxFlat_hiwoj")
+script = ExtResource("4_57voh")
+player = 3
 
 [node name="MarcoVideo3Esquinas" type="Panel" parent="MarcoVideo3" unique_id=214482617]
 z_index = 7
@@ -189,6 +205,8 @@ offset_right = 576.0
 offset_bottom = 324.0
 theme = ExtResource("2_caash")
 theme_override_styles/panel = SubResource("StyleBoxFlat_l83uf")
+script = ExtResource("4_57voh")
+player = 3
 
 [node name="MarcoVideo4" type="Panel" parent="." unique_id=136423600]
 z_index = 7
@@ -199,6 +217,8 @@ offset_right = 1152.0
 offset_bottom = 648.0
 theme = ExtResource("2_caash")
 theme_override_styles/panel = SubResource("StyleBoxFlat_f5bb1")
+script = ExtResource("4_57voh")
+player = 4
 
 [node name="MarcoVideo4Esquinas" type="Panel" parent="MarcoVideo4" unique_id=1124775467]
 z_index = 7
@@ -208,127 +228,237 @@ offset_right = 576.0
 offset_bottom = 324.0
 theme = ExtResource("2_caash")
 theme_override_styles/panel = SubResource("StyleBoxFlat_6lo01")
+script = ExtResource("4_57voh")
+player = 4
 
-[node name="TutorialMinijuego" parent="." unique_id=790098909 instance=ExtResource("3_gy1t4")]
+[node name="MensajePrueba1" type="Control" parent="." unique_id=817492634]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_f5bb1")
+
+[node name="Preparado" type="Label" parent="MensajePrueba1" unique_id=66597970]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 242.0
+offset_top = 10.0
+offset_right = 354.0
+offset_bottom = 82.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 16
+text = "¿Equipo 1 preparado?
+
+   Pulsa"
+autowrap_mode = 2
+
+[node name="Esperando" type="Label" parent="MensajePrueba1" unique_id=1636470536]
 visible = false
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 247.0
+offset_top = 21.0
+offset_right = 346.0
+offset_bottom = 93.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 16
+text = "Esperando al resto de equipos..."
+autowrap_mode = 2
+
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba1" unique_id=465916806]
+z_index = 15
+position = Vector2(296.00003, 42.999996)
+scale = Vector2(0.14785461, 0.1451733)
+texture = ExtResource("6_57voh")
+metadata/_edit_lock_ = true
+
+[node name="Flecha" type="Sprite2D" parent="MensajePrueba1" unique_id=1584524613]
+z_index = 20
+position = Vector2(298.99997, 61)
+scale = Vector2(0.0494835, 0.049483504)
+texture = ExtResource("10_3rndp")
+
+[node name="MensajePrueba2" type="Control" parent="." unique_id=560236067]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 576.0
+offset_right = 616.0
+offset_bottom = 40.0
+script = ExtResource("6_f5bb1")
+player = 2
+
+[node name="Preparado" type="Label" parent="MensajePrueba2" unique_id=1931998370]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 242.0
+offset_top = 9.0
+offset_right = 353.0
+offset_bottom = 68.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 16
+text = "¿Equipo 2 preparado?
+
+   Pulsa"
+autowrap_mode = 2
+
+[node name="Esperando" type="Label" parent="MensajePrueba2" unique_id=285133544]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 249.0
+offset_top = 19.0
+offset_right = 348.0
+offset_bottom = 91.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 16
+text = "Esperando al resto de equipos..."
+autowrap_mode = 2
+
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba2" unique_id=1111193384]
+z_index = 15
+position = Vector2(296.00003, 42.999996)
+scale = Vector2(0.14785461, 0.1451733)
+texture = ExtResource("6_57voh")
+metadata/_edit_lock_ = true
+
+[node name="Flecha" type="Sprite2D" parent="MensajePrueba2" unique_id=375058232]
+z_index = 20
+position = Vector2(299, 60)
+scale = Vector2(0.0494835, 0.049483504)
+texture = ExtResource("10_3rndp")
+
+[node name="MensajePrueba3" type="Control" parent="." unique_id=365694415]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 324.0
+offset_right = 40.0
+offset_bottom = 364.0
+script = ExtResource("6_f5bb1")
+player = 3
+
+[node name="Preparado" type="Label" parent="MensajePrueba3" unique_id=1397063088]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 241.0
+offset_top = 10.0
+offset_right = 351.0
+offset_bottom = 69.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 16
+text = "¿Equipo 3 preparado?
+
+   Pulsa"
+autowrap_mode = 2
+
+[node name="Esperando" type="Label" parent="MensajePrueba3" unique_id=432646373]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 247.0
+offset_top = 19.0
+offset_right = 346.0
+offset_bottom = 109.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 16
+text = "Esperando al resto de equipos..."
+autowrap_mode = 2
+
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba3" unique_id=573281080]
+z_index = 15
+position = Vector2(296.00003, 42.999996)
+scale = Vector2(0.14785461, 0.1451733)
+texture = ExtResource("6_57voh")
+metadata/_edit_lock_ = true
+
+[node name="Flecha" type="Sprite2D" parent="MensajePrueba3" unique_id=1915381010]
+z_index = 20
+position = Vector2(300.00003, 61)
+scale = Vector2(0.0494835, 0.049483504)
+texture = ExtResource("10_3rndp")
+
+[node name="MensajePrueba4" type="Control" parent="." unique_id=1823225628]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 616.0
+offset_bottom = 364.0
+script = ExtResource("6_f5bb1")
+player = 4
+
+[node name="Preparado" type="Label" parent="MensajePrueba4" unique_id=1029767992]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 241.0
+offset_top = 11.0
+offset_right = 350.0
+offset_bottom = 70.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 16
+text = "¿Equipo 4 preparado?
+
+   Pulsa"
+autowrap_mode = 2
+
+[node name="Esperando" type="Label" parent="MensajePrueba4" unique_id=562493927]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 246.0
+offset_top = 21.0
+offset_right = 345.0
+offset_bottom = 111.0
+theme = ExtResource("2_caash")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("5_pxxb8")
+theme_override_font_sizes/font_size = 16
+text = "Esperando al resto de equipos..."
+autowrap_mode = 2
+
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba4" unique_id=1847239081]
+z_index = 15
+position = Vector2(296.00003, 42.999996)
+scale = Vector2(0.14785461, 0.1451733)
+texture = ExtResource("6_57voh")
+metadata/_edit_lock_ = true
+
+[node name="Flecha" type="Sprite2D" parent="MensajePrueba4" unique_id=681594599]
+z_index = 20
+position = Vector2(300, 62)
+scale = Vector2(0.0494835, 0.049483504)
+texture = ExtResource("10_3rndp")
+
+[node name="UI" parent="." unique_id=416768749 instance=ExtResource("10_6n5yn")]
 z_index = 10
-
-[node name="MensajePrueba1" type="Control" parent="." unique_id=1178925615]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Label" type="Label" parent="MensajePrueba1" unique_id=1156512922]
-z_index = 16
-custom_minimum_size = Vector2(5, 0)
-layout_mode = 0
-offset_left = 251.0
-offset_top = 5.0
-offset_right = 351.0
-offset_bottom = 61.0
-theme = ExtResource("2_caash")
-theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("5_pxxb8")
-theme_override_font_sizes/font_size = 20
-text = "Para acabar la prueba pulsa"
-autowrap_mode = 2
-
-[node name="PostIt" type="Sprite2D" parent="MensajePrueba1" unique_id=2138884463]
-z_index = 15
-position = Vector2(296.00003, 42.999996)
-scale = Vector2(0.14785461, 0.1451733)
-texture = ExtResource("6_57voh")
-metadata/_edit_lock_ = true
-
-[node name="MensajePrueba2" type="Control" parent="." unique_id=720769742]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 576.0
-offset_right = 616.0
-offset_bottom = 40.0
-
-[node name="Label" type="Label" parent="MensajePrueba2" unique_id=2070228314]
-z_index = 16
-custom_minimum_size = Vector2(5, 0)
-layout_mode = 0
-offset_left = 251.0
-offset_top = 5.0
-offset_right = 351.0
-offset_bottom = 61.0
-theme = ExtResource("2_caash")
-theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("5_pxxb8")
-theme_override_font_sizes/font_size = 20
-text = "Para acabar la prueba pulsa"
-autowrap_mode = 2
-
-[node name="PostIt" type="Sprite2D" parent="MensajePrueba2" unique_id=1870513090]
-z_index = 15
-position = Vector2(296.00003, 42.999996)
-scale = Vector2(0.14785461, 0.1451733)
-texture = ExtResource("6_57voh")
-metadata/_edit_lock_ = true
-
-[node name="MensajePrueba3" type="Control" parent="." unique_id=1588195460]
-layout_mode = 3
-anchors_preset = 0
-offset_top = 324.0
-offset_right = 40.0
-offset_bottom = 364.0
-
-[node name="Label" type="Label" parent="MensajePrueba3" unique_id=182076735]
-z_index = 16
-custom_minimum_size = Vector2(5, 0)
-layout_mode = 0
-offset_left = 251.0
-offset_top = 5.0
-offset_right = 351.0
-offset_bottom = 61.0
-theme = ExtResource("2_caash")
-theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("5_pxxb8")
-theme_override_font_sizes/font_size = 20
-text = "Para acabar la prueba pulsa"
-autowrap_mode = 2
-
-[node name="PostIt" type="Sprite2D" parent="MensajePrueba3" unique_id=1158848496]
-z_index = 15
-position = Vector2(296.00003, 42.999996)
-scale = Vector2(0.14785461, 0.1451733)
-texture = ExtResource("6_57voh")
-metadata/_edit_lock_ = true
-
-[node name="MensajePrueba4" type="Control" parent="." unique_id=729108282]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 576.0
-offset_top = 324.0
-offset_right = 616.0
-offset_bottom = 364.0
-
-[node name="Label" type="Label" parent="MensajePrueba4" unique_id=1536312299]
-z_index = 16
-custom_minimum_size = Vector2(5, 0)
-layout_mode = 0
-offset_left = 251.0
-offset_top = 5.0
-offset_right = 351.0
-offset_bottom = 61.0
-theme = ExtResource("2_caash")
-theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("5_pxxb8")
-theme_override_font_sizes/font_size = 20
-text = "Para acabar la prueba pulsa"
-autowrap_mode = 2
-
-[node name="PostIt" type="Sprite2D" parent="MensajePrueba4" unique_id=1192223036]
-z_index = 15
-position = Vector2(296.00003, 42.999996)
-scale = Vector2(0.14785461, 0.1451733)
-texture = ExtResource("6_57voh")
-metadata/_edit_lock_ = true
+offset_left = -59.0
+offset_top = -27.0
+offset_right = -19.0
+offset_bottom = 13.0
+minigame_time = 600

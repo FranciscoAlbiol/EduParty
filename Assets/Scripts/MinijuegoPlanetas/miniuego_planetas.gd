@@ -57,18 +57,6 @@ func _process(_delta):
 	
 	if ocupado:
 		return
-	
-	#DEBUG PORQUE NO TENGO DOS MANDOS RN
-	if player == 2 :
-		if Input.is_action_just_pressed("ui_right"):
-			indice_seleccionado = wrapi(indice_seleccionado + 1, 0, TOTAL_SLOTS)
-			mover_garra_a_slot(indice_seleccionado, true)
-		elif Input.is_action_just_pressed("ui_left"):
-			indice_seleccionado = wrapi(indice_seleccionado - 1, 0, TOTAL_SLOTS)
-			mover_garra_a_slot(indice_seleccionado, true)
-
-		if Input.is_action_just_pressed("ui_accept"):
-			ejecutar_bajada_y_subida()
 
 	if Input.is_action_just_pressed("MANDO" + str(player) + "_Derecha"):
 		indice_seleccionado = wrapi(indice_seleccionado + 1, 0, TOTAL_SLOTS)

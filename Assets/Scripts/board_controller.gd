@@ -70,14 +70,20 @@ func trigger_minigame():
 		active_minigame.all_players_finished_minigame.connect(_on_minigame_ended)
 	
 
-func _on_minigame_ended():
+func _on_minigame_ended(es_prueba: bool):
 	print("Minigame finished! Returning to board.")
+
 	if active_minigame:
 		active_minigame.queue_free()
 		active_minigame = null
-	
+
+	if es_prueba:
+		print("Test finished. Reloading minigame.")
+		trigger_minigame()
+		return
+
 	self.process_mode = Node.PROCESS_MODE_INHERIT
-	
+
 	current_turn = 0
 	start_new_turn()
 
