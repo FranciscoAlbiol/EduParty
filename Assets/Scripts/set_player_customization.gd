@@ -7,12 +7,17 @@ func _ready() -> void:
 	set_players_colors()
 	set_players_hat()
 
-func set_players_colors():
+func set_players_colors() -> void:
 	if player > 0:
-		var model = self.get_child(0)
-		var mat = model.get_active_material(0).duplicate() as StandardMaterial3D
-		if mat:
-			mat.albedo_color = DataManager.get_player_color(player)
+		var model := get_child(0)
+		var base_mat = model.get_active_material(0)
+		if base_mat is ShaderMaterial:
+			var mat := base_mat.duplicate() as ShaderMaterial
+			mat.set_shader_parameter("color", DataManager.get_player_color(player))
+			model.set_surface_override_material(0, mat)
+			
+			base_mat.next_pass.set_shader_parameter("color", DataManager.get_player_color(player).darkened(0.5))
+			print("Outine color: ", base_mat.next_pass.get_shader_parameter("color"))
 			model.set_surface_override_material(0, mat)
 
 func set_players_hat() :

@@ -27,4 +27,6 @@ func _ready() -> void:
 		index += 1
 
 func back_to_game() :
+	get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_PERSPECTIVE
 	self.queue_free()
+	

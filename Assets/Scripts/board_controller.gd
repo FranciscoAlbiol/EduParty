@@ -81,7 +81,9 @@ func _on_minigame_ended():
 		
 		var ranking_node = ranking_scene.instantiate()
 		camera_3d.add_child(ranking_node)
-		ranking_node.position = Vector3(0, -0.17, -0.83)
+		ranking_node.position = Vector3(0, 0.063, -1.227)
+		
+		camera_3d.projection = Camera3D.PROJECTION_ORTHOGONAL
 		
 
 	
