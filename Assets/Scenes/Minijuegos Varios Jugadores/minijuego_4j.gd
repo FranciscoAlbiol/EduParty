@@ -88,7 +88,9 @@ func _on_jugador_preparado(player: int) -> void:
 		
 func check_end_minigame(player : int):
 	players_finished += 1
-	DataManager.set_player_win_position(player, players_finished)
+	
+	if not modo_prueba:
+		DataManager.set_player_win_position(player, players_finished)
 
 	if players_finished >= total_players:
 		print("Everyone finished")

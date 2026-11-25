@@ -458,7 +458,7 @@ texture = ExtResource("10_3rndp")
 [node name="UI" parent="." unique_id=416768749 instance=ExtResource("10_6n5yn")]
 z_index = 10
 offset_left = -59.0
-offset_top = -27.0
+offset_top = -24.0
 offset_right = -19.0
-offset_bottom = 13.0
-minigame_time = 600
+offset_bottom = 16.0
+minigame_time = 180
