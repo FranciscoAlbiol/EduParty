@@ -37,8 +37,12 @@ var planeta_agarrado: Node2D = null
 var ocupado: bool = false
 var altura_reposo_y: float = 0.0
 var minijuego_terminado: bool = false
+var controles_activos: bool = false
 
-
+func bloquear_controles_cuenta_atras() -> void:
+	controles_activos = false
+	await get_tree().create_timer(3.0).timeout
+	controles_activos = true
 
 func _ready():
 	#altura garra
@@ -48,12 +52,16 @@ func _ready():
 	mover_garra_a_slot(indice_seleccionado, false)
 	label_planeta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label_planeta.modulate.a = OPACIDAD_LABEL
+	
 
 func _process(_delta):
 	if minijuego_terminado:
 		return
 		
 	actualizar_label_planeta()
+	
+	if not controles_activos:
+		return
 	
 	if ocupado:
 		return

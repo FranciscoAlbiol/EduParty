@@ -27,6 +27,7 @@ var posicion_final_nota: Vector2
 
 var movimiento_alimento_terminado: bool = false
 var limpieza_plato_terminada: bool = false
+var controles_activos: bool = false
 
 @export var alimento_pan: AlimentoData
 @export var alimento_pizza: AlimentoData
@@ -37,6 +38,10 @@ var limpieza_plato_terminada: bool = false
 var alimentos: Array[AlimentoData] = []
 var ronda_actual: int = 0
 
+func bloquear_controles_cuenta_atras() -> void:
+	controles_activos = false
+	await get_tree().create_timer(3.0).timeout
+	controles_activos = true
 
 func _ready() -> void:
 	posicion_final_nota = nota_aviso.position
@@ -93,6 +98,8 @@ func _preparar_alimentos() -> void:
 	ronda_actual = 0
 
 func _process(_delta: float) -> void:
+	if not controles_activos:
+		return
 
 	if reinicio_en_curso or transicion_en_curso or accion_cuchillo_en_curso:
 		return

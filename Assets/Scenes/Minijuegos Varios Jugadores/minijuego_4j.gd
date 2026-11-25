@@ -60,6 +60,11 @@ func iniciar_escena_minijuego() -> void:
 				mensaje_prueba_2.hide()
 				mensaje_prueba_3.hide()
 				mensaje_prueba_4.hide()
+				
+			
+	for minigame in get_minigames():
+		if minigame.has_method("bloquear_controles_cuenta_atras"):
+			minigame.bloquear_controles_cuenta_atras()
 			
 			
 func get_minigames() -> Array:
