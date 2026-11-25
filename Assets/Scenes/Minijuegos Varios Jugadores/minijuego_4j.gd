@@ -60,6 +60,11 @@ func iniciar_escena_minijuego() -> void:
 				mensaje_prueba_2.hide()
 				mensaje_prueba_3.hide()
 				mensaje_prueba_4.hide()
+				
+			
+	for minigame in get_minigames():
+		if minigame.has_method("bloquear_controles_cuenta_atras"):
+			minigame.bloquear_controles_cuenta_atras()
 			
 			
 func get_minigames() -> Array:
@@ -88,7 +93,9 @@ func _on_jugador_preparado(player: int) -> void:
 		
 func check_end_minigame(player : int):
 	players_finished += 1
-	DataManager.set_player_win_position(player, players_finished)
+	
+	if not modo_prueba:
+		DataManager.set_player_win_position(player, players_finished)
 
 	if players_finished >= total_players:
 		print("Everyone finished")
