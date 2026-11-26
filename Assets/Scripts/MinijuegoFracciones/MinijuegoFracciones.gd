@@ -111,10 +111,10 @@ func _process(_delta: float) -> void:
 		_cambiar_seleccion_y_devolver(-1)
 
 	elif Input.is_action_just_pressed("MANDO" + str(player) + "_BotonArriba"):
-		_ejecutar_corte(2)
+		_ejecutar_corte(3)
 
 	elif Input.is_action_just_pressed("MANDO" + str(player) + "_BotonIzquierda"):
-		_ejecutar_corte(3)
+		_ejecutar_corte(2)
 
 	elif Input.is_action_just_pressed("MANDO" + str(player) + "_Cancelar"):
 		_ejecutar_corte(5)
