@@ -155,7 +155,7 @@ func comprobar_victoria():
 			
 	minijuego_terminado = true		
 	print("¡ENHORABUENA! Has ordenado los planetas")
-	_mostrar_mensaje_animado(texto_enhorabuena)
+	await _mostrar_mensaje_animado(texto_enhorabuena)
 	minigame_ended.emit(player)
 	
 func actualizar_label_planeta():
@@ -223,4 +223,6 @@ func _mostrar_mensaje_animado(texto: Sprite2D) -> void:
 		Vector2.ONE,
 		0.1
 	)
+	
+	await tween.finished
 	
