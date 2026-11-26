@@ -12,54 +12,92 @@
 [ext_resource type="Resource" uid="uid://cf2eaevgelh35" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Neptuno.tres" id="10_cskbd"]
 [ext_resource type="Texture2D" uid="uid://cwkmladsqg6gk" path="res://Assets/Art/MinijuegoPlanetas/FondoOrbitas.png" id="11_60l5h"]
 [ext_resource type="Texture2D" uid="uid://bqq2vko34maid" path="res://Assets/Art/MinijuegoPlanetas/Garra.png" id="12_60l5h"]
+[ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="13_0f1tt"]
+[ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="14_ipx8q"]
+[ext_resource type="Texture2D" uid="uid://cxf5lkotqhot8" path="res://Assets/Art/UI/EnhorabuenaTexto.png" id="15_ipx8q"]
 
 [node name="MiniuegoPlanetas" type="Node2D" unique_id=1545666963]
 script = ExtResource("1_84n76")
 planet_data = Array[ExtResource("2_w261k")]([ExtResource("3_t3t3w"), ExtResource("4_60l5h"), ExtResource("5_6u2c2"), ExtResource("6_0f1tt"), ExtResource("7_ipx8q"), ExtResource("8_7mx66"), ExtResource("9_75kq1"), ExtResource("10_cskbd")])
 
-[node name="Fondo" type="Sprite2D" parent="." unique_id=657123331]
+[node name="Cuadrante" type="Control" parent="." unique_id=654228181]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Fondo" type="Sprite2D" parent="Cuadrante" unique_id=657123331]
 z_index = -2
 position = Vector2(579.63995, 334.6215)
 scale = Vector2(0.12539965, 0.13486472)
 texture = ExtResource("11_60l5h")
 
-[node name="Orbitas" type="Node2D" parent="." unique_id=507090994]
+[node name="Orbitas" type="Node2D" parent="Cuadrante" unique_id=507090994]
 
-[node name="Mercurio" type="Marker2D" parent="Orbitas" unique_id=1228239907]
+[node name="Mercurio" type="Marker2D" parent="Cuadrante/Orbitas" unique_id=1228239907]
 position = Vector2(240, 344)
 
-[node name="Venus" type="Marker2D" parent="Orbitas" unique_id=1318103282]
+[node name="Venus" type="Marker2D" parent="Cuadrante/Orbitas" unique_id=1318103282]
 position = Vector2(350, 345)
 
-[node name="Tierra" type="Marker2D" parent="Orbitas" unique_id=1997807787]
+[node name="Tierra" type="Marker2D" parent="Cuadrante/Orbitas" unique_id=1997807787]
 position = Vector2(484, 347)
 
-[node name="Marte" type="Marker2D" parent="Orbitas" unique_id=1827621238]
+[node name="Marte" type="Marker2D" parent="Cuadrante/Orbitas" unique_id=1827621238]
 position = Vector2(602, 347)
 
-[node name="Jupiter" type="Marker2D" parent="Orbitas" unique_id=309536617]
+[node name="Jupiter" type="Marker2D" parent="Cuadrante/Orbitas" unique_id=309536617]
 position = Vector2(719, 349)
 
-[node name="Saturno" type="Marker2D" parent="Orbitas" unique_id=1925266111]
+[node name="Saturno" type="Marker2D" parent="Cuadrante/Orbitas" unique_id=1925266111]
 position = Vector2(838, 344)
 
-[node name="Urano" type="Marker2D" parent="Orbitas" unique_id=1899366128]
+[node name="Urano" type="Marker2D" parent="Cuadrante/Orbitas" unique_id=1899366128]
 position = Vector2(957, 345)
 
-[node name="Neptuno" type="Marker2D" parent="Orbitas" unique_id=1256865464]
+[node name="Neptuno" type="Marker2D" parent="Cuadrante/Orbitas" unique_id=1256865464]
 position = Vector2(1081, 338)
 
-[node name="Planetas" type="Node2D" parent="." unique_id=312515764]
+[node name="Planetas" type="Node2D" parent="Cuadrante" unique_id=312515764]
 scale = Vector2(0.3333334, 0.3333334)
 
-[node name="Garra" type="Node2D" parent="." unique_id=1810970985]
+[node name="Garra" type="Node2D" parent="Cuadrante" unique_id=1810970985]
 z_index = -1
 position = Vector2(0, 75)
 scale = Vector2(0.3333334, 0.3333334)
 
-[node name="Sprite2D" type="Sprite2D" parent="Garra" unique_id=1590438874]
+[node name="Sprite2D" type="Sprite2D" parent="Cuadrante/Garra" unique_id=1590438874]
 scale = Vector2(0.39683738, 0.39683732)
 texture = ExtResource("12_60l5h")
 
-[node name="GrabPoint" type="Marker2D" parent="Garra" unique_id=1115812863]
+[node name="GrabPoint" type="Marker2D" parent="Cuadrante/Garra" unique_id=1115812863]
 position = Vector2(0, 336)
+
+[node name="ControlLabel" type="Control" parent="Cuadrante" unique_id=1070378591]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NombrePlaneta" type="Label" parent="Cuadrante/ControlLabel" unique_id=1987859991]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 425.0
+offset_right = 271.0
+offset_bottom = 460.0
+theme = ExtResource("13_0f1tt")
+theme_override_fonts/font = ExtResource("14_ipx8q")
+theme_override_font_sizes/font_size = 30
+text = "Neptuno"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnhorabuenaTexto" type="Sprite2D" parent="Cuadrante" unique_id=32604620]
+z_index = 5
+position = Vector2(576, 239)
+texture = ExtResource("15_ipx8q")

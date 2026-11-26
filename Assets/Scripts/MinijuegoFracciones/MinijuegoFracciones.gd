@@ -1,17 +1,21 @@
 
 extends Node2D
 
+@export var player = 1
+
+signal minigame_ended(player : int)
+
 @onready var fraccion_manager: FraccionManager = $FraccionManager
-@onready var hud_fracciones: CanvasLayer = $HudFracciones
+@onready var hud_fracciones: Control = $HudFracciones
 @onready var mecanica_cortes: MecanicaCortes = $MecanicaCortes
 @onready var vista_pieza: VistaPieza2D = $VistaPieza2D
-@onready var plato: Plato2D = $Plato
+@onready var plato: Plato2D = $ControlPlato/Plato
 @onready var cuchillos: Cuchillos = $Cuchillos
 @onready var nota_aviso: Control = $NotaAviso
 @onready var texto_denominador: Label = $NotaAviso/TextoDenominador
 @onready var texto_numerador: Label = $NotaAviso/TextoNumerador
 @onready var texto_porciones: Label = $NotaAviso/TextoPorciones
-@onready var texto_enhorabuena: Label = $Enhorabuena
+@onready var texto_enhorabuena: Sprite2D = $EnhorabuenaTexto
 @onready var barra_hud: Panel = $BarraDivision
 @onready var postit: Sprite2D = $Postit
 
@@ -23,6 +27,7 @@ var posicion_final_nota: Vector2
 
 var movimiento_alimento_terminado: bool = false
 var limpieza_plato_terminada: bool = false
+var controles_activos: bool = false
 
 @export var alimento_pan: AlimentoData
 @export var alimento_pizza: AlimentoData
@@ -33,6 +38,10 @@ var limpieza_plato_terminada: bool = false
 var alimentos: Array[AlimentoData] = []
 var ronda_actual: int = 0
 
+func bloquear_controles_cuenta_atras() -> void:
+	controles_activos = false
+	await get_tree().create_timer(3.0).timeout
+	controles_activos = true
 
 func _ready() -> void:
 	posicion_final_nota = nota_aviso.position
@@ -89,29 +98,31 @@ func _preparar_alimentos() -> void:
 	ronda_actual = 0
 
 func _process(_delta: float) -> void:
+	if not controles_activos:
+		return
 
 	if reinicio_en_curso or transicion_en_curso or accion_cuchillo_en_curso:
 		return
 
-	if Input.is_action_just_pressed("MANDO1_Arriba"):
+	if Input.is_action_just_pressed("MANDO" + str(player) + "_Arriba"):
 		_cambiar_seleccion_y_devolver(1)
 
-	elif Input.is_action_just_pressed("MANDO1_Abajo"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_Abajo"):
 		_cambiar_seleccion_y_devolver(-1)
 
-	elif Input.is_action_just_pressed("MANDO1_BotonArriba"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_BotonArriba"):
 		_ejecutar_corte(2)
 
-	elif Input.is_action_just_pressed("MANDO1_BotonIzquierda"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_BotonIzquierda"):
 		_ejecutar_corte(3)
 
-	elif Input.is_action_just_pressed("MANDO1_Cancelar"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_Cancelar"):
 		_ejecutar_corte(5)
 
-	elif Input.is_action_just_pressed("MANDO1_Confirmar"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_Confirmar"):
 		_confirmar_entrega_con_cuchillo()
 
-	elif Input.is_action_just_pressed("MANDO1_R2"):
+	elif Input.is_action_just_pressed("MANDO" + str(player) + "_R2"):
 		_reiniciar_con_cuchillo()
 
 func _ejecutar_corte(numero: int) -> void:
@@ -262,6 +273,7 @@ func _comprobar_fin_transicion() -> void:
 			barra_hud.hide()
 			postit.hide()
 			_mostrar_mensaje_animado(texto_enhorabuena)
+			minigame_ended.emit(player)
 			return
 
 		transicion_en_curso = false
@@ -313,11 +325,12 @@ func _ocultar_mensajes() -> void:
 	texto_numerador.hide()
 	texto_porciones.hide()
 	
-func _mostrar_mensaje_animado(label: Label) -> void:
 
-	label.pivot_offset = label.size / 2.0
-	label.scale = Vector2(0.5, 0.5)
-	label.show()
+func _mostrar_mensaje_animado(texto: Sprite2D) -> void:
+
+	texto.centered = true
+	texto.scale = Vector2(0.5, 0.5)
+	texto.show()
 
 	var tween := create_tween()
 
@@ -325,18 +338,19 @@ func _mostrar_mensaje_animado(label: Label) -> void:
 	tween.set_ease(Tween.EASE_OUT)
 
 	tween.tween_property(
-		label,
+		texto,
 		"scale",
 		Vector2(1.04, 1.04),
 		0.2
 	)
 
 	tween.tween_property(
-		label,
+		texto,
 		"scale",
 		Vector2.ONE,
 		0.1
 	)
+
 	
 func _mostrar_aviso(label: Label) -> void:
 	_ocultar_mensajes()

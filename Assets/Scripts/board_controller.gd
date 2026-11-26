@@ -5,6 +5,10 @@ var current_turn : int = 1
 
 var load_minigame_next = false
 
+var dice_thrown_this_turn = false
+
+var volver_a_controles_al_cargar := false
+
 @export_group("Game Objects")
 @export var camera_3d : Camera3D
 @export var dice : Node3D
@@ -66,16 +70,27 @@ func trigger_minigame():
 	
 	if active_minigame.has_signal("all_players_finished_minigame"):
 		active_minigame.all_players_finished_minigame.connect(_on_minigame_ended)
-	
+		
+	#Al acabar una prueba	
+	if volver_a_controles_al_cargar:
+		active_minigame.controlador_tutorial.volver_a_controles()
+		volver_a_controles_al_cargar = false
 
-func _on_minigame_ended():
+func _on_minigame_ended(es_prueba: bool):
 	print("Minigame finished! Returning to board.")
+
 	if active_minigame:
 		active_minigame.queue_free()
 		active_minigame = null
-	
+
+	if es_prueba:
+		print("Test finished. Reloading minigame.")
+		volver_a_controles_al_cargar = true
+		trigger_minigame()
+		return
+
 	self.process_mode = Node.PROCESS_MODE_INHERIT
-	
+
 	current_turn = 0
 	start_new_turn()
 

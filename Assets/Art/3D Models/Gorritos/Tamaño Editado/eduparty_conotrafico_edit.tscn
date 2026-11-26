@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bbji70bloa76"]
+
+[ext_resource type="PackedScene" uid="uid://dnw6kr038gg1g" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_conotrafico.glb" id="1_gfqwy"]
+
+[node name="eduparty_conotrafico" unique_id=21402110 instance=ExtResource("1_gfqwy")]

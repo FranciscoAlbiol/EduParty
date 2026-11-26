@@ -7,6 +7,14 @@ var limpieza_en_curso: bool = false
 
 var posicion_inicial: Vector2
 
+@export var usar_tamano_cuadrante: bool = false
+@export var tamano_cuadrante: Vector2 = Vector2(576, 324)
+
+func obtener_tamano_pantalla() -> Vector2:
+	if usar_tamano_cuadrante:
+		return tamano_cuadrante
+	return get_viewport_rect().size
+
 
 func _ready() -> void:
 	posicion_inicial = position
@@ -108,7 +116,7 @@ func limpiar_y_reiniciar(on_completado: Callable = Callable()) -> void:
 	if tween_plato and tween_plato.is_running():
 		tween_plato.kill()
 
-	var alto_pantalla: float = get_viewport_rect().size.y
+	var alto_pantalla: float = obtener_tamano_pantalla().y
 
 	tween_plato = create_tween()
 

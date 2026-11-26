@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dpakkvjswr4v7"]
+
+[ext_resource type="PackedScene" uid="uid://bchl5j27s54sm" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_diademaAlien.glb" id="1_847h6"]
+
+[node name="eduparty_diademaAlien" unique_id=818189597 instance=ExtResource("1_847h6")]
