@@ -22,7 +22,9 @@ var color_urgente := Color("#e53935")
 
 func _ready() -> void:
 	timer.wait_time = minigame_time
+	print(minigame_time)
 	timer.timeout.connect(_on_timer_timeout)
+	start_timer()
 
 	timer_label.pivot_offset = timer_label.size / 2.0
 
