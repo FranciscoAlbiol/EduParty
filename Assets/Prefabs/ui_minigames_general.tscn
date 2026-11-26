@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c5o31434g7gjx" path="res://Assets/Scripts/Minijuegos_General/timer_ui.gd" id="1_mltmv"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="2_txn4s"]
 [ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="3_hmjh6"]
+[ext_resource type="Texture2D" uid="uid://857m1kxah22j" path="res://Assets/Art/UI/Cronómetro.png" id="4_hmjh6"]
 
 [node name="UI" type="Control" unique_id=416768749]
 layout_mode = 3
@@ -12,6 +13,7 @@ offset_bottom = 40.0
 script = ExtResource("1_mltmv")
 
 [node name="Timer_Label" type="Label" parent="." unique_id=1557688752]
+z_index = 1
 custom_minimum_size = Vector2(120, 0)
 custom_maximum_size = Vector2(120, -1)
 layout_mode = 0
@@ -20,6 +22,7 @@ offset_top = 324.0
 offset_right = 696.0
 offset_bottom = 370.0
 theme = ExtResource("2_txn4s")
+theme_override_colors/font_color = Color(0.19440001, 0.22086, 0.27, 1)
 theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("3_hmjh6")
 theme_override_font_sizes/font_size = 40
@@ -28,6 +31,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=1897130340]
-wait_time = 60.0
 one_shot = true
-autostart = true
+
+[node name="Cronómetro" type="Sprite2D" parent="." unique_id=1781458069]
+position = Vector2(636, 343)
+scale = Vector2(0.18062016, 0.18062016)
+texture = ExtResource("4_hmjh6")

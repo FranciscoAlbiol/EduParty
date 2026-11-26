@@ -37,8 +37,12 @@ var planeta_agarrado: Node2D = null
 var ocupado: bool = false
 var altura_reposo_y: float = 0.0
 var minijuego_terminado: bool = false
+var controles_activos: bool = false
 
-
+func bloquear_controles_cuenta_atras() -> void:
+	controles_activos = false
+	await get_tree().create_timer(3.0).timeout
+	controles_activos = true
 
 func _ready():
 	#altura garra
@@ -48,6 +52,7 @@ func _ready():
 	mover_garra_a_slot(indice_seleccionado, false)
 	label_planeta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label_planeta.modulate.a = OPACIDAD_LABEL
+	
 
 func _process(_delta):
 	if minijuego_terminado:
@@ -55,20 +60,11 @@ func _process(_delta):
 		
 	actualizar_label_planeta()
 	
-	if ocupado:
+	if not controles_activos:
 		return
 	
-	#DEBUG PORQUE NO TENGO DOS MANDOS RN
-	if player == 2 :
-		if Input.is_action_just_pressed("ui_right"):
-			indice_seleccionado = wrapi(indice_seleccionado + 1, 0, TOTAL_SLOTS)
-			mover_garra_a_slot(indice_seleccionado, true)
-		elif Input.is_action_just_pressed("ui_left"):
-			indice_seleccionado = wrapi(indice_seleccionado - 1, 0, TOTAL_SLOTS)
-			mover_garra_a_slot(indice_seleccionado, true)
-
-		if Input.is_action_just_pressed("ui_accept"):
-			ejecutar_bajada_y_subida()
+	if ocupado:
+		return
 
 	if Input.is_action_just_pressed("MANDO" + str(player) + "_Derecha"):
 		indice_seleccionado = wrapi(indice_seleccionado + 1, 0, TOTAL_SLOTS)
@@ -159,7 +155,7 @@ func comprobar_victoria():
 			
 	minijuego_terminado = true		
 	print("¡ENHORABUENA! Has ordenado los planetas")
-	_mostrar_mensaje_animado(texto_enhorabuena)
+	await _mostrar_mensaje_animado(texto_enhorabuena)
 	minigame_ended.emit(player)
 	
 func actualizar_label_planeta():
@@ -227,4 +223,6 @@ func _mostrar_mensaje_animado(texto: Sprite2D) -> void:
 		Vector2.ONE,
 		0.1
 	)
+	
+	await tween.finished
 	

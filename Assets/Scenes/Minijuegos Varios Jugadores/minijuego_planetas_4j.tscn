@@ -9,8 +9,9 @@
 [ext_resource type="Script" uid="uid://rsjajf7gty3h" path="res://Assets/Scripts/Minijuegos_General/mensaje_prueba.gd" id="6_wa5tx"]
 [ext_resource type="Texture2D" uid="uid://7m5lf3x6ybgs" path="res://Assets/Art/UI/PostIt.png" id="7_30vfm"]
 [ext_resource type="Texture2D" uid="uid://cqibfk3ga5dh3" path="res://Assets/Art/UI/FlechasIconoRelleno.png" id="8_30vfm"]
+[ext_resource type="Script" uid="uid://bfc4whoki77f0" path="res://Assets/Scripts/color_marco.gd" id="11_1fa3l"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0m5w"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bmbf"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 8
 border_width_top = 8
@@ -22,7 +23,7 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nnldf"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6uknv"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 8
 border_width_top = 8
@@ -30,7 +31,7 @@ border_width_right = 8
 border_width_bottom = 8
 border_color = Color(0.7384, 0.46400005, 0.8, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bk514"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6vgq1"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 8
 border_width_top = 8
@@ -42,7 +43,7 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_30vfm"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7igxd"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 8
 border_width_top = 8
@@ -50,7 +51,7 @@ border_width_right = 8
 border_width_bottom = 8
 border_color = Color(0.29411766, 0.92941177, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wa5tx"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m683t"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 8
 border_width_top = 8
@@ -62,7 +63,7 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0y2ls"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hbihh"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 8
 border_width_top = 8
@@ -70,7 +71,7 @@ border_width_right = 8
 border_width_bottom = 8
 border_color = Color(0.8901961, 0.23137255, 0.16078432, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1fa3l"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5046x"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 8
 border_width_top = 8
@@ -82,7 +83,7 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bmbf"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wsih"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 8
 border_width_top = 8
@@ -111,75 +112,6 @@ position = Vector2(576, 324)
 scale = Vector2(0.5, 0.5)
 player = 4
 
-[node name="MarcoVideo1" type="Panel" parent="." unique_id=1495360478]
-z_index = 7
-offset_right = 576.0
-offset_bottom = 324.0
-theme = ExtResource("3_o12m4")
-theme_override_styles/panel = SubResource("StyleBoxFlat_k0m5w")
-
-[node name="MarcoVideo1Esquinas" type="Panel" parent="MarcoVideo1" unique_id=60829931]
-z_index = 7
-z_as_relative = false
-layout_mode = 0
-offset_right = 576.0
-offset_bottom = 324.0
-theme = ExtResource("3_o12m4")
-theme_override_styles/panel = SubResource("StyleBoxFlat_nnldf")
-metadata/_edit_lock_ = true
-
-[node name="MarcoVideo2" type="Panel" parent="." unique_id=1266662037]
-z_index = 7
-offset_left = 576.0
-offset_right = 1152.0
-offset_bottom = 324.0
-theme = ExtResource("3_o12m4")
-theme_override_styles/panel = SubResource("StyleBoxFlat_bk514")
-
-[node name="MarcoVideo2Esquinas" type="Panel" parent="MarcoVideo2" unique_id=478109995]
-z_index = 7
-z_as_relative = false
-layout_mode = 0
-offset_right = 576.0
-offset_bottom = 324.0
-theme = ExtResource("3_o12m4")
-theme_override_styles/panel = SubResource("StyleBoxFlat_30vfm")
-
-[node name="MarcoVideo3" type="Panel" parent="." unique_id=479517022]
-z_index = 7
-offset_top = 324.0
-offset_right = 576.0
-offset_bottom = 648.0
-theme = ExtResource("3_o12m4")
-theme_override_styles/panel = SubResource("StyleBoxFlat_wa5tx")
-
-[node name="MarcoVideo3Esquinas" type="Panel" parent="MarcoVideo3" unique_id=193029410]
-z_index = 7
-z_as_relative = false
-layout_mode = 0
-offset_right = 576.0
-offset_bottom = 324.0
-theme = ExtResource("3_o12m4")
-theme_override_styles/panel = SubResource("StyleBoxFlat_0y2ls")
-
-[node name="MarcoVideo4" type="Panel" parent="." unique_id=1780629284]
-z_index = 7
-offset_left = 576.0
-offset_top = 324.0
-offset_right = 1152.0
-offset_bottom = 648.0
-theme = ExtResource("3_o12m4")
-theme_override_styles/panel = SubResource("StyleBoxFlat_1fa3l")
-
-[node name="MarcoVideo4Esquinas" type="Panel" parent="MarcoVideo4" unique_id=870987505]
-z_index = 7
-z_as_relative = false
-layout_mode = 0
-offset_right = 576.0
-offset_bottom = 324.0
-theme = ExtResource("3_o12m4")
-theme_override_styles/panel = SubResource("StyleBoxFlat_1bmbf")
-
 [node name="UI" parent="." unique_id=416768749 instance=ExtResource("3_sbya3")]
 z_index = 10
 offset_left = -59.0
@@ -191,14 +123,100 @@ offset_bottom = 13.0
 visible = false
 z_index = 11
 
-[node name="MensajePrueba1" type="Control" parent="." unique_id=1071423083]
+[node name="MarcoVideo1" type="Panel" parent="." unique_id=330333678]
+z_index = 7
+z_as_relative = false
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1bmbf")
+script = ExtResource("11_1fa3l")
+
+[node name="MarcoVideo1Esquinas" type="Panel" parent="MarcoVideo1" unique_id=1514910691]
+z_index = 7
+z_as_relative = false
+layout_mode = 0
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_6uknv")
+script = ExtResource("11_1fa3l")
+
+[node name="MarcoVideo2" type="Panel" parent="." unique_id=237050671]
+z_index = 7
+z_as_relative = false
+offset_left = 576.0
+offset_right = 1152.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_6vgq1")
+script = ExtResource("11_1fa3l")
+player = 2
+
+[node name="MarcoVideo2Esquinas" type="Panel" parent="MarcoVideo2" unique_id=253090247]
+z_index = 7
+z_as_relative = false
+layout_mode = 0
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_7igxd")
+script = ExtResource("11_1fa3l")
+player = 2
+
+[node name="MarcoVideo3" type="Panel" parent="." unique_id=1712396569]
+z_index = 7
+z_as_relative = false
+offset_top = 324.0
+offset_right = 576.0
+offset_bottom = 648.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_m683t")
+script = ExtResource("11_1fa3l")
+player = 3
+
+[node name="MarcoVideo3Esquinas" type="Panel" parent="MarcoVideo3" unique_id=1139533771]
+z_index = 7
+z_as_relative = false
+layout_mode = 0
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_hbihh")
+script = ExtResource("11_1fa3l")
+player = 3
+
+[node name="MarcoVideo4" type="Panel" parent="." unique_id=527822066]
+z_index = 7
+z_as_relative = false
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_5046x")
+script = ExtResource("11_1fa3l")
+player = 4
+
+[node name="MarcoVideo4Esquinas" type="Panel" parent="MarcoVideo4" unique_id=660536482]
+z_index = 7
+z_as_relative = false
+layout_mode = 0
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("3_o12m4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_0wsih")
+script = ExtResource("11_1fa3l")
+player = 4
+
+[node name="MensajePrueba1" type="Control" parent="." unique_id=1970280939]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("6_wa5tx")
 
-[node name="Preparado" type="Label" parent="MensajePrueba1" unique_id=545885381]
+[node name="Preparado" type="Label" parent="MensajePrueba1" unique_id=23768933]
 z_index = 16
 custom_minimum_size = Vector2(5, 0)
 layout_mode = 0
@@ -216,7 +234,7 @@ text = "¿Equipo 1 preparado?
    Pulsa"
 autowrap_mode = 2
 
-[node name="Esperando" type="Label" parent="MensajePrueba1" unique_id=947157976]
+[node name="Esperando" type="Label" parent="MensajePrueba1" unique_id=625933464]
 visible = false
 z_index = 16
 custom_minimum_size = Vector2(5, 0)
@@ -233,20 +251,20 @@ theme_override_font_sizes/font_size = 16
 text = "Esperando al resto de equipos..."
 autowrap_mode = 2
 
-[node name="PostIt" type="Sprite2D" parent="MensajePrueba1" unique_id=1947371356]
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba1" unique_id=2086307175]
 z_index = 15
 position = Vector2(296.00003, 42.999996)
 scale = Vector2(0.14785461, 0.1451733)
 texture = ExtResource("7_30vfm")
 metadata/_edit_lock_ = true
 
-[node name="Flecha" type="Sprite2D" parent="MensajePrueba1" unique_id=317682053]
+[node name="Flecha" type="Sprite2D" parent="MensajePrueba1" unique_id=735863383]
 z_index = 20
 position = Vector2(298.99997, 61)
 scale = Vector2(0.0494835, 0.049483504)
 texture = ExtResource("8_30vfm")
 
-[node name="MensajePrueba2" type="Control" parent="." unique_id=1900714694]
+[node name="MensajePrueba2" type="Control" parent="." unique_id=1863234256]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 576.0
@@ -255,7 +273,7 @@ offset_bottom = 40.0
 script = ExtResource("6_wa5tx")
 player = 2
 
-[node name="Preparado" type="Label" parent="MensajePrueba2" unique_id=1117228924]
+[node name="Preparado" type="Label" parent="MensajePrueba2" unique_id=377174322]
 z_index = 16
 custom_minimum_size = Vector2(5, 0)
 layout_mode = 0
@@ -273,7 +291,7 @@ text = "¿Equipo 2 preparado?
    Pulsa"
 autowrap_mode = 2
 
-[node name="Esperando" type="Label" parent="MensajePrueba2" unique_id=363487058]
+[node name="Esperando" type="Label" parent="MensajePrueba2" unique_id=303134972]
 z_index = 16
 custom_minimum_size = Vector2(5, 0)
 layout_mode = 0
@@ -289,20 +307,20 @@ theme_override_font_sizes/font_size = 16
 text = "Esperando al resto de equipos..."
 autowrap_mode = 2
 
-[node name="PostIt" type="Sprite2D" parent="MensajePrueba2" unique_id=71102227]
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba2" unique_id=1565088732]
 z_index = 15
 position = Vector2(296.00003, 42.999996)
 scale = Vector2(0.14785461, 0.1451733)
 texture = ExtResource("7_30vfm")
 metadata/_edit_lock_ = true
 
-[node name="Flecha" type="Sprite2D" parent="MensajePrueba2" unique_id=784661279]
+[node name="Flecha" type="Sprite2D" parent="MensajePrueba2" unique_id=424410225]
 z_index = 20
-position = Vector2(-277.00003, 61)
+position = Vector2(299, 60)
 scale = Vector2(0.0494835, 0.049483504)
 texture = ExtResource("8_30vfm")
 
-[node name="MensajePrueba3" type="Control" parent="." unique_id=1698957172]
+[node name="MensajePrueba3" type="Control" parent="." unique_id=2010043066]
 layout_mode = 3
 anchors_preset = 0
 offset_top = 324.0
@@ -311,7 +329,7 @@ offset_bottom = 364.0
 script = ExtResource("6_wa5tx")
 player = 3
 
-[node name="Preparado" type="Label" parent="MensajePrueba3" unique_id=17809497]
+[node name="Preparado" type="Label" parent="MensajePrueba3" unique_id=2135417351]
 z_index = 16
 custom_minimum_size = Vector2(5, 0)
 layout_mode = 0
@@ -329,7 +347,7 @@ text = "¿Equipo 3 preparado?
    Pulsa"
 autowrap_mode = 2
 
-[node name="Esperando" type="Label" parent="MensajePrueba3" unique_id=134248848]
+[node name="Esperando" type="Label" parent="MensajePrueba3" unique_id=1485153250]
 z_index = 16
 custom_minimum_size = Vector2(5, 0)
 layout_mode = 0
@@ -345,20 +363,20 @@ theme_override_font_sizes/font_size = 16
 text = "Esperando al resto de equipos..."
 autowrap_mode = 2
 
-[node name="PostIt" type="Sprite2D" parent="MensajePrueba3" unique_id=1832154506]
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba3" unique_id=1000835628]
 z_index = 15
 position = Vector2(296.00003, 42.999996)
 scale = Vector2(0.14785461, 0.1451733)
 texture = ExtResource("7_30vfm")
 metadata/_edit_lock_ = true
 
-[node name="Flecha" type="Sprite2D" parent="MensajePrueba3" unique_id=252323771]
+[node name="Flecha" type="Sprite2D" parent="MensajePrueba3" unique_id=197872033]
 z_index = 20
-position = Vector2(298.99997, -263)
+position = Vector2(300.00003, 61)
 scale = Vector2(0.0494835, 0.049483504)
 texture = ExtResource("8_30vfm")
 
-[node name="MensajePrueba4" type="Control" parent="." unique_id=1492607352]
+[node name="MensajePrueba4" type="Control" parent="." unique_id=1916515741]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 576.0
@@ -368,23 +386,7 @@ offset_bottom = 364.0
 script = ExtResource("6_wa5tx")
 player = 4
 
-[node name="Preparado" type="Label" parent="MensajePrueba4" unique_id=1174646155]
-z_index = 16
-custom_minimum_size = Vector2(5, 0)
-layout_mode = 0
-offset_left = 246.0
-offset_top = 21.0
-offset_right = 345.0
-offset_bottom = 111.0
-theme = ExtResource("3_o12m4")
-theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("6_bk514")
-theme_override_font_sizes/font_size = 16
-text = "Esperando al resto de equipos..."
-autowrap_mode = 2
-
-[node name="Esperando" type="Label" parent="MensajePrueba4" unique_id=1919320084]
+[node name="Preparado" type="Label" parent="MensajePrueba4" unique_id=695553570]
 z_index = 16
 custom_minimum_size = Vector2(5, 0)
 layout_mode = 0
@@ -402,15 +404,31 @@ text = "¿Equipo 4 preparado?
    Pulsa"
 autowrap_mode = 2
 
-[node name="PostIt" type="Sprite2D" parent="MensajePrueba4" unique_id=1510217322]
+[node name="Esperando" type="Label" parent="MensajePrueba4" unique_id=91534976]
+z_index = 16
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 0
+offset_left = 246.0
+offset_top = 21.0
+offset_right = 345.0
+offset_bottom = 111.0
+theme = ExtResource("3_o12m4")
+theme_override_colors/font_color = Color(0.3764706, 0.25490198, 0.16470589, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("6_bk514")
+theme_override_font_sizes/font_size = 16
+text = "Esperando al resto de equipos..."
+autowrap_mode = 2
+
+[node name="PostIt" type="Sprite2D" parent="MensajePrueba4" unique_id=498860228]
 z_index = 15
 position = Vector2(296.00003, 42.999996)
 scale = Vector2(0.14785461, 0.1451733)
 texture = ExtResource("7_30vfm")
 metadata/_edit_lock_ = true
 
-[node name="Flecha" type="Sprite2D" parent="MensajePrueba4" unique_id=797817829]
+[node name="Flecha" type="Sprite2D" parent="MensajePrueba4" unique_id=2023623996]
 z_index = 20
-position = Vector2(-277.00003, -263)
+position = Vector2(300, 62)
 scale = Vector2(0.0494835, 0.049483504)
 texture = ExtResource("8_30vfm")

@@ -4,8 +4,9 @@ var players_finished = 0
 var total_players = 2
 var modo_prueba = false
 var jugadores_preparados = 0
+var minigame_finished = false
 
-signal all_players_finished_minigame
+signal all_players_finished_minigame(es_prueba: bool)
 
 @onready var escena_tutorial = $TutorialMinijuego
 @onready var controlador_tutorial = $TutorialMinijuego/ControladorPantallas
@@ -13,7 +14,6 @@ signal all_players_finished_minigame
 @onready var mensaje_prueba_2 = $MensajePrueba2
 @onready var mensaje_prueba_3 = $MensajePrueba3
 @onready var mensaje_prueba_4 = $MensajePrueba4
-
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -47,12 +47,24 @@ func es_prueba() -> bool:
 
 func iniciar_escena_minijuego() -> void:
 	escena_tutorial.hide()
+	
+		
 	escena_tutorial.process_mode = Node.PROCESS_MODE_DISABLED
 
 	for nodo in get_children():
 		if nodo != escena_tutorial:
 			nodo.show()
 			nodo.process_mode = Node.PROCESS_MODE_INHERIT
+			if not modo_prueba:
+				mensaje_prueba_1.hide()
+				mensaje_prueba_2.hide()
+				mensaje_prueba_3.hide()
+				mensaje_prueba_4.hide()
+				
+			
+	for minigame in get_minigames():
+		if minigame.has_method("bloquear_controles_cuenta_atras"):
+			minigame.bloquear_controles_cuenta_atras()
 			
 			
 func get_minigames() -> Array:
@@ -77,31 +89,24 @@ func _on_jugador_preparado(player: int) -> void:
 	print("Jugadores preparados: ", jugadores_preparados)
 
 	if jugadores_preparados >= total_players:
-		finalizar_prueba()
+		finalizar_minijuego()
 		
-func finalizar_prueba() -> void:
-	print("Todos los jugadores están preparados")
-	$MensajePrueba1.hide()
-	$MensajePrueba2.hide()
-	$MensajePrueba3.hide()
-	$MensajePrueba4.hide()
-
-	for minigame in get_minigames():
-		minigame.hide()
-		minigame.process_mode = Node.PROCESS_MODE_DISABLED
-
-	escena_tutorial.show()
-	escena_tutorial.process_mode = Node.PROCESS_MODE_INHERIT
-	controlador_tutorial.volver_a_controles()
-
 func check_end_minigame(player : int):
-	players_finished += 1 #del 1 al 4
-	DataManager.set_player_win_position(player, players_finished - 1)
+	players_finished += 1
+	
+	if not modo_prueba:
+		DataManager.set_player_win_position(player, players_finished)
+
 	if players_finished >= total_players:
 		print("Everyone finished")
-		
-		if not modo_prueba:
-			all_players_finished_minigame.emit()
-			print("Enviando info al tablero")
-		
+		finalizar_minijuego()
+		print("Enviando info al tablero")
+
 	print("Players done: ", players_finished)
+	
+func finalizar_minijuego() -> void:
+	if minigame_finished:
+		return
+
+	minigame_finished = true
+	all_players_finished_minigame.emit(modo_prueba)

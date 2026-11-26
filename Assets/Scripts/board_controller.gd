@@ -7,6 +7,8 @@ var load_minigame_next = false
 
 var dice_thrown_this_turn = false
 
+var volver_a_controles_al_cargar := false
+
 @export_group("Game Objects")
 @export var camera_3d : Camera3D
 @export var dice : Node3D
@@ -19,9 +21,6 @@ var current_position : int
 @export_group("Minigames")
 @export var minigames : Array[String] = [] #esto, en algun punto, moverlo a un "data" autoload
 var active_minigame
-
-var ranking_scene = preload("res://Assets/Scenes/Minijuegos Varios Jugadores/ranking.tscn")
-
 
 
 # Called when the node enters the scene tree for the first time.
@@ -71,24 +70,27 @@ func trigger_minigame():
 	
 	if active_minigame.has_signal("all_players_finished_minigame"):
 		active_minigame.all_players_finished_minigame.connect(_on_minigame_ended)
-	
+		
+	#Al acabar una prueba	
+	if volver_a_controles_al_cargar:
+		active_minigame.controlador_tutorial.volver_a_controles()
+		volver_a_controles_al_cargar = false
 
-func _on_minigame_ended():
+func _on_minigame_ended(es_prueba: bool):
 	print("Minigame finished! Returning to board.")
+
 	if active_minigame:
 		active_minigame.queue_free()
 		active_minigame = null
-		
-		var ranking_node = ranking_scene.instantiate()
-		camera_3d.add_child(ranking_node)
-		ranking_node.position = Vector3(0, 0.063, -1.227)
-		
-		camera_3d.projection = Camera3D.PROJECTION_ORTHOGONAL
-		
 
-	
+	if es_prueba:
+		print("Test finished. Reloading minigame.")
+		volver_a_controles_al_cargar = true
+		trigger_minigame()
+		return
+
 	self.process_mode = Node.PROCESS_MODE_INHERIT
-	
+
 	current_turn = 0
 	start_new_turn()
 
