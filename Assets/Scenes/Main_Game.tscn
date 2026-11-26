@@ -33,7 +33,7 @@ script = ExtResource("1_5t2i4")
 camera_3d = NodePath("Camera3D")
 dice = NodePath("Dice")
 players = [NodePath("Path3D/Player 1"), NodePath("Path3D/Player 2")]
-minigames = Array[String](["res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_planetas_4j.tscn"])
+minigames = Array[String](["res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_planetas_4j.tscn", "res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_fracciones_4j.tscn"])
 
 [node name="Board_Controller" type="Node" parent="." unique_id=1990421084]
 
