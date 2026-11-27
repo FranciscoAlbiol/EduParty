@@ -533,7 +533,6 @@ omni_range = 32.89
 
 [node name="SpotLight3D13" type="SpotLight3D" parent="." unique_id=16827152]
 transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, 15.023132, 24.984573, -106.75375)
-visible = false
 light_color = Color(0.97394377, 0.77291393, 0, 1)
 light_energy = 15.0
 spot_range = 188.0314
@@ -541,7 +540,6 @@ spot_angle = 57.502342
 
 [node name="SpotLight3D14" type="SpotLight3D" parent="." unique_id=1829059838]
 transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, -66.50586, 24.984573, -106.75375)
-visible = false
 light_color = Color(0.8637596, 0.82331204, 0.088694625, 1)
 light_energy = 15.0
 spot_range = 182.51689
@@ -549,7 +547,6 @@ spot_angle = 57.502342
 
 [node name="SpotLight3D15" type="SpotLight3D" parent="." unique_id=877282272]
 transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, -24.457764, 24.984573, -106.75375)
-visible = false
 light_color = Color(0.90982044, 0.8040663, 1.1551381e-06, 1)
 light_energy = 15.0
 spot_range = 113.50989
@@ -557,7 +554,6 @@ spot_angle = 57.502342
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=318551467]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 15.023132, 43.1967, -26.607641)
-visible = false
 light_color = Color(0.93333334, 1, 0.8862745, 1)
 light_energy = 25.0
 spot_range = 113.50989
@@ -565,7 +561,6 @@ spot_angle = 57.502342
 
 [node name="SpotLight3D5" type="SpotLight3D" parent="." unique_id=1306668202]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -23.543133, 43.1967, -10.119497)
-visible = false
 light_color = Color(0.93333334, 1, 0.8862745, 1)
 light_energy = 20.0
 spot_range = 113.50989
