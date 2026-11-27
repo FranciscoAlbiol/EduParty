@@ -18,5 +18,6 @@ func _ready() -> void:
 						if orig.albedo_texture:
 							mat.set_shader_parameter("albedo_texture", orig.albedo_texture)
 							mat.set_shader_parameter("use_texture", true)
-
-					grandson.set_surface_override_material(surface_idx, mat)
+					
+					#AQUI DEBERIA INTENTAR AÑADIR EL OUTLINE
+					

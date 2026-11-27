@@ -581,11 +581,17 @@ transform = Transform3D(2.5250475, 0, -6.528716, 0, 7, 0, 6.528716, 0, 2.5250475
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1031430569]
 transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, 15.023132, 24.984573, -106.75375)
 light_color = Color(0.9727319, 0.90453124, 0.7827219, 1)
+light_specular = 1.8
+light_bake_mode = 1
+directional_shadow_max_distance = 2489.3
 sky_mode = 1
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1848194335]
+transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, 15.023132, 9.984573, -7.7537537)
+omni_range = 32.89
 
 [node name="SpotLight3D13" type="SpotLight3D" parent="." unique_id=16827152]
 transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, 15.023132, 24.984573, -106.75375)
-visible = false
 light_color = Color(0.97394377, 0.77291393, 0, 1)
 light_energy = 15.0
 spot_range = 188.0314
@@ -593,7 +599,6 @@ spot_angle = 57.502342
 
 [node name="SpotLight3D14" type="SpotLight3D" parent="." unique_id=1829059838]
 transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, -66.50586, 24.984573, -106.75375)
-visible = false
 light_color = Color(0.8637596, 0.82331204, 0.088694625, 1)
 light_energy = 15.0
 spot_range = 182.51689
@@ -601,7 +606,6 @@ spot_angle = 57.502342
 
 [node name="SpotLight3D15" type="SpotLight3D" parent="." unique_id=877282272]
 transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, -24.457764, 24.984573, -106.75375)
-visible = false
 light_color = Color(0.90982044, 0.8040663, 1.1551381e-06, 1)
 light_energy = 15.0
 spot_range = 113.50989
@@ -609,7 +613,6 @@ spot_angle = 57.502342
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=318551467]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 15.023132, 43.1967, -26.607641)
-visible = false
 light_color = Color(0.93333334, 1, 0.8862745, 1)
 light_energy = 25.0
 spot_range = 113.50989
@@ -617,33 +620,10 @@ spot_angle = 57.502342
 
 [node name="SpotLight3D5" type="SpotLight3D" parent="." unique_id=1306668202]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -23.543133, 43.1967, -10.119497)
-visible = false
 light_color = Color(0.93333334, 1, 0.8862745, 1)
 light_energy = 20.0
 spot_range = 113.50989
 spot_angle = 57.502342
-
-[node name="Path3D" type="Path3D" parent="." unique_id=1533886503]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1127548, 14.700917, 0.00038528442)
-curve = SubResource("Curve3D_l65xq")
-
-[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=1738404308 node_paths=PackedStringArray("punto_objetivo")]
-transform = Transform3D(0.9986966, -1.7490181e-06, -0.050786298, -5.6842687e-14, 0.9999942, -3.443779e-05, 0.050786518, 3.4393743e-05, 0.9986923, 40.02872, 20, -10.6961155)
-script = ExtResource("32_5dpgj")
-punto_objetivo = NodePath("../../PuntoObjetivo")
-
-[node name="Camera3D" type="Camera3D" parent="Path3D/PathFollow3D" unique_id=228061220]
-
-[node name="PuntoObjetivo" type="Marker3D" parent="." unique_id=491841567]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3231983, 18.330893, -6.2797413)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1605060555]
-
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1253203596]
-position = Vector2(600, 329)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("33_pq53r")
-script = ExtResource("34_314q1")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1113288899]
 environment = SubResource("Environment_g4v7s")
