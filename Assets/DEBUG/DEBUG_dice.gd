@@ -9,21 +9,26 @@ var rng = RandomNumberGenerator.new()
 
 @onready var board: Node3D = $"../.."
 
+@onready var dice_place_1: Node3D = $"../../Dice/Dice_Place1"
+@onready var dice_place_2: Node3D = $"../../Dice/Dice_Place2"
+@onready var dice_place_3: Node3D = $"../../Dice/Dice_Place3"
+@onready var dice_place_4: Node3D = $"../../Dice/Dice_Place4"
+
 var dice_thrown = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var first_place : DataManager.dice_reward = DataManager.dice_reward.new()
-	first_place.reward = [dice_1, extra_dice]
+	first_place.reward = [dice_place_1.get_child(0), dice_place_1.get_child(1)]
 	
 	var second_place : DataManager.dice_reward = DataManager.dice_reward.new()
-	second_place.reward = [dice_1]
+	second_place.reward = [dice_place_2.get_child(0), dice_place_2.get_child(1)]
 	
 	var third_place : DataManager.dice_reward = DataManager.dice_reward.new()
-	third_place.reward = [dice_1]
+	third_place.reward = [dice_place_3.get_child(0)]
 	
 	var last_place : DataManager.dice_reward = DataManager.dice_reward.new()
-	last_place.reward = [dice_1]
+	last_place.reward = [dice_place_4.get_child(0), dice_place_4.get_child(1)]
 	
 	DataManager.minigame_rewards = [first_place, second_place, third_place, last_place]
 

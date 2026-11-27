@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dtxjd0v4fgdoq"]
+
+[ext_resource type="PackedScene" uid="uid://brdvc7kdckgak" path="res://Assets/Art/3D Models/eduparty_aula (1).glb" id="1_jwfor"]
+
+[node name="eduparty_aula (1)" unique_id=1115273349 instance=ExtResource("1_jwfor")]

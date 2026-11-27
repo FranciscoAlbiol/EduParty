@@ -53,7 +53,7 @@ func start_new_turn() -> Node3D:
 	current_position = current_player_positions[player_index]
 	
 	camera_3d.target = current_player
-	dice.position = current_player.position + Vector3(0, 3, 0)
+	dice.position = current_player.global_position + Vector3(0, 3, 0)
 	
 	current_turn += 1
 	print("INICIO: Jugador ", player_index, ", posicion ", current_player_positions[player_index]

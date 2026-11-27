@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bimmbndiv32n"
-path.s3tc="res://.godot/imported/eduparty_gafitas_Material Color base.png-6dedeef261d63a031e6905e659f039ef.s3tc.ctex"
+uid="uid://c0rp6whpk18uj"
+path.s3tc="res://.godot/imported/FondoconEstrellitas.png-aba0d3a0ef86dac1dbb8e7bd7d8e7c64.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "36343c5c050bd80a0579adbf820dd512"
-}
 
 [deps]
 
-source_file="res://Assets/Art/3D Models/eduparty_gafitas_Material Color base.png"
-dest_files=["res://.godot/imported/eduparty_gafitas_Material Color base.png-6dedeef261d63a031e6905e659f039ef.s3tc.ctex"]
+source_file="res://Assets/Art/Podio/FondoconEstrellitas.png"
+dest_files=["res://.godot/imported/FondoconEstrellitas.png-aba0d3a0ef86dac1dbb8e7bd7d8e7c64.s3tc.ctex"]
 
 [params]
 
