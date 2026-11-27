@@ -272,7 +272,7 @@ func _comprobar_fin_transicion() -> void:
 			hud_fracciones.hide()
 			barra_hud.hide()
 			postit.hide()
-			_mostrar_mensaje_animado(texto_enhorabuena)
+			await _mostrar_mensaje_animado(texto_enhorabuena)
 			minigame_ended.emit(player)
 			return
 
@@ -350,6 +350,7 @@ func _mostrar_mensaje_animado(texto: Sprite2D) -> void:
 		Vector2.ONE,
 		0.1
 	)
+	await tween.finished
 
 	
 func _mostrar_aviso(label: Label) -> void:

@@ -22,8 +22,8 @@ var active_minigame
 var player_data : Dictionary[int, customization]
 
 var win_order_minigame : Dictionary[int, int]  = { #jugador / posicion
-	1: 1,
-	2: 0,
+	1: 0,
+	2: 1,
 	3: 2,
 	4: 3
 }
@@ -48,21 +48,19 @@ func _ready() -> void:
 	p4_data.player_color = Color.SKY_BLUE
 	p4_data.player_hat = null
 	
-
 	player_data = {
 		1: p1_data,
 		2: p2_data,
 		3: p3_data,
 		4: p4_data
 	}
-
-
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
 func set_player_win_position(player : int, position : int) :
-	var index = position - 1
+	var index = position
 	win_order_minigame[player] = index
 	print("Jugador ", player, " en posición de índice ", index)
 

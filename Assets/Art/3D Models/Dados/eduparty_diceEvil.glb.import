@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="ArrayMesh"
 importer_version=1
-type="PackedScene"
-uid="uid://13irqnnp1y0n"
-path="res://.godot/imported/BrotePlanta.glb-5e76a7c7ae7ba23e9a4156acf91e2bad.scn"
+type="ArrayMesh"
+uid="uid://c0f216gdbw1gh"
+path="res://.godot/imported/eduparty_diceEvil.glb-62a3dcc337b9d27b20a862cca0672c6c.res"
 
 [deps]
 
-source_file="res://Assets/Art/3D Models/BrotePlanta.glb"
-dest_files=["res://.godot/imported/BrotePlanta.glb-5e76a7c7ae7ba23e9a4156acf91e2bad.scn"]
+source_file="res://Assets/Art/3D Models/Dados/eduparty_diceEvil.glb"
+dest_files=["res://.godot/imported/eduparty_diceEvil.glb-62a3dcc337b9d27b20a862cca0672c6c.res"]
 
 [params]
 

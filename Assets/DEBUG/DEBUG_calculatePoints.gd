@@ -11,7 +11,7 @@ func calculate_points(dice : Array[Dice]) -> int:
 	
 	for die in dice:
 		die.show()
-		var current_points = randi_range(1, 3)
+		var current_points = randi_range(1, die.maximum_value)
 		die.roll_dice(current_points)
 		if die.is_negative: 
 			current_points *= (-1)

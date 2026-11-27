@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="ArrayMesh"
 importer_version=1
-type="PackedScene"
-uid="uid://daguxi4yfmckw"
-path="res://.godot/imported/eduparty_aureola2.glb-c622f96db0f4c332b709dc3b64ae8a3a.scn"
+type="ArrayMesh"
+uid="uid://dxh8gdsyo2xcp"
+path="res://.godot/imported/eduparty_diceGold.glb-5d8068d0fe965ed6e03502bce44aa585.res"
 
 [deps]
 
-source_file="res://Assets/Art/3D Models/eduparty_aureola2.glb"
-dest_files=["res://.godot/imported/eduparty_aureola2.glb-c622f96db0f4c332b709dc3b64ae8a3a.scn"]
+source_file="res://Assets/Art/3D Models/Dados/eduparty_diceGold.glb"
+dest_files=["res://.godot/imported/eduparty_diceGold.glb-5d8068d0fe965ed6e03502bce44aa585.res"]
 
 [params]
 

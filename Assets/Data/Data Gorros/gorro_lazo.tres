@@ -3,10 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://bdxh8faa7hq28" path="res://Assets/Art/3D Models/Gorritos/Tamaño Editado/eduparty_lacito_edit.tscn" id="1_k5n45"]
 [ext_resource type="Script" uid="uid://b8en55t8a5hrh" path="res://Assets/Data/Data Gorros/gorro_data.gd" id="2_k2mex"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k5n45"]
+load_path = "res://.godot/imported/Accesorios.png-09161ae2acbf39d31ba7dc71af89461e.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2mex"]
+atlas = SubResource("CompressedTexture2D_k5n45")
+region = Rect2(24, 55, 182, 127)
+
 [resource]
 script = ExtResource("2_k2mex")
 nombre = "halo"
 modelo = ExtResource("1_k5n45")
+imagen = SubResource("AtlasTexture_k2mex")
 escala = Vector3(0.075, 0.075, 0.075)
 rotacion = Vector3(90, 152, 71)
 posicion = Vector3(0.026728258, 0.24609017, 0.07019592)
