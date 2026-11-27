@@ -32,17 +32,6 @@
 [ext_resource type="PackedScene" uid="uid://bbqx6trvrhamo" path="res://Assets/Art/3D Models/Entorno/eduparty_reloj.glb" id="29_vl4aj"]
 [ext_resource type="PackedScene" uid="uid://walik78d2xs8" path="res://Assets/Art/3D Models/Entorno/eduparty_crayon.glb" id="30_datb4"]
 [ext_resource type="PackedScene" uid="uid://bgw4csqah6h40" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_uranus2.glb" id="31_jgvcg"]
-[ext_resource type="Script" uid="uid://i5irp662adjn" path="res://Assets/Scripts/path_follow_3d_pi.gd" id="32_5dpgj"]
-[ext_resource type="Texture2D" uid="uid://dbeb18iiwto2" path="res://Assets/Art/UI/EduPartyLogo (2).png" id="33_pq53r"]
-[ext_resource type="Script" uid="uid://mlrcukudla5t" path="res://Assets/Scripts/titulojuego.gd" id="34_314q1"]
-
-[sub_resource type="Curve3D" id="Curve3D_l65xq"]
-closed = true
-_data = {
-"points": PackedVector3Array(-0.69757843, -0.00047302246, 13.717602, 0.69757843, 0.00047302246, -13.717602, 40.02872, 20, -10.6961155, 10.308446, 0.007865906, 0.38110352, -10.308446, -0.007865906, -0.38110352, 5, 20, -25.554558, -2.6599712, -0.6431389, -11.585281, 2.6599712, 0.6431389, 11.585281, -16.200691, 17.863003, -4.2911186, -9.126613, -0.84773636, -1.0637584, 9.126613, 0.84773636, 1.0637584, 0.057700157, 20.107738, 10.444504),
-"tilts": PackedFloat32Array(0, 0, 0, 0)
-}
-point_count = 4
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 ambient_light_source = 2
@@ -533,7 +522,13 @@ transform = Transform3D(2.5250475, 0, -6.528716, 0, 7, 0, 6.528716, 0, 2.5250475
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1031430569]
 transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, 15.023132, 24.984573, -106.75375)
 light_color = Color(0.9727319, 0.90453124, 0.7827219, 1)
+light_specular = 1.8
+light_bake_mode = 1
 sky_mode = 1
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1848194335]
+transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, 15.023132, 9.984573, -7.7537537)
+omni_range = 32.89
 
 [node name="SpotLight3D13" type="SpotLight3D" parent="." unique_id=16827152]
 transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, 15.023132, 24.984573, -106.75375)
@@ -574,28 +569,6 @@ light_color = Color(0.93333334, 1, 0.8862745, 1)
 light_energy = 20.0
 spot_range = 113.50989
 spot_angle = 57.502342
-
-[node name="Path3D" type="Path3D" parent="." unique_id=1533886503]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1127548, 14.700917, 0.00038528442)
-curve = SubResource("Curve3D_l65xq")
-
-[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=1738404308 node_paths=PackedStringArray("punto_objetivo")]
-transform = Transform3D(0.9986966, -1.7490181e-06, -0.050786298, -5.6842687e-14, 0.9999942, -3.443779e-05, 0.050786518, 3.4393743e-05, 0.9986923, 40.02872, 20, -10.6961155)
-script = ExtResource("32_5dpgj")
-punto_objetivo = NodePath("../../PuntoObjetivo")
-
-[node name="Camera3D" type="Camera3D" parent="Path3D/PathFollow3D" unique_id=228061220]
-
-[node name="PuntoObjetivo" type="Marker3D" parent="." unique_id=491841567]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3231983, 18.330893, -6.2797413)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1605060555]
-
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1253203596]
-position = Vector2(600, 329)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("33_pq53r")
-script = ExtResource("34_314q1")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1113288899]
 environment = SubResource("Environment_g4v7s")

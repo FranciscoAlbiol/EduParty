@@ -2,6 +2,7 @@ shader_type spatial;
 
 uniform vec3 color : source_color = vec3(1.0);
 uniform sampler2D albedo_texture : source_color;
+
 uniform bool use_texture = false;
 uniform vec3 uv_scale = vec3(1.0);
 uniform vec3 uv_offset = vec3(0.0);
