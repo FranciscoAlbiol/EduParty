@@ -21,13 +21,13 @@
 [ext_resource type="Texture2D" uid="uid://5237v41gost5" path="res://Assets/Art/UI/BotonRosaHover.png" id="19_jxdls"]
 [ext_resource type="Texture2D" uid="uid://dk1s4vvvmbbr7" path="res://Assets/Art/UI/pizzaejemplo3.png" id="20_qbftt"]
 [ext_resource type="Texture2D" uid="uid://dgbytdoux80fd" path="res://Assets/Art/UI/ControlesTexto.png" id="21_apcbr"]
-[ext_resource type="Texture2D" uid="uid://dav0nymigyqrf" path="res://Assets/Art/UI/MandoControlesFracciones.png" id="21_bfwrl"]
 [ext_resource type="Texture2D" uid="uid://cf13aojlgjxd8" path="res://Assets/Art/UI/BotonAzul.png" id="22_1fkad"]
 [ext_resource type="Texture2D" uid="uid://duwpix3y0pgg4" path="res://Assets/Art/UI/BotonAzulPress.png" id="23_3deq2"]
 [ext_resource type="Texture2D" uid="uid://dkia1sxcmic0n" path="res://Assets/Art/UI/BotonAzulHover.png" id="24_jfpj0"]
 [ext_resource type="Texture2D" uid="uid://v25hmhn5rnvu" path="res://Assets/Art/UI/BotonMorado.png" id="25_13xdg"]
 [ext_resource type="Texture2D" uid="uid://cxfpymmulse3n" path="res://Assets/Art/UI/BotonMoradoPress.png" id="26_bfwrl"]
 [ext_resource type="Texture2D" uid="uid://do5u3h4relowt" path="res://Assets/Art/UI/BotonMoradoHover.png" id="27_fcrt2"]
+[ext_resource type="Texture2D" uid="uid://bvn1p388o6smg" path="res://Assets/Art/UI/Mando_controlesFracciones.png" id="28_bfwrl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cjq6"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -77,12 +77,14 @@ position = Vector2(-2637.1426, -1497.1426)
 scale = Vector2(2.8571427, 2.8571427)
 
 [node name="TituloTutorial" type="Sprite2D" parent="ControladorPantallas/Pantallas" unique_id=1436452490]
+visible = false
 z_index = 3
 position = Vector2(625, 93)
 scale = Vector2(0.34999993, 0.34999993)
 texture = ExtResource("4_13xdg")
 
 [node name="PantallaVideo" type="Node2D" parent="ControladorPantallas/Pantallas" unique_id=1691282368]
+visible = false
 
 [node name="MarcoVideo" type="Panel" parent="ControladorPantallas/Pantallas/PantallaVideo" unique_id=1096881753]
 z_index = 7
@@ -579,7 +581,6 @@ text = "El NUMERADOR es el número de porciones que tienes que SELECCIONAR."
 autowrap_mode = 2
 
 [node name="PantallaControles" type="Node2D" parent="ControladorPantallas/Pantallas" unique_id=1848157882]
-visible = false
 
 [node name="TituloControles" type="Sprite2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1180231638]
 z_index = 3
@@ -714,9 +715,9 @@ autowrap_mode = 2
 z_index = 4
 custom_minimum_size = Vector2(100, 10)
 offset_left = 844.99994
-offset_top = 367.99997
+offset_top = 394.99994
 offset_right = 1014.99994
-offset_bottom = 397.99997
+offset_bottom = 424.99994
 scale = Vector2(1, 0.98829025)
 theme = ExtResource("5_bfwrl")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -731,9 +732,9 @@ autowrap_mode = 2
 z_index = 4
 custom_minimum_size = Vector2(100, 10)
 offset_left = 844.99994
-offset_top = 340.99997
+offset_top = 314.99994
 offset_right = 1014.99994
-offset_bottom = 370.99997
+offset_bottom = 344.99994
 scale = Vector2(1, 0.98829025)
 theme = ExtResource("5_bfwrl")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -748,9 +749,9 @@ autowrap_mode = 2
 z_index = 4
 custom_minimum_size = Vector2(100, 10)
 offset_left = 844.99994
-offset_top = 315.99997
+offset_top = 341.99997
 offset_right = 1014.99994
-offset_bottom = 345.99997
+offset_bottom = 371.99997
 scale = Vector2(1, 0.98829025)
 theme = ExtResource("5_bfwrl")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -765,9 +766,9 @@ autowrap_mode = 2
 z_index = 4
 custom_minimum_size = Vector2(100, 10)
 offset_left = 844.99994
-offset_top = 394.99997
+offset_top = 367.99997
 offset_right = 1014.99994
-offset_bottom = 424.99997
+offset_bottom = 397.99997
 scale = Vector2(1, 0.98829025)
 theme = ExtResource("5_bfwrl")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -782,7 +783,7 @@ autowrap_mode = 2
 z_index = 5
 position = Vector2(621.99994, 379.99997)
 scale = Vector2(0.19728576, 0.19497555)
-texture = ExtResource("21_bfwrl")
+texture = ExtResource("28_bfwrl")
 
 [node name="Line2D" type="Line2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=677417536]
 z_index = 10

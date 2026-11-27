@@ -9,6 +9,8 @@ var dice_thrown_this_turn = false
 
 var volver_a_controles_al_cargar := false
 
+var minigame_index : int = -1
+
 @export_group("Game Objects")
 @export var camera_3d : Camera3D
 @export var dice : Node3D
@@ -64,7 +66,11 @@ func start_new_turn() -> Node3D:
 
 func trigger_minigame():
 	self.process_mode = Node.PROCESS_MODE_DISABLED
-	var minigame_scene = load(minigames[0])
+	if not volver_a_controles_al_cargar:
+		minigame_index+=1
+		if minigame_index>=2:
+			pass #pantalla final
+	var minigame_scene = load(minigames[minigame_index])
 	active_minigame = minigame_scene.instantiate()
 	get_tree().root.add_child(active_minigame)
 	

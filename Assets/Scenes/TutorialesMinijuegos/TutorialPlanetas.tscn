@@ -23,7 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://v25hmhn5rnvu" path="res://Assets/Art/UI/BotonMorado.png" id="21_o2cvr"]
 [ext_resource type="Texture2D" uid="uid://cxfpymmulse3n" path="res://Assets/Art/UI/BotonMoradoPress.png" id="22_8766n"]
 [ext_resource type="Texture2D" uid="uid://do5u3h4relowt" path="res://Assets/Art/UI/BotonMoradoHover.png" id="23_wscmx"]
-[ext_resource type="Texture2D" uid="uid://lgg01xcitsj5" path="res://Assets/Art/UI/MandoControlesPlanetas.png" id="24_8766n"]
+[ext_resource type="Texture2D" uid="uid://c6y18jhioao3s" path="res://Assets/Art/UI/Mando_controlesPlanetas.png" id="24_8766n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cjq6"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -478,10 +478,10 @@ autowrap_mode = 2
 [node name="Label13" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=1611635247]
 z_index = 4
 custom_minimum_size = Vector2(200, 20)
-offset_left = 844.99994
-offset_top = 364.9999
+offset_left = 844.9999
+offset_top = 390.99988
 offset_right = 1045.0
-offset_bottom = 398.9999
+offset_bottom = 424.99988
 scale = Vector2(1, 0.98829025)
 theme = ExtResource("5_dd0gu")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -495,10 +495,10 @@ autowrap_mode = 2
 [node name="Label14" type="Label" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=2008619826]
 z_index = 4
 custom_minimum_size = Vector2(100, 10)
-offset_left = 844.99994
-offset_top = 333.9999
-offset_right = 1014.99994
-offset_bottom = 367.9999
+offset_left = 844.9999
+offset_top = 359.99988
+offset_right = 1014.9999
+offset_bottom = 393.99988
 scale = Vector2(1, 0.98829025)
 theme = ExtResource("5_dd0gu")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -529,9 +529,9 @@ sharp_limit = 1.0
 
 [node name="Line2D4" type="Line2D" parent="ControladorPantallas/Pantallas/PantallaControles" unique_id=2075066050]
 z_index = 10
-position = Vector2(1, 91)
+position = Vector2(1, 117)
 scale = Vector2(1, 0.98829025)
-points = PackedVector2Array(768.9999, 277.99994, 836.9999, 277.99994)
+points = PackedVector2Array(742.9999, 277.99994, 836.9999, 277.99994)
 width = 3.0
 default_color = Color(0.27, 0.27, 0.27, 1)
 joint_mode = 2
