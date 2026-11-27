@@ -6,7 +6,4 @@
 
 [node name="EscenarioPrincipal" parent="." unique_id=1202658471 instance=ExtResource("1_c3ep5")]
 
-[node name="CanvasLayer" parent="EscenarioPrincipal" index="165" unique_id=1605060555]
-visible = false
-
 [editable path="EscenarioPrincipal"]
