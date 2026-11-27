@@ -26,7 +26,7 @@ func go_to_point(point : int, player : Node3D, duration : int):
 	print(target_ratio)
 	
 	var tween = create_tween()
-	tween.tween_property(player, "progress_ratio", target_ratio, duration*0.8)
+	tween.tween_property(player, "progress_ratio", target_ratio, duration*speed_duration)
 	await tween.finished
 	board_controller.dice_thrown_this_turn = false
 	
@@ -35,7 +35,8 @@ func move(add: int) -> void:
 	var current_player_pos = board_controller.current_player_positions[active_player_index]
 	
 	if current_player_pos + add > total_points - 1:
-		var duration = total_points - current_player_pos
+		var duration = (total_points - current_player_pos)
+		print(duration)
 		await go_to_point(total_points - 1, board_controller.current_player, duration)
 	
 	else:
