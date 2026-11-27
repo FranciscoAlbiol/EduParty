@@ -165,5 +165,4 @@ func end_dialogue() -> void:
 	if typing_tween and typing_tween.is_running():
 		typing_tween.kill()
 
-	button_choices.hide()
 	hide()

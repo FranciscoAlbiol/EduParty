@@ -34,21 +34,10 @@
 [ext_resource type="PackedScene" uid="uid://bbqx6trvrhamo" path="res://Assets/Art/3D Models/Entorno/eduparty_reloj.glb" id="29_vl4aj"]
 [ext_resource type="PackedScene" uid="uid://walik78d2xs8" path="res://Assets/Art/3D Models/Entorno/eduparty_crayon.glb" id="30_datb4"]
 [ext_resource type="PackedScene" uid="uid://bgw4csqah6h40" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_uranus2.glb" id="31_jgvcg"]
-[ext_resource type="Script" uid="uid://i5irp662adjn" path="res://Assets/Scripts/path_follow_3d_pi.gd" id="32_5dpgj"]
-[ext_resource type="Texture2D" uid="uid://dbeb18iiwto2" path="res://Assets/Art/UI/EduPartyLogo (2).png" id="33_pq53r"]
-[ext_resource type="Script" uid="uid://mlrcukudla5t" path="res://Assets/Scripts/titulojuego.gd" id="34_314q1"]
 [ext_resource type="PackedScene" uid="uid://bso3de70oqaif" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_sun.glb" id="37_8nnym"]
 [ext_resource type="PackedScene" uid="uid://b7p7cy7mur88c" path="res://Assets/Art/3D Models/eduparty_aulaFinalv2.glb" id="38_qmkq5"]
 [ext_resource type="PackedScene" uid="uid://ct4icsfani8qj" path="res://Assets/Art/3D Models/eduparty_puertaDerv3.glb" id="39_vl4aj"]
 [ext_resource type="PackedScene" uid="uid://cg4sp6d6acfjc" path="res://Assets/Art/3D Models/eduparty_puertaIzqv3.glb" id="40_datb4"]
-
-[sub_resource type="Curve3D" id="Curve3D_l65xq"]
-closed = true
-_data = {
-"points": PackedVector3Array(-0.69757843, -0.00047302246, 13.717602, 0.69757843, 0.00047302246, -13.717602, 40.02872, 20, -10.6961155, 10.308446, 0.007865906, 0.38110352, -10.308446, -0.007865906, -0.38110352, 5, 20, -25.554558, -2.6599712, -0.6431389, -11.585281, 2.6599712, 0.6431389, 11.585281, -16.200691, 17.863003, -4.2911186, -9.126613, -0.84773636, -1.0637584, 9.126613, 0.84773636, 1.0637584, 0.057700157, 20.107738, 10.444504),
-"tilts": PackedFloat32Array(0, 0, 0, 0)
-}
-point_count = 4
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 ambient_light_source = 2
@@ -60,6 +49,7 @@ ambient_light_color = Color(0.45, 0.48916668, 0.5, 1)
 script = ExtResource("1_314q1")
 
 [node name="aula_tablero" type="Node3D" parent="." unique_id=1650468638]
+script = ExtResource("1_314q1")
 
 [node name="eduparty_mesa_v2" parent="aula_tablero" unique_id=1133606606 instance=ExtResource("1_xfeyh")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.855324, 0, -0.2998333)

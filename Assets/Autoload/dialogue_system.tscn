@@ -8,8 +8,6 @@ region = Rect2(1914, 1500, 287, 93)
 
 [node name="Player_Dialogue_Interface" type="CanvasLayer" unique_id=1390173183]
 script = ExtResource("1_wh47r")
-text_speed = null
-json_src = null
 
 [node name="DialogueBox" type="TextureRect" parent="." unique_id=91100071]
 offset_left = -4.0000305
