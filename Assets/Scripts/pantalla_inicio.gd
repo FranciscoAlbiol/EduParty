@@ -1,0 +1,39 @@
+extends CanvasLayer
+
+@onready var titulo: Sprite2D = $TituloJuego
+@onready var texto: Label = $TextoInicio
+
+func _ready():
+	# Título
+	titulo.scale = Vector2(0.14, 0.14)
+	titulo.modulate.a = 0.0
+
+	# Texto
+	texto.modulate.a = 0.0
+
+	# Espera inicial
+	await get_tree().create_timer(6.0).timeout
+
+	# Fade del título
+	var fade_titulo = create_tween()
+	fade_titulo.tween_property(titulo, "modulate:a", 1.0, 1.5)
+
+	# Pop infinito del título
+	var pop = create_tween().set_loops(2)
+
+	pop.tween_property(titulo, "scale", Vector2(0.17, 0.17), 0.75)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
+
+	pop.tween_property(titulo, "scale", Vector2(0.14, 0.14), 0.75)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
+
+	# Esperar antes de mostrar el texto
+	await get_tree().create_timer(2.0).timeout
+
+	# Fade del texto inferior
+	var fade_texto = create_tween()
+	fade_texto.tween_property(texto, "modulate:a", 1.0, 1.0)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
