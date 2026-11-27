@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://bgw4csqah6h40" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_uranus2.glb" id="31_jgvcg"]
 [ext_resource type="PackedScene" uid="uid://bso3de70oqaif" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_sun.glb" id="37_8nnym"]
 [ext_resource type="PackedScene" uid="uid://b7p7cy7mur88c" path="res://Assets/Art/3D Models/eduparty_aulaFinalv2.glb" id="38_qmkq5"]
+[ext_resource type="PackedScene" uid="uid://b15yu20xveusr" path="res://Assets/Art/3D Models/mr_tablero.glb" id="39_a3v87"]
 [ext_resource type="PackedScene" uid="uid://ct4icsfani8qj" path="res://Assets/Art/3D Models/eduparty_puertaDerv3.glb" id="39_vl4aj"]
 [ext_resource type="PackedScene" uid="uid://cg4sp6d6acfjc" path="res://Assets/Art/3D Models/eduparty_puertaIzqv3.glb" id="40_datb4"]
 
@@ -628,3 +629,6 @@ transform = Transform3D(-4.1569533e-07, 0, -9.51, 0, 9.51, 0, 9.51, 0, -4.156953
 
 [node name="eduparty_puertaIzqv3" parent="." unique_id=1035189988 instance=ExtResource("40_datb4")]
 transform = Transform3D(-4.1569533e-07, 0, -9.51, 0, 9.51, 0, 9.51, 0, -4.1569533e-07, -8.510508, 15.942081, 13.654643)
+
+[node name="mr_tablero" parent="." unique_id=999396247 instance=ExtResource("39_a3v87")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.46912, 24.372759, -29.791452)
