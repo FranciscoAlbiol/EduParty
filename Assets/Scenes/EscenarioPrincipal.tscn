@@ -524,6 +524,7 @@ transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.
 light_color = Color(0.9727319, 0.90453124, 0.7827219, 1)
 light_specular = 1.8
 light_bake_mode = 1
+directional_shadow_max_distance = 2489.3
 sky_mode = 1
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1848194335]
