@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bcmh4sxo38qcc"]
+
+[ext_resource type="Texture2D" uid="uid://vief7w8cax3h" path="res://Assets/Art/UI/CajaDiálogoBocadillo.png" id="1_qeapc"]
+[ext_resource type="Script" uid="uid://cky84n034t7sv" path="res://Assets/Scripts/General/dialogue_system.gd" id="1_wh47r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqee7"]
+region = Rect2(1914, 1500, 287, 93)
+
+[node name="Player_Dialogue_Interface" type="CanvasLayer" unique_id=1390173183]
+script = ExtResource("1_wh47r")
+text_speed = null
+json_src = null
+
+[node name="DialogueBox" type="TextureRect" parent="." unique_id=91100071]
+offset_left = -4.0000305
+offset_top = 277.0
+offset_right = 1281.0
+offset_bottom = 832.0
+scale = Vector2(0.67999935, 0.67999935)
+texture = ExtResource("1_qeapc")
+
+[node name="TextLabel" type="RichTextLabel" parent="DialogueBox" unique_id=1221139636]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 132.35312
+offset_top = 89.70598
+offset_right = -165.88123
+offset_bottom = -83.82361
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.26147652, 0.26147655, 0.26147652, 1)
+theme_override_font_sizes/normal_font_size = 33
+bbcode_enabled = true
+text = "textextexttexttextextexttexttextextexttexttextextexttexttextextexttexttextextexttexttextextexttexttextextexttexttextextexttexttextextexttexttextextexttexttextextexttexttextextexttext textextexttext textextexttexttextextexttexttextextexttext textextexttext textextexttexttextextexttext textextexttexttextextexttext textextexttext texte"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="NamePlate" type="TextureRect" parent="DialogueBox" unique_id=1578780073]
+layout_mode = 0
+offset_left = 75.000114
+offset_top = 7.352948
+offset_right = 362.00012
+offset_bottom = 100.35295
+rotation = -0.18440628
+scale = Vector2(0.97842765, 1)
+texture = SubResource("AtlasTexture_xqee7")
+
+[node name="NameLabel" type="Label" parent="DialogueBox/NamePlate" unique_id=2054181562]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -21.0
+offset_right = 95.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Brian Shrimp"
+horizontal_alignment = 1
+vertical_alignment = 1
