@@ -12,7 +12,7 @@ func _ready():
 	texto.modulate.a = 0.0
 
 	# Espera inicial
-	await get_tree().create_timer(10.0).timeout
+	await get_tree().create_timer(6.0).timeout
 
 	# Fade del título
 	var fade_titulo = create_tween()

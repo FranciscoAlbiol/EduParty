@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uiexqh6vhl1h"
-path="res://.godot/imported/Mando_controles_nuevo.png-fefa8240c0f51579e7f15f226b6ffb55.ctex"
+uid="uid://orksbe2wmf8p"
+path="res://.godot/imported/Mando_controlesPlanetas.png-9d33d341d0a3df5e5bb75e07cd260645.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/UI/Mando_controles_nuevo.png"
-dest_files=["res://.godot/imported/Mando_controles_nuevo.png-fefa8240c0f51579e7f15f226b6ffb55.ctex"]
+source_file="res://Assets/Art/Mando_controlesPlanetas.png"
+dest_files=["res://.godot/imported/Mando_controlesPlanetas.png-9d33d341d0a3df5e5bb75e07cd260645.ctex"]
 
 [params]
 
