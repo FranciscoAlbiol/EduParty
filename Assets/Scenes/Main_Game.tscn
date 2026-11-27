@@ -12,7 +12,6 @@
 [ext_resource type="ArrayMesh" uid="uid://c0f216gdbw1gh" path="res://Assets/Art/3D Models/Dados/eduparty_diceEvil.glb" id="9_ockvs"]
 [ext_resource type="Script" uid="uid://ltrxnqymk8g8" path="res://Assets/DEBUG/DEBUG_dice3D.gd" id="10_ockvs"]
 [ext_resource type="ArrayMesh" uid="uid://dxh8gdsyo2xcp" path="res://Assets/Art/3D Models/Dados/eduparty_diceGold.glb" id="11_gpijh"]
-[ext_resource type="PackedScene" uid="uid://cgy78co3jq38f" path="res://Assets/Scenes/EscenarioPrincipal.tscn" id="13_pt218"]
 
 [sub_resource type="Shader" id="Shader_u0rtg"]
 code = "shader_type spatial;
@@ -485,7 +484,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 11.239712)
 mesh = SubResource("PlaneMesh_fg4av")
 
 [node name="Dice" parent="." unique_id=834379777 node_paths=PackedStringArray("dice") instance=ExtResource("4_xketf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0532718, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.598883, 16.669342, 5.398129)
 dice = [NodePath("Dice1")]
 
 [node name="Dice1" parent="Dice" index="0" unique_id=1692048255]
@@ -539,7 +538,6 @@ maximum_value = 4
 [node name="Dice_Place3" type="Node3D" parent="Dice" unique_id=1296292594]
 
 [node name="DiceNormal" type="MeshInstance3D" parent="Dice/Dice_Place3" unique_id=880214671]
-visible = false
 mesh = ExtResource("7_cbny8")
 script = ExtResource("10_ockvs")
 roll_duration = 2.0
@@ -561,9 +559,6 @@ mesh = ExtResource("9_ockvs")
 script = ExtResource("10_ockvs")
 roll_duration = 2.0
 is_negative = true
-
-[node name="EscenarioPrincipal" parent="." unique_id=1202658471 instance=ExtResource("13_pt218")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0864427, 0, 1.121083)
 
 [editable path="Camera3D/Ranking"]
 [editable path="Camera3D/Ranking/Learling4"]
