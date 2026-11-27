@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cgy78co3jq38f"]
 
+[ext_resource type="Script" uid="uid://coqr04di3irf7" path="res://Assets/Scenes/apply_shaders.gd" id="1_314q1"]
 [ext_resource type="PackedScene" uid="uid://b2kmslceht2t2" path="res://Assets/Art/3D Models/Entorno/eduparty_mesa_v2.glb" id="1_xfeyh"]
 [ext_resource type="PackedScene" uid="uid://p3orgbsp7ftw" path="res://Assets/Art/3D Models/Entorno/eduparty_taburete.glb" id="2_k8sxk"]
 [ext_resource type="PackedScene" uid="uid://bils1y37ix82v" path="res://Assets/Art/3D Models/Entorno/eduparty_bamboo.glb" id="3_s3y4x"]
@@ -44,6 +45,7 @@ _data = {
 point_count = 4
 
 [node name="EscenarioPrincipal" type="Node3D" unique_id=1202658471]
+script = ExtResource("1_314q1")
 
 [node name="eduparty_mesa_v2" parent="." unique_id=787773222 instance=ExtResource("1_xfeyh")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.855324, 0, -0.2998333)

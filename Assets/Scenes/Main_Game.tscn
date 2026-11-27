@@ -12,6 +12,7 @@
 [ext_resource type="ArrayMesh" uid="uid://c0f216gdbw1gh" path="res://Assets/Art/3D Models/Dados/eduparty_diceEvil.glb" id="9_ockvs"]
 [ext_resource type="Script" uid="uid://ltrxnqymk8g8" path="res://Assets/DEBUG/DEBUG_dice3D.gd" id="10_ockvs"]
 [ext_resource type="ArrayMesh" uid="uid://dxh8gdsyo2xcp" path="res://Assets/Art/3D Models/Dados/eduparty_diceGold.glb" id="11_gpijh"]
+[ext_resource type="PackedScene" uid="uid://cgy78co3jq38f" path="res://Assets/Scenes/EscenarioPrincipal.tscn" id="13_pt218"]
 
 [sub_resource type="Shader" id="Shader_u0rtg"]
 code = "shader_type spatial;
@@ -384,6 +385,7 @@ target = NodePath("../Path3D/Player 1")
 
 [node name="Ranking" parent="Camera3D" unique_id=1286405564 instance=ExtResource("2_gpijh")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0.063, -1.227)
+visible = false
 
 [node name="Pawn_002" parent="Camera3D/Ranking/Learling4" parent_id_path=PackedInt32Array(1286405564, 1293945333) index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_gpijh")
@@ -408,7 +410,7 @@ visible = false
 mesh = SubResource("PlaneMesh_8okk1")
 
 [node name="Path3D" type="Path3D" parent="." unique_id=376682850 node_paths=PackedStringArray("dice")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03713182, 0)
+transform = Transform3D(-0.9753404, 0, 0.22070588, 0, 1, 0, -0.22070588, 0, -0.9753404, -22.516983, 13.865723, 5.4586887)
 curve = SubResource("Curve3D_fg4av")
 script = ExtResource("1_e4hb4")
 dice = NodePath("../Dice")
@@ -559,6 +561,9 @@ mesh = ExtResource("9_ockvs")
 script = ExtResource("10_ockvs")
 roll_duration = 2.0
 is_negative = true
+
+[node name="EscenarioPrincipal" parent="." unique_id=1202658471 instance=ExtResource("13_pt218")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0864427, 0, 1.121083)
 
 [editable path="Camera3D/Ranking"]
 [editable path="Camera3D/Ranking/Learling4"]
