@@ -49,6 +49,7 @@ ambient_light_color = Color(0.45, 0.48916668, 0.5, 1)
 script = ExtResource("1_314q1")
 
 [node name="aula_tablero" type="Node3D" parent="." unique_id=1650468638]
+script = ExtResource("1_314q1")
 
 [node name="eduparty_mesa_v2" parent="aula_tablero" unique_id=1133606606 instance=ExtResource("1_xfeyh")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.855324, 0, -0.2998333)
