@@ -43,6 +43,7 @@
 [ext_resource type="PackedScene" uid="uid://cg4sp6d6acfjc" path="res://Assets/Art/3D Models/eduparty_puertaIzqv3.glb" id="41_5hvm3"]
 [ext_resource type="Material" uid="uid://xqov8i71wrmb" path="res://Assets/Shaders/new_shader_material.tres" id="41_ns0oi"]
 [ext_resource type="Shader" uid="uid://6q5tkwfriutl" path="res://Assets/Shaders/outline_learling.gdshader" id="42_s165w"]
+[ext_resource type="PackedScene" uid="uid://b15yu20xveusr" path="res://Assets/Art/3D Models/mr_tablero.glb" id="44_s165w"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 ambient_light_source = 2
@@ -1165,6 +1166,9 @@ mesh = SubResource("ArrayMesh_kl8ec")
 root_node = NodePath("../WorldEnvironment")
 libraries/ = SubResource("AnimationLibrary_2f65w")
 script = ExtResource("39_kl8ec")
+
+[node name="mr_tablero" parent="." unique_id=1047363787 instance=ExtResource("44_s165w")]
+transform = Transform3D(-0.80430704, 0, 0.5942139, 0, 1, 0, -0.5942139, 0, -0.80430704, -28.385279, 17.601206, 18.707094)
 
 [editable path="Learling"]
 [editable path="Learling5"]
