@@ -290,6 +290,7 @@ player_models = [NodePath("Learling"), NodePath("Learling2"), NodePath("Learling
 [node name="Learling4" parent="." unique_id=1293945333 instance=ExtResource("2_wsqkw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46760708, -0.14242369, 0.19004273)
 player = 4
+colored_outline = true
 
 [node name="Pawn_002" parent="Learling4" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_3j5sm")
@@ -297,6 +298,7 @@ mesh = SubResource("ArrayMesh_3j5sm")
 [node name="Learling3" parent="." unique_id=632549592 instance=ExtResource("2_wsqkw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14443982, -0.09877771, 0.19004273)
 player = 3
+colored_outline = true
 
 [node name="Pawn_002" parent="Learling3" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_s88gx")
@@ -304,6 +306,7 @@ mesh = SubResource("ArrayMesh_s88gx")
 [node name="Learling2" parent="." unique_id=854576887 instance=ExtResource("2_wsqkw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16755682, -0.041348815, 0.19004273)
 player = 2
+colored_outline = true
 
 [node name="Pawn_002" parent="Learling2" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_xlerl")
@@ -311,6 +314,7 @@ mesh = SubResource("ArrayMesh_xlerl")
 [node name="Learling" parent="." unique_id=1720062946 instance=ExtResource("2_wsqkw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4777878, 0.013782918, 0.19004273)
 player = 1
+colored_outline = true
 
 [node name="Pawn_002" parent="Learling" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_e0dkl")

@@ -14,28 +14,6 @@
 [ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="12_fukrr"]
 [ext_resource type="Texture2D" uid="uid://b4kacaj2x2pwx" path="res://Assets/Art/Podio/Lapiz.png" id="13_sm1nl"]
 
-[sub_resource type="Curve" id="Curve_sm1nl"]
-_data = [Vector2(0.005390838, 0.49473685), 0.0, 0.0, 0, 0, Vector2(0.24797843, 0.24736845), -1.0650724, -1.0650724, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_sm1nl"]
-curve = SubResource("Curve_sm1nl")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ix8l4"]
-emission_shape = 1
-emission_sphere_radius = 0.5
-spread = 180.0
-initial_velocity_max = 1.0
-gravity = Vector3(0, 0, 0)
-scale_curve = SubResource("CurveTexture_sm1nl")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1jxcv"]
-transparency = 1
-albedo_texture = ExtResource("13_sm1nl")
-
-[sub_resource type="QuadMesh" id="QuadMesh_fka7v"]
-material = SubResource("StandardMaterial3D_1jxcv")
-
 [sub_resource type="Shader" id="Shader_nr0e1"]
 code = "shader_type spatial;
 render_mode unshaded, cull_front;
@@ -113,6 +91,28 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_76048")
+
+[sub_resource type="Curve" id="Curve_sm1nl"]
+_data = [Vector2(0.005390838, 0.49473685), 0.0, 0.0, 0, 0, Vector2(0.24797843, 0.24736845), -1.0650724, -1.0650724, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_sm1nl"]
+curve = SubResource("Curve_sm1nl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ix8l4"]
+emission_shape = 1
+emission_sphere_radius = 0.5
+spread = 180.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_sm1nl")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1jxcv"]
+transparency = 1
+albedo_texture = ExtResource("13_sm1nl")
+
+[sub_resource type="QuadMesh" id="QuadMesh_fka7v"]
+material = SubResource("StandardMaterial3D_1jxcv")
 
 [sub_resource type="Shader" id="Shader_aohf0"]
 code = "shader_type spatial;
@@ -356,6 +356,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22279283, 0.080749035)
 [node name="Learling" parent="Players" unique_id=1293945333 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42972952, 0.3648474, 0)
 player = 1
+colored_outline = true
+
+[node name="Pawn_002" parent="Players/Learling" index="0" unique_id=989205438]
+mesh = SubResource("ArrayMesh_fukrr")
+
+[node name="Hat" parent="Players/Learling" index="1" unique_id=673378585]
+visible = false
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Players/Learling" unique_id=945836547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21766353, 0.08227539)
@@ -366,15 +373,10 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_ix8l4")
 draw_pass_1 = SubResource("QuadMesh_fka7v")
 
-[node name="Pawn_002" parent="Players/Learling" index="1" unique_id=989205438]
-mesh = SubResource("ArrayMesh_fukrr")
-
-[node name="Hat" parent="Players/Learling" index="2" unique_id=673378585]
-visible = false
-
 [node name="Learling2" parent="Players" unique_id=826903724 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16685893, 0.3648474, 0)
 player = 2
+colored_outline = true
 
 [node name="Pawn_002" parent="Players/Learling2" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_w67ct")
@@ -385,6 +387,7 @@ visible = false
 [node name="Learling3" parent="Players" unique_id=1423584893 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.091975644, 0.3648474, 0)
 player = 3
+colored_outline = true
 
 [node name="Pawn_002" parent="Players/Learling3" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_lhc1o")
@@ -395,6 +398,7 @@ visible = false
 [node name="Learling4" parent="Players" unique_id=394452968 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37098593, 0.3648474, 0)
 player = 4
+colored_outline = true
 
 [node name="Hat" parent="Players/Learling4" index="1" unique_id=673378585]
 visible = false

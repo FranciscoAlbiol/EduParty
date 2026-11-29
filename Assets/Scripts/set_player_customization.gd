@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var player : int
+@export var colored_outline : bool = false
 
 
 func _ready() -> void:
@@ -16,7 +17,11 @@ func set_players_colors() -> void:
 			mat.set_shader_parameter("color", DataManager.get_player_color(player))
 			model.set_surface_override_material(0, mat)
 			
-			base_mat.next_pass.set_shader_parameter("color", DataManager.get_player_color(player).darkened(0.5))
+			if colored_outline:
+				base_mat.next_pass.set_shader_parameter("color", DataManager.get_player_color(player).darkened(0.5))
+			else:
+				base_mat.next_pass.set_shader_parameter("color", Color(0.217, 0.1, 0.118, 1.0))
+
 			print("Outine color: ", base_mat.next_pass.get_shader_parameter("color"))
 			model.set_surface_override_material(0, mat)
 
