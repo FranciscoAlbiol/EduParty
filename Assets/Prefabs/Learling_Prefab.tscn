@@ -8,6 +8,17 @@
 [ext_resource type="Resource" uid="uid://bpdtewmrpdjgq" path="res://Assets/Data/Data Gorros/gorro_cono.tres" id="4_5jvui"]
 [ext_resource type="Shader" uid="uid://6q5tkwfriutl" path="res://Assets/Shaders/outline_learling.gdshader" id="4_qji0r"]
 [ext_resource type="PackedScene" uid="uid://bfuj6fkfa7isc" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_aureola.glb" id="5_5jvui"]
+[ext_resource type="Resource" uid="uid://i54vq861l3hl" path="res://Assets/Data/Data Gorros/gorro_alien.tres" id="8_hyqmt"]
+[ext_resource type="Resource" uid="uid://cfbg4gw6xg780" path="res://Assets/Data/Data Gorros/gorro_brote.tres" id="9_dg61n"]
+[ext_resource type="Resource" uid="uid://cxasdr4lefnwy" path="res://Assets/Data/Data Gorros/gorro_gafas.tres" id="10_tu6uo"]
+[ext_resource type="Resource" uid="uid://d288sd04trs8i" path="res://Assets/Data/Data Gorros/gorro_halo.tres" id="11_f7wgt"]
+[ext_resource type="Resource" uid="uid://cim26cbqwtvei" path="res://Assets/Data/Data Gorros/gorro_lazo.tres" id="12_2qhf8"]
+[ext_resource type="Resource" uid="uid://dlfmoa8ps5cpt" path="res://Assets/Data/Data Gorros/gorro_none.tres" id="13_yxpm1"]
+[ext_resource type="Script" uid="uid://c6d30hwkw30qk" path="res://Assets/Scripts/Pantalla Customizacion/caras_learling.gd" id="15_dg61n"]
+[ext_resource type="Texture2D" uid="uid://daui2y3xpoocr" path="res://Assets/Art/Caras Learling/CaraNeutral.png" id="15_yxpm1"]
+[ext_resource type="Texture2D" uid="uid://b4cqye7jdlt4d" path="res://Assets/Art/Caras Learling/CaraFeliz.png" id="17_23x5l"]
+[ext_resource type="Texture2D" uid="uid://8ccd1gubo1ic" path="res://Assets/Art/Caras Learling/CaraSuperFeliz.png" id="18_inrc5"]
+[ext_resource type="Texture2D" uid="uid://56yxra1lwybg" path="res://Assets/Art/Caras Learling/CaraTriste.png" id="19_51oi3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_khnlp"]
 render_priority = 0
@@ -56,8 +67,18 @@ mesh = SubResource("ArrayMesh_waioq")
 [node name="Hat" type="MeshInstance3D" parent="." index="1" unique_id=673378585]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.25268304, 0)
 script = ExtResource("2_k2qbq")
-lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui")])
+lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
 
-[node name="eduparty_aureola" parent="." index="2" unique_id=452686837 instance=ExtResource("5_5jvui")]
+[node name="Cara" type="Sprite3D" parent="." index="2" unique_id=614479680]
+transform = Transform3D(0.036102813, 0, 0, 0, 0.036102813, 0, 0, 0, 1, 0.0024487376, 0.221, 0.048488617)
+script = ExtResource("15_dg61n")
+caras_diccionario = Dictionary[String, Texture2D]({
+"cara_feliz": ExtResource("17_23x5l"),
+"cara_neutral": ExtResource("15_yxpm1"),
+"cara_superFeliz": ExtResource("18_inrc5"),
+"cara_triste": ExtResource("19_51oi3")
+})
+
+[node name="eduparty_aureola" parent="." index="3" unique_id=452686837 instance=ExtResource("5_5jvui")]
 transform = Transform3D(0.06, 0, 0, 0, 0.08, 0, 0, 0, 0.06, 0, 0.2655188, 0)
 visible = false
