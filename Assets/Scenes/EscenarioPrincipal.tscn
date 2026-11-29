@@ -621,11 +621,11 @@ camera_attributes = SubResource("CameraAttributesPractical_314q1")
 [node name="eduparty_sun" parent="." unique_id=1340445917 instance=ExtResource("37_8nnym")]
 transform = Transform3D(5, 0, 0, 0, -2.1855695e-07, 5, 0, -5, -2.1855695e-07, 11.800757, 31.52996, -78.11792)
 
-[node name="eduparty_aulaFinalv2" parent="." unique_id=2007277211 instance=ExtResource("38_qmkq5")]
+[node name="eduparty_aulaFinalv2_NOSHADER" parent="." unique_id=2007277211 instance=ExtResource("38_qmkq5")]
 transform = Transform3D(-4.152582e-07, 0, -9.5, 0, 9.5, 0, 9.5, 0, -4.152582e-07, -22.905586, 0, -42.01831)
 
-[node name="eduparty_puertaDerv3" parent="." unique_id=1867650075 instance=ExtResource("39_vl4aj")]
+[node name="eduparty_puertaDerv3_NOSHADER" parent="." unique_id=1867650075 instance=ExtResource("39_vl4aj")]
 transform = Transform3D(-4.1569533e-07, 0, -9.51, 0, 9.51, 0, 9.51, 0, -4.1569533e-07, -37.700615, 15.942081, 13.654641)
 
-[node name="eduparty_puertaIzqv3" parent="." unique_id=1035189988 instance=ExtResource("40_datb4")]
+[node name="eduparty_puertaIzqv3_NOSHADER" parent="." unique_id=1035189988 instance=ExtResource("40_datb4")]
 transform = Transform3D(-4.1569533e-07, 0, -9.51, 0, 9.51, 0, 9.51, 0, -4.1569533e-07, -8.510508, 15.942081, 13.654643)

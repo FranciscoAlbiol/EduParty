@@ -4,52 +4,15 @@
 [ext_resource type="Script" uid="uid://bhoeeuvrl17lm" path="res://Assets/Scripts/set_player_customization.gd" id="2_h71iv"]
 [ext_resource type="Script" uid="uid://r60vtvye0qhj" path="res://Assets/Scripts/Pantalla Customizacion/gorro_jugador.gd" id="2_k2qbq"]
 [ext_resource type="Script" uid="uid://b8en55t8a5hrh" path="res://Assets/Data/Data Gorros/gorro_data.gd" id="3_kdntk"]
+[ext_resource type="Material" uid="uid://xqov8i71wrmb" path="res://Assets/Shaders/new_shader_material.tres" id="4_2jdlc"]
 [ext_resource type="Resource" uid="uid://bpdtewmrpdjgq" path="res://Assets/Data/Data Gorros/gorro_cono.tres" id="4_5jvui"]
+[ext_resource type="Shader" uid="uid://6q5tkwfriutl" path="res://Assets/Shaders/outline_learling.gdshader" id="4_qji0r"]
 [ext_resource type="PackedScene" uid="uid://bfuj6fkfa7isc" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_aureola.glb" id="5_5jvui"]
-
-[sub_resource type="Shader" id="Shader_h71iv"]
-code = "shader_type spatial;
-render_mode unshaded, cull_front;
-
-uniform float width = 0.03;
-uniform vec3 color : source_color;
-
-void vertex() {
-	VERTEX += NORMAL * (width - 0.0005);
-}
-
-void fragment() {
-	ALBEDO = color;
-}
-"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tpv1b"]
-render_priority = 0
-shader = SubResource("Shader_h71iv")
-shader_parameter/width = 0.001
-shader_parameter/color = Color(0.14, 0.1288, 0.1288, 1)
-
-[sub_resource type="Shader" id="Shader_waioq"]
-code = "shader_type spatial;
-uniform vec3 color : source_color = vec3(1);
-
-void fragment() {
-	ALBEDO = color;
-}
-
-void light() {
-	float facing = dot(NORMAL, LIGHT);
-	float lit = step(0.0, facing);
-	float edge = 1.0 - dot(NORMAL, VIEW);
-	float rim = step(0.6, edge) * lit;
-	vec3 lamp = LIGHT_COLOR * ATTENUATION;
-	DIFFUSE_LIGHT += lamp / PI * lit + rim;
-}"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_khnlp"]
 render_priority = 0
-next_pass = SubResource("ShaderMaterial_tpv1b")
-shader = SubResource("Shader_waioq")
+next_pass = ExtResource("4_2jdlc")
+shader = ExtResource("4_qji0r")
 shader_parameter/color = Color(1, 1, 1, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_76048"]

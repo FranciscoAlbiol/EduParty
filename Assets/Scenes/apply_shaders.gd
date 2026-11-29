@@ -1,11 +1,11 @@
 extends Node3D
 
-const SHADER = preload("res://Assets/Shaders/toon_shader.gdshader")
+const SHADER = preload("res://Assets/Shaders/toon_shader_class.gdshader")
 const OUTLINE_SHADER = preload("res://Assets/Shaders/outline.gdshader")
 
 func _ready() -> void:
 	for child in get_children():
-		if not "eduparty_casilla_" in child.name:
+		if not "eduparty_casilla_" in child.name and not "NOSHADER" in child.name:
 			for grandson in child.get_children():
 				if grandson is MeshInstance3D and grandson.mesh:
 					_bake_smooth_normals_to_color(grandson)
