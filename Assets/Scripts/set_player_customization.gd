@@ -10,12 +10,12 @@ func _ready() -> void:
 
 func set_players_colors() -> void:
 	if player > 0:
-		print("cambiando color")
 		var model := get_child(0)
 		var base_mat = model.get_active_material(0)
 		if base_mat is ShaderMaterial:
 			var mat := base_mat.duplicate() as ShaderMaterial
 			mat.set_shader_parameter("color", DataManager.get_player_color(player))
+			print("color: ", mat.get_shader_parameter("color"))
 			model.set_surface_override_material(0, mat)
 			
 			if colored_outline:
