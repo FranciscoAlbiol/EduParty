@@ -24,9 +24,27 @@ func _ready() -> void:
 	for player in player_models:
 		var current_pos = dict_positions[DataManager.get_player_win_position(index)]
 		player.position = current_pos
+		
+		set_face(player.get_child(2), DataManager.get_player_win_position(index))
+		
 		index += 1
+	
 
 func back_to_game() :
 	get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_PERSPECTIVE
 	self.queue_free()
+
+func set_face(learling : SeleccionadorCaras , pos : int):
+	match pos:
+			0:
+				learling.set_cara("cara_superFeliz")
+			1:
+				learling.set_cara("cara_feliz")
+			2:
+				learling.set_cara("cara_neutral")
+			3:
+				learling.set_cara("cara_triste")
+			_:
+				learling.set_cara("cara_neutral")
+	
 	
