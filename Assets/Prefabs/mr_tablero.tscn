@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cdwfwgroqgcft"]
+
+[ext_resource type="PackedScene" uid="uid://b15yu20xveusr" path="res://Assets/Art/3D Models/mr_tablero.glb" id="1_dnjwk"]
+
+[node name="mr_tablero" unique_id=1047363787 instance=ExtResource("1_dnjwk")]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(407973272) index="0" unique_id=1521108674]
+bones/0/position = Vector3(-1.4210855e-14, -0.78829926, -0.5484602)
+bones/0/rotation = Quaternion(0.75050557, -4.989386e-08, -5.66616e-08, 0.6608643)
+bones/2/position = Vector3(-1.8156032e-07, 2.2747917, -0.27860248)
+bones/2/rotation = Quaternion(-0.0011921431, -2.86432e-14, 7.769003e-10, 0.9999993)
+bones/3/position = Vector3(-4.1739037e-07, -2.42561, -2.764249)
+bones/3/rotation = Quaternion(-0.014605274, -2.5031719e-07, 5.8616774e-09, 0.99989337)
+bones/4/rotation = Quaternion(0.5218702, -0.46194887, 0.57998085, -0.4217546)
+bones/7/rotation = Quaternion(0.09580983, -2.6596645e-05, 0.005235173, 0.99538594)
+bones/8/rotation = Quaternion(0.2133066, 9.056695e-09, 0.012232659, 0.97690874)
+bones/9/rotation = Quaternion(0.3937828, -4.0539607e-09, 0.02258257, 0.9189261)
+bones/10/rotation = Quaternion(0.06940627, 9.189942e-10, 0.0039802957, 0.9975805)
+bones/11/rotation = Quaternion(-0.08148995, 1.0658465e-09, -0.0046732714, 0.9966632)
+bones/12/rotation = Quaternion(-0.52259636, -0.4627679, 0.57932836, 0.42085356)
+bones/13/rotation = Quaternion(0.0009982144, -0.0009987018, -0.72681254, 0.6868344)
+bones/14/rotation = Quaternion(0.0009986919, 0.0009991466, 0.72681254, 0.6868344)
+bones/15/rotation = Quaternion(0.0038769774, 0.031323984, -0.7077824, 0.7057251)
+bones/16/rotation = Quaternion(0.0038774281, -0.03132353, 0.70778245, 0.7057251)

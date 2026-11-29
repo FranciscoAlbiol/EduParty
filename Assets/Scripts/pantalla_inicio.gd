@@ -37,3 +37,15 @@ func _ready():
 	fade_texto.tween_property(texto, "modulate:a", 1.0, 1.0)\
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_IN_OUT)
+		
+		
+func _input(event):
+	if event is InputEventKey and event.pressed and not event.echo:
+		cambiar_escena()
+
+	elif event is InputEventMouseButton and event.pressed:
+		cambiar_escena()
+
+
+func cambiar_escena():
+	get_tree().change_scene_to_file("res://Assets/Scenes/EscenarioCinematica.tscn")
