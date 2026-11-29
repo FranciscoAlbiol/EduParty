@@ -34,6 +34,6 @@ vertical_alignment = 1
 one_shot = true
 
 [node name="Cronómetro" type="Sprite2D" parent="." unique_id=1781458069]
-position = Vector2(636, 343)
+position = Vector2(638, 343)
 scale = Vector2(0.18062016, 0.18062016)
 texture = ExtResource("4_hmjh6")

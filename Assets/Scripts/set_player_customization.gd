@@ -10,6 +10,7 @@ func _ready() -> void:
 
 func set_players_colors() -> void:
 	if player > 0:
+		print("cambiando color")
 		var model := get_child(0)
 		var base_mat = model.get_active_material(0)
 		if base_mat is ShaderMaterial:
