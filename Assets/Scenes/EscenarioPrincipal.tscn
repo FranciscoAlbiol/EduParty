@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://danvn6diqe8i" path="res://Assets/Art/Images/Poster2.png" id="19_vl4aj"]
 [ext_resource type="PackedScene" uid="uid://bacc1172s0au7" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_jupiter.glb" id="20_5dpgj"]
 [ext_resource type="Texture2D" uid="uid://d2jgm7frxrujv" path="res://Assets/Art/Images/DecoraciónPizarra.png" id="20_vl4aj"]
+[ext_resource type="Texture2D" uid="uid://djjewh2utj5u3" path="res://Assets/Art/Images/cieloatardecer.png" id="21_a3v87"]
 [ext_resource type="PackedScene" uid="uid://dr45v3fwok68n" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_saturn.glb" id="21_mb8gh"]
 [ext_resource type="PackedScene" uid="uid://cvt8pua6toaru" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_earth.glb" id="22_pq53r"]
 [ext_resource type="PackedScene" uid="uid://cqdnwlv6dp6kw" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_venus.glb" id="23_314q1"]
@@ -470,6 +471,10 @@ texture = ExtResource("19_vl4aj")
 [node name="Sprite3D3" type="Sprite3D" parent="." unique_id=1058537773]
 transform = Transform3D(-4.5900112e-08, 3.1067998e-10, -1.05, -0.0071078506, 1.0499759, 6.213882e-10, 1.0499759, 0.0071078506, -4.5896957e-08, 41.52377, 23.596222, -42.224434)
 texture = ExtResource("20_vl4aj")
+
+[node name="Sprite3D4" type="Sprite3D" parent="." unique_id=1391179585]
+transform = Transform3D(5.999416, 0.05864116, 0, -0.083758704, 4.1988697, -0.07781808, -0.0015521575, 0.0778105, 4.1992793, -29.366852, 46.033463, -106.712776)
+texture = ExtResource("21_a3v87")
 
 [node name="eduparty_bamboo6" parent="." unique_id=797086743 instance=ExtResource("3_s3y4x")]
 transform = Transform3D(2.7265558, 0, -0.9878733, 0, 2.9, 0, 0.9878733, 0, 2.7265558, -78.45428, -0.30774117, 7.2469997)
