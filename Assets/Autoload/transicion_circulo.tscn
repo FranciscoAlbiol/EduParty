@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bgx01xps65spv"]
+
+[node name="TransicionCirculo" type="CanvasLayer" unique_id=876135005]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=746288650]

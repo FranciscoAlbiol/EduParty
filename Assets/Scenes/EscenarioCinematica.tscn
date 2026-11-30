@@ -1156,21 +1156,25 @@ texture = ExtResource("39_2f65w")
 [node name="Learling_NOSHADER" parent="." unique_id=1293945333 instance=ExtResource("40_kl8ec")]
 transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -18.599651, 16.360325, 18.414682)
 player = 1
+parent = true
 
-[node name="Pawn_002" parent="Learling_NOSHADER" index="0" unique_id=602905021]
+[node name="Pawn_002" parent="Learling_NOSHADER" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_6b4r4")
 
 [node name="Learling2_NOSHADER" parent="." unique_id=1268214213 instance=ExtResource("40_kl8ec")]
 transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -20.03627, 16.360325, 19.30055)
 player = 2
+parent = true
 
 [node name="Learling3_NOSHADER" parent="." unique_id=603695178 instance=ExtResource("40_kl8ec")]
 transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -21.74953, 16.360325, 17.909534)
 player = 3
+parent = true
 
 [node name="Learling4_NOSHADER" parent="." unique_id=585988467 instance=ExtResource("40_kl8ec")]
 transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -17.435677, 16.360325, 17.909534)
 player = 4
+parent = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1124883640]
 root_node = NodePath("../WorldEnvironment")
@@ -1201,3 +1205,8 @@ text = "Ha llegado la hora...
 ¿Habéis estado atentos?"
 
 [editable path="Learling_NOSHADER"]
+[editable path="Learling_NOSHADER/Poses/Pose_NeutralNOArms"]
+[editable path="Learling_NOSHADER/Poses/Pose_SuperMegaHappy"]
+[editable path="Learling_NOSHADER/Poses/Pose_MuyFeliz"]
+[editable path="Learling_NOSHADER/Poses/Pose_Neutra"]
+[editable path="Learling_NOSHADER/Poses/Pose_Triste"]
