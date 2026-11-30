@@ -41,16 +41,16 @@ var p2_locked = false
 # Player 3 (Row 1, Col 0)
 var p3_color : ColorButton
 var p3_index_x : int = 2
-var p3_index_y : int = 1
+var p3_index_y : int = 0
 
-var p3_locked = true #deberia ser false pero de momento es true porque solo tengo 2 mandos
+var p3_locked = false #deberia ser false pero de momento es true porque solo tengo 2 mandos
 
 # Player 4 (Row 1, Col 1)
 var p4_color : ColorButton
 var p4_index_x : int = 3
-var p4_index_y : int = 1
+var p4_index_y : int = 0
 
-var p4_locked = true #deberia ser false pero de momento es true porque solo tengo 2 mandos
+var p4_locked = false #deberia ser false pero de momento es true porque solo tengo 2 mandos
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -158,52 +158,69 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 		var old_y := grid_y
 		var old_btn := get_player_color_button(player_id)
 
-		var next_x := grid_x + step_x
-		var next_y := grid_y + step_y
+		var found_x := old_x
+		var found_y := old_y
+		var found_btn := old_btn
 
-		# Stay put if at grid edge
-		if next_x < 0 or next_x >= columns or next_y < 0 or next_y >= rows:
-			move_cooldowns[player_id] = MOVE_COOLDOWN
+		# Step in the requested direction, skipping over any consecutive taken colors
+		if step_x != 0:
+			var cx := old_x + step_x
+			while cx >= 0 and cx < columns:
+				var candidate := get_button_at(cx, old_y)
+				if candidate == null:
+					break
+				if candidate == old_btn or not is_color_taken(candidate, player_id):
+					found_x = cx
+					found_y = old_y
+					found_btn = candidate
+					break
+				cx += step_x
+		elif step_y != 0:
+			var cy := old_y + step_y
+			while cy >= 0 and cy < rows:
+				var candidate := get_button_at(old_x, cy)
+				if candidate == null:
+					break
+				if candidate == old_btn or not is_color_taken(candidate, player_id):
+					found_x = old_x
+					found_y = cy
+					found_btn = candidate
+					break
+				cy += step_y
+
+		move_cooldowns[player_id] = MOVE_COOLDOWN
+
+		# Stay put if no free color was found before the edge
+		if found_btn == null or found_btn == old_btn:
 			return
 
-		var candidate := get_button_at(next_x, next_y)
-		if candidate == null:
-			move_cooldowns[player_id] = MOVE_COOLDOWN
-			return
-
-		# Stay put if the immediate next color is taken
-		if candidate != old_btn and is_color_taken(candidate, player_id):
-			move_cooldowns[player_id] = MOVE_COOLDOWN
-			return
-
-		# Move one slot
+		# Move to the first available color past the taken ones
 		if old_btn != null:
 			set_hovered(old_btn, false)
 			set_color_taken(old_btn, false)
 
-		set_hovered(candidate, true)
-		set_color_taken(candidate, true)
+		set_hovered(found_btn, true)
+		set_color_taken(found_btn, true)
 
 		match player_id:
 			0:
-				p1_index_x = next_x
-				p1_index_y = next_y
-				p1_color = candidate
+				p1_index_x = found_x
+				p1_index_y = found_y
+				p1_color = found_btn
 			1:
-				p2_index_x = next_x
-				p2_index_y = next_y
-				p2_color = candidate
+				p2_index_x = found_x
+				p2_index_y = found_y
+				p2_color = found_btn
 			2:
-				p3_index_x = next_x
-				p3_index_y = next_y
-				p3_color = candidate
+				p3_index_x = found_x
+				p3_index_y = found_y
+				p3_color = found_btn
 			3:
-				p4_index_x = next_x
-				p4_index_y = next_y
-				p4_color = candidate
+				p4_index_x = found_x
+				p4_index_y = found_y
+				p4_color = found_btn
 
-		move_cooldowns[player_id] = MOVE_COOLDOWN
-		change_player_color(player_id, candidate.color)
+		change_player_color(player_id, found_btn.color)
 		return
 
 func set_hovered(btn: ColorButton, hovered: bool) -> void:

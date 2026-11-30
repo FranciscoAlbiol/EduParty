@@ -400,6 +400,7 @@ reflected_light_source = 1
 script = ExtResource("1_qjfec")
 players = [NodePath("Players/Learling/Pawn_002"), NodePath("Players/Learling2/Pawn_002"), NodePath("Players/Learling3/Pawn_002"), NodePath("Players/Learling4/Pawn_002")]
 color_buttons = [NodePath("CanvasLayer/UI/Botones color/ColorRect"), NodePath("CanvasLayer/UI/Botones color/ColorRect2"), NodePath("CanvasLayer/UI/Botones color/ColorRect3"), NodePath("CanvasLayer/UI/Botones color/ColorRect9"), NodePath("CanvasLayer/UI/Botones color/ColorRect11"), NodePath("CanvasLayer/UI/Botones color/ColorRect5"), NodePath("CanvasLayer/UI/Botones color/ColorRect4"), NodePath("CanvasLayer/UI/Botones color/ColorRect6"), NodePath("CanvasLayer/UI/Botones color/ColorRect12"), NodePath("CanvasLayer/UI/Botones color/ColorRect7"), NodePath("CanvasLayer/UI/Botones color/ColorRect8"), NodePath("CanvasLayer/UI/Botones color/ColorRect10")]
+rows = 1
 menu_gorros = [NodePath("CanvasLayer/MenuGorro_1/Image"), NodePath("CanvasLayer/MenuGorro_2/Image"), NodePath("CanvasLayer/MenuGorro_3/Image"), NodePath("CanvasLayer/MenuGorro_4/Image")]
 main_game_scene = "res://Assets/Scenes/Main_Game.tscn"
 
