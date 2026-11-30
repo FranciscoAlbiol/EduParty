@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var player_models : Array[Node3D]
+@export var player_models : Array[PlayerCustomization]
 
 #POSITIONS
 var first_place : Vector3 = Vector3(-0.478, 0.014, 0.19)
@@ -22,10 +22,16 @@ func _ready() -> void:
 	var index = 1
 	
 	for player in player_models:
-		var current_pos = dict_positions[DataManager.get_player_win_position(index)]
+		'''var current_pos = dict_positions[DataManager.get_player_win_position(index)]
 		player.position = current_pos
 		
 		set_face(player.get_child(2), DataManager.get_player_win_position(index))
+		'''
+		
+		player.player = DataManager.get_player_win_position(index) + 1
+		player.set_parameters_children()
+		print("Puesto ", index, " jugador ", player.player)
+		
 		
 		index += 1
 	
@@ -34,7 +40,7 @@ func back_to_game() :
 	get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_PERSPECTIVE
 	self.queue_free()
 
-func set_face(learling : SeleccionadorCaras , pos : int):
+'''func set_face(learling : SeleccionadorCaras , pos : int):
 	match pos:
 			0:
 				learling.set_cara("cara_superFeliz")
@@ -45,6 +51,6 @@ func set_face(learling : SeleccionadorCaras , pos : int):
 			3:
 				learling.set_cara("cara_triste")
 			_:
-				learling.set_cara("cara_neutral")
+				learling.set_cara("cara_neutral")'''
 	
 	
