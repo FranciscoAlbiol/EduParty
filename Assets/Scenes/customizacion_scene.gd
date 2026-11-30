@@ -14,6 +14,16 @@ extends Node3D
 @export_category("Escena a cargar")
 @export var main_game_scene : String
 
+const HOVER_OFFSET_Y : float = 150.0
+
+# Stick hysteresis, cooldown & diagonal filtering
+const AXIS_PRESS_THRESHOLD : float = 0.75
+const AXIS_RELEASE_THRESHOLD : float = 0.30
+const MOVE_COOLDOWN : float = 0.08
+
+var axis_latch : Array[int] = [0, 0, 0, 0]
+var move_cooldowns : Array[float] = [0.0, 0.0, 0.0, 0.0]
+
 # Player 1 (Row 0, Col 0)
 var p1_color : ColorButton
 var p1_index_x : int = 0
@@ -44,22 +54,29 @@ var p4_locked = true #deberia ser false pero de momento es true porque solo teng
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	p1_color = color_buttons[p1_index_x] #rojo
-	p2_color = color_buttons[p2_index_x] #naranja
-	p3_color = color_buttons[p3_index_x] #azul celeste
-	p4_color = color_buttons[p4_index_x] #rosa
+	p1_color = get_button_at(p1_index_x, p1_index_y)
+	p2_color = get_button_at(p2_index_x, p2_index_y)
+	p3_color = get_button_at(p3_index_x, p3_index_y)
+	p4_color = get_button_at(p4_index_x, p4_index_y)
+
+	# Mark initial starting colors as taken and put them in the "up" (hovered) state
+	for btn in [p1_color, p2_color, p3_color, p4_color]:
+		if btn != null:
+			set_color_taken(btn, true)
+			set_hovered(btn, true)
 	
 	print(players)
 
-	change_player_color(0, p1_color.color)
-	change_player_color(1, p2_color.color)
-	change_player_color(2, p3_color.color)
-	change_player_color(3, p4_color.color)
-	
+	if p1_color != null: change_player_color(0, p1_color.color)
+	if p2_color != null: change_player_color(1, p2_color.color)
+	if p3_color != null: change_player_color(2, p3_color.color)
+	if p4_color != null: change_player_color(3, p4_color.color)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	for i in range(move_cooldowns.size()):
+		if move_cooldowns[i] > 0.0:
+			move_cooldowns[i] = maxf(0.0, move_cooldowns[i] - delta)
 
 func _unhandled_input(event: InputEvent) -> void:
 	handle_player_input(0, "MANDO1", p1_index_x, p1_index_y)
@@ -68,25 +85,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	handle_player_input(3, "MANDO4", p4_index_x, p4_index_y)
 
 func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: int) -> void:
-	
 	if Input.is_action_just_pressed(prefix + "_Cancelar"):
 		match player_id: #cancelar eleccion
 			0:
-				if (p1_locked):
+				if p1_locked:
 					p1_locked = false
-					p1_color.offset_transform_position.y += 150
 			1:
-				if (p2_locked):
+				if p2_locked:
 					p2_locked = false
-					p2_color.offset_transform_position.y += 150
 			2:
-				if (p3_locked):
+				if p3_locked:
 					p3_locked = false
-					p3_color.offset_transform_position.y += 150
 			3:
-				if (p4_locked):
+				if p4_locked:
 					p4_locked = false
-					p4_color.offset_transform_position.y += 150
 		
 		menu_gorros[player_id].hide_show(false)
 	
@@ -101,73 +113,134 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 			if p4_locked: return
 	
 	if Input.is_action_just_pressed(prefix + "_Confirmar"):
-		match player_id: #cancelar eleccion
+		match player_id: #confirmar eleccion
 			0:
 				p1_locked = true
-				p1_color.offset_transform_position.y -= 150
 				print("Color del jugador ", player_id + 1, ": ", p1_color.color)
 			1:
 				p2_locked = true
-				p2_color.offset_transform_position.y -= 150
 				print("Color del jugador ", player_id + 1, ": ", p2_color.color)
 			2:
 				p3_locked = true
-				p3_color.offset_transform_position.y -= 150
 				print("Color del jugador ", player_id + 1, ": ", p3_color.color)
 			3:
 				p4_locked = true
-				p4_color.offset_transform_position.y -= 150
 				print("Color del jugador ", player_id + 1, ": ", p4_color.color)
 		
 		menu_gorros[player_id].hide_show(true)
-		
 		return
 	
-	var moved = false
-	
-	if Input.is_action_just_pressed(prefix + "_Derecha"):
-		grid_x += 1
-		moved = true
-	elif Input.is_action_just_pressed(prefix + "_Izquierda"):
-		grid_x -= 1
-		moved = true
-	'''elif Input.is_action_just_pressed(prefix + "_Arriba"):
-		grid_y -= 1
-		moved = true
-	elif Input.is_action_just_pressed(prefix + "_Abajo"):
-		grid_y += 1
-		moved = true'''
+	var axis_x := Input.get_axis(prefix + "_Izquierda", prefix + "_Derecha")
+	var axis_y := Input.get_axis(prefix + "_Arriba", prefix + "_Abajo")
+
+	# Reset horizontal latch once stick returns near center
+	if absf(axis_x) < AXIS_RELEASE_THRESHOLD:
+		axis_latch[player_id] = 0
+
+	var step_x := 0
+	var step_y := 0
+	var moved := false
+
+	# Only trigger horizontal step when stick is pushed mainly horizontally
+	# (prevents diagonal down-left / down-right pulls from skipping)
+	if move_cooldowns[player_id] <= 0.0 and axis_latch[player_id] == 0 and absf(axis_x) > absf(axis_y):
+		if axis_x >= AXIS_PRESS_THRESHOLD:
+			step_x = 1
+			axis_latch[player_id] = 1
+			moved = true
+		elif axis_x <= -AXIS_PRESS_THRESHOLD:
+			step_x = -1
+			axis_latch[player_id] = -1
+			moved = true
 
 	if moved:
-		grid_x = clamp(grid_x, 0, columns - 1)
-		grid_y = clamp(grid_y, 0, rows - 1)
+		var old_x := grid_x
+		var old_y := grid_y
+		var old_btn := get_player_color_button(player_id)
 
-		# Save back to your specific variables
+		var next_x := grid_x + step_x
+		var next_y := grid_y + step_y
+
+		# Stay put if at grid edge
+		if next_x < 0 or next_x >= columns or next_y < 0 or next_y >= rows:
+			move_cooldowns[player_id] = MOVE_COOLDOWN
+			return
+
+		var candidate := get_button_at(next_x, next_y)
+		if candidate == null:
+			move_cooldowns[player_id] = MOVE_COOLDOWN
+			return
+
+		# Stay put if the immediate next color is taken
+		if candidate != old_btn and is_color_taken(candidate, player_id):
+			move_cooldowns[player_id] = MOVE_COOLDOWN
+			return
+
+		# Move one slot
+		if old_btn != null:
+			set_hovered(old_btn, false)
+			set_color_taken(old_btn, false)
+
+		set_hovered(candidate, true)
+		set_color_taken(candidate, true)
+
 		match player_id:
 			0:
-				p1_index_x = grid_x
-				p1_index_y = grid_y
-				p1_color = color_buttons[p1_index_x]
+				p1_index_x = next_x
+				p1_index_y = next_y
+				p1_color = candidate
 			1:
-				p2_index_x = grid_x
-				p2_index_y = grid_y
-				p2_color = color_buttons[p2_index_x]
+				p2_index_x = next_x
+				p2_index_y = next_y
+				p2_color = candidate
 			2:
-				p3_index_x = grid_x
-				p3_index_y = grid_y
-				p3_color = color_buttons[p3_index_x]
+				p3_index_x = next_x
+				p3_index_y = next_y
+				p3_color = candidate
 			3:
-				p4_index_x = grid_x
-				p4_index_y = grid_y
-				p4_color = color_buttons[p4_index_x]
+				p4_index_x = next_x
+				p4_index_y = next_y
+				p4_color = candidate
 
-		var index = grid_y * columns + grid_x
-		if index >= 0 and index < color_buttons.size():
-			var selected_color = color_buttons[index]
-			change_player_color(player_id, selected_color.color)
-		
+		move_cooldowns[player_id] = MOVE_COOLDOWN
+		change_player_color(player_id, candidate.color)
 		return
-		
+
+func set_hovered(btn: ColorButton, hovered: bool) -> void:
+	if btn == null:
+		return
+	# Avoid applying the offset twice if already in that state
+	if btn.get_meta("is_hovered", false) == hovered:
+		return
+	btn.set_meta("is_hovered", hovered)
+	if hovered:
+		btn.offset_transform_position.y -= HOVER_OFFSET_Y
+	else:
+		btn.offset_transform_position.y += HOVER_OFFSET_Y
+
+func get_button_at(x: int, y: int) -> ColorButton:
+	var idx := y * columns + x
+	if idx < 0 or idx >= color_buttons.size():
+		return null
+	return color_buttons[idx]
+
+func get_player_color_button(player_id: int) -> ColorButton:
+	match player_id:
+		0: return p1_color
+		1: return p2_color
+		2: return p3_color
+		3: return p4_color
+	return null
+
+func is_color_taken(btn: ColorButton, _for_player_id: int) -> bool:
+	if btn == null:
+		return true
+	return bool(btn.taken)
+
+func set_color_taken(btn: ColorButton, value: bool) -> void:
+	if btn == null:
+		return
+	btn.taken = value
 
 func start_game() :
 	print("Empieza el juego !!")
@@ -180,12 +253,12 @@ func change_player_color(player : int, color : Color) :
 	if current_player == null:
 		return
 
-	var base_mat := current_player.get_active_material(0) as StandardMaterial3D
+	var base_mat := current_player.get_active_material(0) as ShaderMaterial
 	if base_mat == null:
-		push_warning("No StandardMaterial3D on surface 0 for player %d (%s)" % [player + 1, current_player.name])
+		push_warning("No ShaderMaterial on surface 0 for player %d (%s)" % [player + 1, current_player.name])
 		return
 
-	var mat := base_mat.duplicate() as StandardMaterial3D
-	print("P", player + 1, " mat id: ", mat.get_instance_id(), " color: ", mat.albedo_color)
-	mat.albedo_color = color
+	var mat := base_mat.duplicate() as ShaderMaterial
+	#print("P", player + 1, " mat id: ", mat.get_instance_id(), " color: ", mat.albedo_color)
+	mat.set_shader_parameter("color", color)
 	current_player.set_surface_override_material(0, mat)
