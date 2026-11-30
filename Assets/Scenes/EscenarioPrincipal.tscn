@@ -461,7 +461,7 @@ transform = Transform3D(-0.14952633, 0, 0.23079622, 0, 0.275, 0, -0.23079622, 0,
 [node name="eduparty_crayon6" parent="aula_tablero" unique_id=1944363575 instance=ExtResource("30_datb4")]
 transform = Transform3D(-0.19535518, 0, -0.22767593, 0, 0.29999995, 0, 0.22767593, 0, -0.19535518, -59.39293, 13.869938, -19.157389)
 
-[node name="eduparty_techoaula" parent="." unique_id=1846724569 instance=ExtResource("17_yqrhb")]
+[node name="eduparty_techoaula_NOSHADER" parent="." unique_id=1846724569 instance=ExtResource("17_yqrhb")]
 transform = Transform3D(-4.152582e-07, 0, -9.5, 0, 9.5, 0, 9.5, 0, -4.152582e-07, -22.905586, -30.536102, -42.01831)
 
 [node name="Sprite3D2" type="Sprite3D" parent="." unique_id=483630924]
