@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://danvn6diqe8i" path="res://Assets/Art/Images/Poster2.png" id="19_vl4aj"]
 [ext_resource type="PackedScene" uid="uid://bacc1172s0au7" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_jupiter.glb" id="20_5dpgj"]
 [ext_resource type="Texture2D" uid="uid://d2jgm7frxrujv" path="res://Assets/Art/Images/DecoraciónPizarra.png" id="20_vl4aj"]
+[ext_resource type="Texture2D" uid="uid://djjewh2utj5u3" path="res://Assets/Art/Images/cieloatardecer.png" id="21_a3v87"]
 [ext_resource type="PackedScene" uid="uid://dr45v3fwok68n" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_saturn.glb" id="21_mb8gh"]
 [ext_resource type="PackedScene" uid="uid://cvt8pua6toaru" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_earth.glb" id="22_pq53r"]
 [ext_resource type="PackedScene" uid="uid://cqdnwlv6dp6kw" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_venus.glb" id="23_314q1"]
@@ -50,6 +51,7 @@ ambient_light_color = Color(0.45, 0.48916668, 0.5, 1)
 script = ExtResource("1_314q1")
 
 [node name="aula_tablero" type="Node3D" parent="." unique_id=1650468638]
+script = ExtResource("1_314q1")
 
 [node name="eduparty_mesa_v2" parent="aula_tablero" unique_id=1133606606 instance=ExtResource("1_xfeyh")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.855324, 0, -0.2998333)
@@ -460,7 +462,7 @@ transform = Transform3D(-0.14952633, 0, 0.23079622, 0, 0.275, 0, -0.23079622, 0,
 [node name="eduparty_crayon6" parent="aula_tablero" unique_id=1944363575 instance=ExtResource("30_datb4")]
 transform = Transform3D(-0.19535518, 0, -0.22767593, 0, 0.29999995, 0, 0.22767593, 0, -0.19535518, -59.39293, 13.869938, -19.157389)
 
-[node name="eduparty_techoaula" parent="." unique_id=1846724569 instance=ExtResource("17_yqrhb")]
+[node name="eduparty_techoaula_NOSHADER" parent="." unique_id=1846724569 instance=ExtResource("17_yqrhb")]
 transform = Transform3D(-4.152582e-07, 0, -9.5, 0, 9.5, 0, 9.5, 0, -4.152582e-07, -22.905586, -30.536102, -42.01831)
 
 [node name="Sprite3D2" type="Sprite3D" parent="." unique_id=483630924]
@@ -470,6 +472,10 @@ texture = ExtResource("19_vl4aj")
 [node name="Sprite3D3" type="Sprite3D" parent="." unique_id=1058537773]
 transform = Transform3D(-4.5900112e-08, 3.1067998e-10, -1.05, -0.0071078506, 1.0499759, 6.213882e-10, 1.0499759, 0.0071078506, -4.5896957e-08, 41.52377, 23.596222, -42.224434)
 texture = ExtResource("20_vl4aj")
+
+[node name="Sprite3D4" type="Sprite3D" parent="." unique_id=1391179585]
+transform = Transform3D(5.999416, 0.05864116, 0, -0.083758704, 4.1988697, -0.07781808, -0.0015521575, 0.0778105, 4.1992793, -29.366852, 46.033463, -106.712776)
+texture = ExtResource("21_a3v87")
 
 [node name="eduparty_bamboo6" parent="." unique_id=797086743 instance=ExtResource("3_s3y4x")]
 transform = Transform3D(2.7265558, 0, -0.9878733, 0, 2.9, 0, 0.9878733, 0, 2.7265558, -78.45428, -0.30774117, 7.2469997)
@@ -621,13 +627,13 @@ camera_attributes = SubResource("CameraAttributesPractical_314q1")
 [node name="eduparty_sun" parent="." unique_id=1340445917 instance=ExtResource("37_8nnym")]
 transform = Transform3D(5, 0, 0, 0, -2.1855695e-07, 5, 0, -5, -2.1855695e-07, 11.800757, 31.52996, -78.11792)
 
-[node name="eduparty_aulaFinalv2" parent="." unique_id=2007277211 instance=ExtResource("38_qmkq5")]
+[node name="eduparty_aulaFinalv2_NOSHADER" parent="." unique_id=2007277211 instance=ExtResource("38_qmkq5")]
 transform = Transform3D(-4.152582e-07, 0, -9.5, 0, 9.5, 0, 9.5, 0, -4.152582e-07, -22.905586, 0, -42.01831)
 
-[node name="eduparty_puertaDerv3" parent="." unique_id=1867650075 instance=ExtResource("39_vl4aj")]
+[node name="eduparty_puertaDerv3_NOSHADER" parent="." unique_id=1867650075 instance=ExtResource("39_vl4aj")]
 transform = Transform3D(-4.1569533e-07, 0, -9.51, 0, 9.51, 0, 9.51, 0, -4.1569533e-07, -37.700615, 15.942081, 13.654641)
 
-[node name="eduparty_puertaIzqv3" parent="." unique_id=1035189988 instance=ExtResource("40_datb4")]
+[node name="eduparty_puertaIzqv3_NOSHADER" parent="." unique_id=1035189988 instance=ExtResource("40_datb4")]
 transform = Transform3D(-4.1569533e-07, 0, -9.51, 0, 9.51, 0, 9.51, 0, -4.1569533e-07, -8.510508, 15.942081, 13.654643)
 
 [node name="mr_tablero" parent="." unique_id=999396247 instance=ExtResource("39_a3v87")]

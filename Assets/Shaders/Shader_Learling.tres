@@ -1,0 +1,38 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b0n10v7od1of6"]
+
+[sub_resource type="Shader" id="Shader_2y2kt"]
+code = "	shader_type spatial;
+
+	uniform vec3 color : source_color = vec3(1.0);
+	uniform sampler2D albedo_texture : source_color;
+
+	uniform bool use_texture = false;
+	uniform vec3 uv_scale = vec3(1.0);
+	uniform vec3 uv_offset = vec3(0.0);
+
+	void fragment() {
+		vec2 scaled_uv = UV * uv_scale.xy + uv_offset.xy;
+		vec3 base_color = color;
+		if (use_texture) {
+			base_color *= texture(albedo_texture, scaled_uv).rgb;
+		}
+		ALBEDO = base_color;
+	}
+
+	
+	void light() {
+		float facing = dot(NORMAL, LIGHT);
+		float lit = step(0.0, facing);
+		float edge = 1.0 - dot(NORMAL, VIEW);
+		float rim = step(0.6, edge) * lit;
+		vec3 lamp = LIGHT_COLOR * ATTENUATION;
+		DIFFUSE_LIGHT += (lamp / PI) * (lit + rim);
+	}"
+
+[resource]
+render_priority = 0
+shader = SubResource("Shader_2y2kt")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/use_texture = false
+shader_parameter/uv_scale = Vector3(1, 1, 1)
+shader_parameter/uv_offset = Vector3(0, 0, 0)

@@ -1,0 +1,6 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://ddcgt2p0yamgf"]
+
+[ext_resource type="Texture2D" uid="uid://d2h01a71jsnop" path="res://Assets/Art/UI/Transiciones/EstrellitasTransiciones.png" id="1_thxix"]
+
+[resource]
+atlas = ExtResource("1_thxix")

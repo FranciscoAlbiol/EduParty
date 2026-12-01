@@ -1,24 +1,54 @@
 extends Node3D
+class_name PlayerCustomization
+
 
 @export var player : int
+@export var colored_outline : bool = false
+@export var parent : bool = false
+
+@export var set_color : bool = true
+@export var set_hat : bool = true
 
 
 func _ready() -> void:
-	set_players_colors()
-	set_players_hat()
+	if set_color: set_players_colors()
+	if set_hat : set_players_hat()
+	if parent : set_parameters_children()
+	
+func set_parameters_children() :
+	for child in get_children():
+		if "Poses" in child.name:
+			for grandchild in child.get_children():
+				print(grandchild.name, player)
+				if grandchild is PlayerCustomization:
+					grandchild.player = player
+					grandchild.colored_outline = colored_outline
+					grandchild.set_players_colors()
 
 func set_players_colors() -> void:
-	if player > 0:
-		var model := get_child(0)
-		var base_mat = model.get_active_material(0)
-		if base_mat is ShaderMaterial:
-			var mat := base_mat.duplicate() as ShaderMaterial
-			mat.set_shader_parameter("color", DataManager.get_player_color(player))
-			model.set_surface_override_material(0, mat)
-			
-			base_mat.next_pass.set_shader_parameter("color", DataManager.get_player_color(player).darkened(0.5))
-			print("Outine color: ", base_mat.next_pass.get_shader_parameter("color"))
-			model.set_surface_override_material(0, mat)
+	if player <= 0:
+		return
+	
+	print("Colores de jugado ", player)
+	var player_color: Color = DataManager.get_player_color(player)
+	var outline_color: Color = player_color.darkened(0.5) if colored_outline else Color(0.217, 0.1, 0.118, 1.0)
+
+	for child in get_children():
+		if child is MeshInstance3D and child.mesh != null:
+			var surface_count: int = child.mesh.get_surface_count()
+
+			for i in range(surface_count):
+				var base_mat = child.get_active_material(i)
+				if base_mat is ShaderMaterial:
+					var mat = base_mat.duplicate() as ShaderMaterial
+					mat.set_shader_parameter("color", player_color)
+
+					if mat.next_pass is ShaderMaterial:
+						var outline_mat := mat.next_pass.duplicate() as ShaderMaterial
+						outline_mat.set_shader_parameter("color", outline_color)
+						mat.next_pass = outline_mat
+
+					child.set_surface_override_material(i, mat)
 
 func set_players_hat() :
 	if player > 0:

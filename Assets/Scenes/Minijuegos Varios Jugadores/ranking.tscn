@@ -290,30 +290,67 @@ player_models = [NodePath("Learling"), NodePath("Learling2"), NodePath("Learling
 [node name="Learling4" parent="." unique_id=1293945333 instance=ExtResource("2_wsqkw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46760708, -0.14242369, 0.19004273)
 player = 4
+colored_outline = true
+parent = true
 
 [node name="Pawn_002" parent="Learling4" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_3j5sm")
 
+[node name="Pose_NeutralNOArms" parent="Learling4/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="0" unique_id=1147478177]
+visible = false
+player = 4
+
+[node name="Pose_SuperMegaHappy" parent="Learling4/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="1" unique_id=456561066]
+player = 4
+colored_outline = true
+
+[node name="Pose_Triste" parent="Learling4/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="4" unique_id=1370307433]
+visible = true
+
 [node name="Learling3" parent="." unique_id=632549592 instance=ExtResource("2_wsqkw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14443982, -0.09877771, 0.19004273)
 player = 3
+colored_outline = true
+parent = true
 
 [node name="Pawn_002" parent="Learling3" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_s88gx")
 
+[node name="Pose_NeutralNOArms" parent="Learling3/Poses" parent_id_path=PackedInt32Array(632549592, 246131809) index="0" unique_id=1147478177]
+visible = false
+
+[node name="Pose_Neutra" parent="Learling3/Poses" parent_id_path=PackedInt32Array(632549592, 246131809) index="3" unique_id=1004145180]
+visible = true
+
 [node name="Learling2" parent="." unique_id=854576887 instance=ExtResource("2_wsqkw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16755682, -0.041348815, 0.19004273)
 player = 2
+colored_outline = true
+parent = true
 
 [node name="Pawn_002" parent="Learling2" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_xlerl")
 
+[node name="Pose_NeutralNOArms" parent="Learling2/Poses" parent_id_path=PackedInt32Array(854576887, 246131809) index="0" unique_id=1147478177]
+visible = false
+
+[node name="Pose_MuyFeliz" parent="Learling2/Poses" parent_id_path=PackedInt32Array(854576887, 246131809) index="2" unique_id=1674414383]
+visible = true
+
 [node name="Learling" parent="." unique_id=1720062946 instance=ExtResource("2_wsqkw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4777878, 0.013782918, 0.19004273)
 player = 1
+colored_outline = true
+parent = true
 
 [node name="Pawn_002" parent="Learling" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_e0dkl")
+
+[node name="Pose_NeutralNOArms" parent="Learling/Poses" parent_id_path=PackedInt32Array(1720062946, 246131809) index="0" unique_id=1147478177]
+visible = false
+
+[node name="Pose_SuperMegaHappy" parent="Learling/Poses" parent_id_path=PackedInt32Array(1720062946, 246131809) index="1" unique_id=456561066]
+visible = true
 
 [node name="LapizDecoracion" type="Sprite3D" parent="." unique_id=573058370]
 transform = Transform3D(0.06338541, 0.012051241, 0, -0.012051242, 0.06338543, -2.9802322e-08, -4.656613e-10, 0, 1.0000002, -0.597, -0.23285492, 0.48077536)
@@ -379,6 +416,26 @@ projection = 1
 [connection signal="pressed" from="CanvasLayer/BotonEmpezar" to="." method="back_to_game"]
 
 [editable path="Learling4"]
+[editable path="Learling4/Poses/Pose_NeutralNOArms"]
+[editable path="Learling4/Poses/Pose_SuperMegaHappy"]
+[editable path="Learling4/Poses/Pose_MuyFeliz"]
+[editable path="Learling4/Poses/Pose_Neutra"]
+[editable path="Learling4/Poses/Pose_Triste"]
 [editable path="Learling3"]
+[editable path="Learling3/Poses/Pose_NeutralNOArms"]
+[editable path="Learling3/Poses/Pose_SuperMegaHappy"]
+[editable path="Learling3/Poses/Pose_MuyFeliz"]
+[editable path="Learling3/Poses/Pose_Neutra"]
+[editable path="Learling3/Poses/Pose_Triste"]
 [editable path="Learling2"]
+[editable path="Learling2/Poses/Pose_NeutralNOArms"]
+[editable path="Learling2/Poses/Pose_SuperMegaHappy"]
+[editable path="Learling2/Poses/Pose_MuyFeliz"]
+[editable path="Learling2/Poses/Pose_Neutra"]
+[editable path="Learling2/Poses/Pose_Triste"]
 [editable path="Learling"]
+[editable path="Learling/Poses/Pose_NeutralNOArms"]
+[editable path="Learling/Poses/Pose_SuperMegaHappy"]
+[editable path="Learling/Poses/Pose_MuyFeliz"]
+[editable path="Learling/Poses/Pose_Neutra"]
+[editable path="Learling/Poses/Pose_Triste"]

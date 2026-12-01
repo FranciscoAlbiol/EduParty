@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://xqov8i71wrmb"]
+
+[sub_resource type="Shader" id="Shader_x4bej"]
+code = "shader_type spatial;
+render_mode unshaded, cull_front;
+
+uniform float width = 0.03;
+uniform vec3 color : source_color;
+
+void vertex() {
+	VERTEX += NORMAL * (width - 0.0005);
+}
+
+void fragment() {
+	ALBEDO = color;
+}
+"
+
+[resource]
+render_priority = 0
+shader = SubResource("Shader_x4bej")
+shader_parameter/width = 0.004
+shader_parameter/color = Color(0.14, 0.1288, 0.1288, 1)
