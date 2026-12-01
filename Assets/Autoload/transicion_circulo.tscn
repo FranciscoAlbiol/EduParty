@@ -100,6 +100,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Circum1" type="TextureRect" parent="Control" unique_id=1146056093]
 modulate = Color(18.892, 18.892, 18.892, 1)

@@ -27,6 +27,9 @@ var active_minigame
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	preload("res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_fracciones_4j.tscn")
+	preload("res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_planetas_4j.tscn")
+	
 	if players.size() <= 0:
 		print("Tonto culo no tenemos jugadores")
 		return
@@ -65,6 +68,7 @@ func start_new_turn() -> Node3D:
 
 
 func trigger_minigame():
+	TransicionCirculo.play_animation()
 	self.process_mode = Node.PROCESS_MODE_DISABLED
 	if not volver_a_controles_al_cargar:
 		minigame_index+=1

@@ -48,7 +48,7 @@ func move(add: int) -> void:
 	if board_controller.current_player_positions[active_player_index] >= total_points - 1:
 		print("Player reached the finish line!")
 		#return # Stop turn rotation / camera switches once the game is over
-
+	
 	TransicionSlide.play_animation()
 	await get_tree().create_timer(0.25).timeout
 	current_player = board_controller.start_new_turn()

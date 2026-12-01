@@ -37,6 +37,8 @@ func _ready() -> void:
 	
 
 func back_to_game() :
+	TransicionSlide.play_animation()
+	await get_tree().create_timer(0.7).timeout
 	get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_PERSPECTIVE
 	self.queue_free()
 

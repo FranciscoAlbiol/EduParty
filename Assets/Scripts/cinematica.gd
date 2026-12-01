@@ -5,16 +5,20 @@ extends AnimationPlayer
 @onready var frase = $CanvasLayer/Label
 @onready var fondo = $CanvasLayer/CajaDiálogoBocadillo
 
+var escena_a_cambiar = preload("res://Assets/Scenes/customizacion_scene.tscn")
+
 func _ready():
 	play("cinematica_aula")
 	iniciar_ciclo_tablero()
+	
 
 
 func iniciar_ciclo_tablero():
 	frase.hide()
 	fondo.hide()
-
-	while true:
+	
+	var leaving_scene = false
+	while not leaving_scene:
 		# Reproducir idle y esperar a que termine su ciclo
 		tablero.play("idle_float")
 		await esperar_fin_de_ciclo("idle_float", 13.0)
@@ -29,9 +33,20 @@ func iniciar_ciclo_tablero():
 		# Ocultar el diálogo
 		frase.hide()
 		fondo.hide()
+		
+		leaving_scene = true
+		
+	#cambiar de escena
+	await get_tree().create_timer(1.0).timeout
+	await TransicionCirculo.play_animation()
+	await get_tree().create_timer(2.0).timeout
+	get_tree().change_scene_to_packed(escena_a_cambiar)
 
 
 func esperar_fin_de_ciclo(nombre_anim: String, tiempo: float):
+	if get_tree() == null:
+		return
+	
 	await get_tree().create_timer(tiempo).timeout
 
 	var anim = tablero.get_animation(nombre_anim)
