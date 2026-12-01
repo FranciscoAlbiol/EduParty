@@ -109,4 +109,5 @@ func finalizar_minijuego() -> void:
 		return
 
 	minigame_finished = true
+	TransicionCirculo.play_animation()
 	all_players_finished_minigame.emit(modo_prueba)

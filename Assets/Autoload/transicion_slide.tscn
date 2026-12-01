@@ -1,0 +1,310 @@
+[gd_scene format=3 uid="uid://c32dsnfq00keu"]
+
+[ext_resource type="Script" uid="uid://bjfdap8iaicdx" path="res://Assets/Autoload/transicion_slide.gd" id="1_56ye0"]
+[ext_resource type="Texture2D" uid="uid://df4iaxc5cho0m" path="res://Assets/Art/UI personalizacion peones/FondoLibreta.png" id="1_pwbva"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_56ye0"]
+load_path = "res://.godot/imported/EstrellitasTransiciones.png-47f4dec8fb6f171820791e69ba28f6b0.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omjfk"]
+atlas = SubResource("CompressedTexture2D_56ye0")
+region = Rect2(37, 49, 168, 157)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_omjfk"]
+load_path = "res://.godot/imported/EstrellitasTransiciones.png-47f4dec8fb6f171820791e69ba28f6b0.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5t35"]
+atlas = SubResource("CompressedTexture2D_omjfk")
+region = Rect2(621, 511, 179, 187)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_drem0"]
+load_path = "res://.godot/imported/EstrellitasTransiciones.png-47f4dec8fb6f171820791e69ba28f6b0.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1rlt"]
+atlas = SubResource("CompressedTexture2D_drem0")
+region = Rect2(1225, 73, 122, 121)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o5t35"]
+load_path = "res://.godot/imported/EstrellitasTransiciones.png-47f4dec8fb6f171820791e69ba28f6b0.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drem0"]
+atlas = SubResource("CompressedTexture2D_o5t35")
+region = Rect2(1226, 768, 111, 126)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvrcg"]
+atlas = SubResource("CompressedTexture2D_o5t35")
+region = Rect2(76, 305, 86, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ep1dq"]
+atlas = SubResource("CompressedTexture2D_o5t35")
+region = Rect2(240, 281, 113, 140)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uvrcg"]
+load_path = "res://.godot/imported/EstrellitasTransiciones.png-47f4dec8fb6f171820791e69ba28f6b0.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sw5m8"]
+atlas = SubResource("CompressedTexture2D_uvrcg")
+region = Rect2(860.1658, 771, 86.83423, 109)
+
+[sub_resource type="Animation" id="Animation_o5t35"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Fondo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1285, -35)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Decoracion1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1170.6831, 40.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control/Decoracion2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-978.6831, 142.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Control/Decoracion3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1163.6831, 442.5)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Control/Decoracion4:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-791.6831, 357.5)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Control/Decoracion7:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-647, 560)]
+}
+
+[sub_resource type="Animation" id="Animation_drem0"]
+resource_name = "transicion_slide"
+length = 1.5333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Fondo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.36666673, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1285, -35), Vector2(1204, -35)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Decoracion1:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.20000005, 0.46666652),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-500, 40.5), Vector2(1200, 40.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control/Decoracion2:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.36666673, 0.66666657),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-978.6831, 142.5), Vector2(1400, 142.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Control/Decoracion3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.20000005, 0.36666662),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1163.6831, 442.5), Vector2(1300, 442.5)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Control/Decoracion4:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.36666673, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-791.6831, 357.5), Vector2(1538, 358)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Control/Decoracion7:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.6666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-647, 560), Vector2(1226, 560)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Control/Decoracion5:position")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.11, 0.7766665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-647, 100), Vector2(1226, 100)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b1rlt"]
+_data = {
+&"RESET": SubResource("Animation_o5t35"),
+&"transicion_slide": SubResource("Animation_drem0")
+}
+
+[node name="TransicionSlide" type="CanvasLayer" unique_id=2023184111]
+script = ExtResource("1_56ye0")
+
+[node name="Control" type="Control" parent="." unique_id=420093807]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fondo" type="TextureRect" parent="Control" unique_id=184876938]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -2437.0
+offset_top = -359.0
+offset_right = -1193.6853
+offset_bottom = 360.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("1_pwbva")
+expand_mode = 2
+
+[node name="Decoracion1" type="TextureRect" parent="Control" unique_id=489746967]
+layout_mode = 0
+offset_left = -1170.6831
+offset_top = 40.5
+offset_right = -1002.6831
+offset_bottom = 197.5
+scale = Vector2(0.6204533, 0.6204533)
+texture = SubResource("AtlasTexture_omjfk")
+
+[node name="Decoracion2" type="TextureRect" parent="Control" unique_id=1788012678]
+layout_mode = 0
+offset_left = -978.6831
+offset_top = 142.5
+offset_right = -799.6831
+offset_bottom = 329.5
+scale = Vector2(0.4604533, 0.4604533)
+texture = SubResource("AtlasTexture_o5t35")
+
+[node name="Decoracion3" type="TextureRect" parent="Control" unique_id=717549407]
+layout_mode = 0
+offset_left = -1163.6831
+offset_top = 442.5
+offset_right = -995.6831
+offset_bottom = 599.5
+scale = Vector2(1.1804533, 1.1804533)
+texture = SubResource("AtlasTexture_b1rlt")
+
+[node name="Decoracion5" type="TextureRect" parent="Control" unique_id=767876357]
+layout_mode = 0
+offset_left = -647.0
+offset_top = 100.0
+offset_right = -479.00024
+offset_bottom = 256.99997
+scale = Vector2(1.1804533, 1.1804533)
+texture = SubResource("AtlasTexture_drem0")
+
+[node name="Decoracion6" type="TextureRect" parent="Control" unique_id=1800951597]
+layout_mode = 0
+offset_left = -765.0
+offset_top = 20.0
+offset_right = -597.0
+offset_bottom = 177.0
+scale = Vector2(0.595332, 0.90045315)
+texture = SubResource("AtlasTexture_uvrcg")
+
+[node name="Decoracion7" type="TextureRect" parent="Control" unique_id=1271697647]
+layout_mode = 0
+offset_left = -647.0
+offset_top = 560.0
+offset_right = -479.0
+offset_bottom = 717.0
+scale = Vector2(1.1804533, 1.1804533)
+texture = SubResource("AtlasTexture_ep1dq")
+
+[node name="Decoracion4" type="TextureRect" parent="Control" unique_id=1163339469]
+layout_mode = 0
+offset_left = -791.6831
+offset_top = 357.5
+offset_right = -623.6831
+offset_bottom = 514.4997
+scale = Vector2(0.6204533, 0.6204533)
+texture = SubResource("AtlasTexture_sw5m8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=969326510]
+libraries/ = SubResource("AnimationLibrary_b1rlt")

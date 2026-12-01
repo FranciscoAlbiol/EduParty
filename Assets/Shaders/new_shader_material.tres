@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://xqov8i71wrmb"]
 
-[sub_resource type="Shader" id="Shader_h71iv"]
+[sub_resource type="Shader" id="Shader_x4bej"]
 code = "shader_type spatial;
 render_mode unshaded, cull_front;
 
@@ -18,6 +18,6 @@ void fragment() {
 
 [resource]
 render_priority = 0
-shader = SubResource("Shader_h71iv")
-shader_parameter/width = 0.001
+shader = SubResource("Shader_x4bej")
+shader_parameter/width = 0.004
 shader_parameter/color = Color(0.14, 0.1288, 0.1288, 1)
