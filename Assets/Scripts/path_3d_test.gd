@@ -49,7 +49,8 @@ func move(add: int) -> void:
 		print("Player reached the finish line!")
 		#return # Stop turn rotation / camera switches once the game is over
 
-	screen_transition()
+	TransicionSlide.play_animation()
+	await get_tree().create_timer(0.25).timeout
 	current_player = board_controller.start_new_turn()
 	
 func screen_transition():

@@ -388,7 +388,7 @@ transform = Transform3D(-0.38771227, 0, 0.9217607, 0, 1, 0, -0.9217607, 0, -0.38
 h_offset = 0.49
 
 [node name="Learling2" parent="Path3D/Player 4" unique_id=887220763 instance=ExtResource("5_c350y")]
-transform = Transform3D(-7.0000453, 0, -6.119634e-07, 0, 7, 0, 6.119634e-07, 0, -7.0000453, 0.38731712, 0, 0.11728537)
+transform = Transform3D(-7.0000467, 0, -5.9604645e-07, 0, 7, 0, 5.9604645e-07, 0, -7.0000467, 0.38731718, 0, 0.11728668)
 player = 4
 parent = true
 

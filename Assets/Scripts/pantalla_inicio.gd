@@ -3,7 +3,12 @@ extends CanvasLayer
 @onready var titulo: Sprite2D = $TituloJuego
 @onready var texto: Label = $TextoInicio
 
+var cinematica_escena
+
 func _ready():
+	cinematica_escena = preload("res://Assets/Scenes/EscenarioCinematica.tscn")
+	
+	
 	# Título
 	titulo.scale = Vector2(0.14, 0.14)
 	titulo.modulate.a = 0.0
@@ -48,4 +53,7 @@ func _input(event):
 
 
 func cambiar_escena():
-	get_tree().change_scene_to_file("res://Assets/Scenes/EscenarioCinematica.tscn")
+	await TransicionCirculo.play_animation()
+	await get_tree().create_timer(2.0).timeout
+	print("menu ", Engine.get_process_frames())
+	get_tree().change_scene_to_packed(cinematica_escena)
