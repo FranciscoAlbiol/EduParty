@@ -16,9 +16,13 @@
 [ext_resource type="Resource" uid="uid://cim26cbqwtvei" path="res://Assets/Data/Data Gorros/gorro_lazo.tres" id="12_2qhf8"]
 [ext_resource type="Resource" uid="uid://dlfmoa8ps5cpt" path="res://Assets/Data/Data Gorros/gorro_none.tres" id="13_yxpm1"]
 [ext_resource type="PackedScene" uid="uid://coav3hnj20ewj" path="res://Assets/Art/3D Models/Learlings/Learning_NeutralNOArms.glb" id="15_ta6pq"]
+[ext_resource type="PackedScene" uid="uid://drovyh3igmmba" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_lacito.glb" id="18_ta6pq"]
+[ext_resource type="PackedScene" uid="uid://beoyhcdajhfrd" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_gafitas.glb" id="19_wek8j"]
 [ext_resource type="PackedScene" uid="uid://8urwitxvalss" path="res://Assets/Art/3D Models/Learlings/Learning_SuperMegaHappy_MasGrande.glb" id="20_j6acl"]
+[ext_resource type="PackedScene" uid="uid://dnw6kr038gg1g" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_conotrafico.glb" id="21_07hp1"]
 [ext_resource type="Material" uid="uid://b0n10v7od1of6" path="res://Assets/Shaders/Shader_Learling.tres" id="21_ta6pq"]
 [ext_resource type="PackedScene" uid="uid://bchl5j27s54sm" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_diademaAlien.glb" id="22_51oi3"]
+[ext_resource type="PackedScene" uid="uid://bu1axomwk1pqs" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_brotePlanta.glb" id="22_pvr5r"]
 [ext_resource type="PackedScene" uid="uid://dbw116inpoh57" path="res://Assets/Art/3D Models/Learlings/Learning_HappyArmUp_MasGrande.glb" id="23_wek8j"]
 [ext_resource type="PackedScene" uid="uid://wdugdmhynk4h" path="res://Assets/Art/3D Models/Learlings/Learning_NeutralArms.glb" id="24_07hp1"]
 [ext_resource type="PackedScene" uid="uid://drnw3t5bm4qj" path="res://Assets/Art/3D Models/Learlings/Learning_Triste.glb" id="25_pvr5r"]
@@ -1346,6 +1350,7 @@ texture = SubResource("CompressedTexture2D_ta6pq")
 
 [node name="Pose_SuperMegaHappy" parent="Poses" index="1" unique_id=456561066 instance=ExtResource("20_j6acl")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
 script = ExtResource("2_h71iv")
 
 [node name="Cara3" type="Sprite3D" parent="Poses/Pose_SuperMegaHappy" index="0" unique_id=807794937]
@@ -1368,6 +1373,31 @@ mesh = SubResource("ArrayMesh_r523b")
 
 [node name="Pawn_005" parent="Poses/Pose_SuperMegaHappy" index="4" unique_id=772126581]
 mesh = SubResource("ArrayMesh_p6u2i")
+
+[node name="Gorros" type="Node3D" parent="Poses/Pose_SuperMegaHappy" index="5" unique_id=1176732672]
+
+[node name="eduparty_lacito" parent="Poses/Pose_SuperMegaHappy/Gorros" index="0" unique_id=1855419010 instance=ExtResource("18_ta6pq")]
+transform = Transform3D(0.00060551433, 0.010887744, 0.010300017, 0.0053386334, 0.0094756065, -0.0103301415, -0.014004727, 0.0040828707, -0.0034925372, 1.0501464e-09, 0.25229344, 0.02402455)
+
+[node name="eduparty_gafitas" parent="Poses/Pose_SuperMegaHappy/Gorros" index="1" unique_id=1347969588 instance=ExtResource("19_wek8j")]
+transform = Transform3D(0.00034983488, -0.0030174786, 0.019767962, -0.0022765787, 0.019636435, 0.00303769, -0.019866928, -0.0023033011, -8.630564e-10, 0.032714844, 0.21445334, -1.4300112e-09)
+visible = false
+
+[node name="eduparty_diademaAlien" parent="Poses/Pose_SuperMegaHappy/Gorros" index="2" unique_id=818189597 instance=ExtResource("22_51oi3")]
+transform = Transform3D(-2.1615962e-09, -3.2282274e-10, 0.049999997, -0.0073853238, 0.049451556, -6.938894e-18, -0.049451556, -0.0073853238, -2.185569e-09, -0.012756348, 0.19328308, 0.002197266)
+visible = false
+
+[node name="eduparty_conotrafico" parent="Poses/Pose_SuperMegaHappy/Gorros" index="3" unique_id=21402110 instance=ExtResource("21_07hp1")]
+transform = Transform3D(0.18219942, -0.077919506, 0.027054174, 0.07498032, 0.18379991, 0.024403902, -0.03437047, -0.012089229, 0.19665329, -0.022541046, 0.23454127, -0.0035233488)
+visible = false
+
+[node name="eduparty_brotePlanta" parent="Poses/Pose_SuperMegaHappy/Gorros" index="4" unique_id=1451598059 instance=ExtResource("22_pvr5r")]
+transform = Transform3D(0.007997901, -0.0020604308, 0.0056380956, 0.00071533246, 0.0096526705, 0.002512817, -0.005960017, -0.001606416, 0.007867501, 0, 0.24169323, 0)
+visible = false
+
+[node name="eduparty_aureola" parent="Poses/Pose_SuperMegaHappy/Gorros" index="5" unique_id=395097186 instance=ExtResource("5_5jvui")]
+transform = Transform3D(-2.5954734e-09, -5.024136e-10, 0.06, -0.008620412, 0.07917, 2.7755576e-17, -0.059377503, -0.011493883, -2.6226832e-09, -0.016326904, 0.2655188, -0.01107788)
+visible = false
 
 [node name="Pose_MuyFeliz" parent="Poses" index="2" unique_id=1674414383 instance=ExtResource("23_wek8j")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
@@ -1395,6 +1425,31 @@ mesh = SubResource("ArrayMesh_i20os")
 [node name="Pawn_006" parent="Poses/Pose_MuyFeliz" index="4" unique_id=69346525]
 mesh = SubResource("ArrayMesh_4mati")
 
+[node name="Gorros" type="Node3D" parent="Poses/Pose_MuyFeliz" index="5" unique_id=852279336]
+
+[node name="eduparty_lacito" parent="Poses/Pose_MuyFeliz/Gorros" index="0" unique_id=1108810700 instance=ExtResource("18_ta6pq")]
+transform = Transform3D(-0.002001612, 0.011981806, -0.008799421, -0.0035584096, -0.009006878, -0.011454861, -0.014433682, 0.00055891863, 0.0040442958, -0.02011108, 0.25229344, -0.008156237)
+visible = false
+
+[node name="eduparty_gafitas" parent="Poses/Pose_MuyFeliz/Gorros" index="1" unique_id=1365143337 instance=ExtResource("19_wek8j")]
+transform = Transform3D(-0.00048179863, 0.004155707, 0.01955755, 0.0043724594, 0.019111607, -0.0039532324, -0.019510241, 0.0041804975, -0.0013689302, -0.049705505, 0.2065264, 0.014412278)
+visible = false
+
+[node name="eduparty_diademaAlien" parent="Poses/Pose_MuyFeliz/Gorros" index="2" unique_id=1980406832 instance=ExtResource("22_51oi3")]
+transform = Transform3D(0.001412174, 0.0002109002, -0.049979605, -0.016132211, 0.047325324, -0.0002561159, 0.04730494, 0.016132867, 0.0014046776, -0.012756348, 0.19179931, 0.009121478)
+visible = false
+
+[node name="eduparty_conotrafico" parent="Poses/Pose_MuyFeliz/Gorros" index="3" unique_id=913571198 instance=ExtResource("21_07hp1")]
+transform = Transform3D(0.1854382, 0.07463013, -0.006560042, -0.07300369, 0.17607237, -0.060571972, -0.016827269, 0.05855632, 0.19049405, 0.009075164, 0.2296238, 0.02324164)
+visible = false
+
+[node name="eduparty_brotePlanta" parent="Poses/Pose_MuyFeliz/Gorros" index="4" unique_id=1079597820 instance=ExtResource("22_pvr5r")]
+transform = Transform3D(-0.009974354, 0.0006867706, 0.00020129, 0.00071334816, 0.00931475, 0.0035674311, 5.7504963e-05, 0.0035726426, -0.009339852, -1.0651977e-09, 0.24169323, 0.024368882)
+visible = false
+
+[node name="eduparty_aureola" parent="Poses/Pose_MuyFeliz/Gorros" index="5" unique_id=620448882 instance=ExtResource("5_5jvui")]
+transform = Transform3D(-2.7225349e-09, -2.1864728e-09, 0.06, 0.02027468, 0.07529423, 2.4633704e-09, -0.05647067, 0.027032904, -2.008264e-09, -0.016326906, 0.25933933, 0.036040545)
+
 [node name="Pose_Neutra" parent="Poses" index="3" unique_id=1004145180 instance=ExtResource("24_07hp1")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 visible = false
@@ -1421,9 +1476,33 @@ mesh = SubResource("ArrayMesh_ebfpb")
 transform = Transform3D(-1.8795898e-09, 0, 0.1, 0, 0.043, 0, -0.043, 0, -4.371139e-09, 0.04528044, 0.21480085, -0.0025371457)
 texture = SubResource("CompressedTexture2D_pvr5r")
 
+[node name="Gorros" type="Node3D" parent="Poses/Pose_Neutra" index="5" unique_id=622522954]
+
+[node name="eduparty_lacito" parent="Poses/Pose_Neutra/Gorros" index="0" unique_id=753936682 instance=ExtResource("18_ta6pq")]
+transform = Transform3D(0.0011517706, 0.010867, 0.010275295, 0.008520125, 0.0079930825, -0.009408397, -0.012291489, 0.0065588746, -0.005558803, 0.018234255, 0.2409611, 0.03581322)
+
+[node name="eduparty_gafitas" parent="Poses/Pose_Neutra/Gorros" index="1" unique_id=330454924 instance=ExtResource("19_wek8j")]
+transform = Transform3D(-0.0013951297, 0, 0.019951276, 0, 0.02, 0, -0.019951282, 0, -0.0013951292, 0.049, 0.207, 0)
+visible = false
+
+[node name="eduparty_diademaAlien" parent="Poses/Pose_Neutra/Gorros" index="2" unique_id=878912938 instance=ExtResource("22_51oi3")]
+transform = Transform3D(-2.1855693e-09, 0.0002617982, 0.049999308, 0, 0.049999315, -0.00026179815, -0.049999997, -1.1443563e-11, -2.185539e-09, -0.012756348, 0.19868484, 0.0001035329)
+visible = false
+
+[node name="eduparty_conotrafico" parent="Poses/Pose_Neutra/Gorros" index="3" unique_id=897793732 instance=ExtResource("21_07hp1")]
+transform = Transform3D(0.19577353, -0.040899195, 0, 0.040899217, 0.19577341, 0, 0, 0, 0.19999993, -0.010314347, 0.23533654, 0.0025594835)
+visible = false
+
+[node name="eduparty_brotePlanta" parent="Poses/Pose_Neutra/Gorros" index="4" unique_id=1714824478 instance=ExtResource("22_pvr5r")]
+transform = Transform3D(0.009301247, -0.00038387295, 0.003652305, -1.8988097e-12, 0.009945219, 0.0010452842, -0.0036724224, -0.00097224576, 0.009250296, -2.0539972e-09, 0.24169323, 0.001747787)
+visible = false
+
+[node name="eduparty_aureola" parent="Poses/Pose_Neutra/Gorros" index="5" unique_id=555964699 instance=ExtResource("5_5jvui")]
+transform = Transform3D(-2.6226832e-09, 0, 0.06, 0, 0.07999999, 0, -0.059999995, 0, -2.6226832e-09, -0.016326908, 0.25933933, -0.00015324283)
+visible = false
+
 [node name="Pose_Triste" parent="Poses" index="4" unique_id=1370307433 instance=ExtResource("25_pvr5r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
-visible = false
 script = ExtResource("2_h71iv")
 
 [node name="Cara2" type="Sprite3D" parent="Poses/Pose_Triste" index="0" unique_id=2138623596]
@@ -1438,7 +1517,7 @@ transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0,
 script = ExtResource("2_k2qbq")
 lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
 
-[node name="eduparty_diademaAlien" parent="Poses/Pose_Triste" index="2" unique_id=818189597 instance=ExtResource("22_51oi3")]
+[node name="eduparty_diademaAlien" parent="Poses/Pose_Triste" index="2" unique_id=594159720 instance=ExtResource("22_51oi3")]
 transform = Transform3D(-2.1855695e-09, 0.03213938, 0.038302224, 0, 0.038302224, -0.03213938, -0.05, -1.4048569e-09, -1.6742433e-09, 0.042, 0.196, 0)
 visible = false
 
@@ -1456,6 +1535,31 @@ mesh = SubResource("ArrayMesh_gkkxa")
 
 [node name="Pawn_004" parent="Poses/Pose_Triste" index="6" unique_id=160363213]
 mesh = SubResource("ArrayMesh_0ysn4")
+
+[node name="Gorros" type="Node3D" parent="Poses/Pose_Triste" index="7" unique_id=1289553638]
+
+[node name="eduparty_lacito" parent="Poses/Pose_Triste/Gorros" index="0" unique_id=1590099898 instance=ExtResource("18_ta6pq")]
+transform = Transform3D(0.002007488, 0.013954164, 0.0051235924, 0.0075217285, 0.0035058376, -0.012495302, -0.012821603, 0.004241497, -0.0065281033, 0.07817078, 0.21721843, 0.035813216)
+visible = false
+
+[node name="eduparty_gafitas" parent="Poses/Pose_Triste/Gorros" index="1" unique_id=903940176 instance=ExtResource("19_wek8j")]
+transform = Transform3D(-0.0011689911, 0.01091621, 0.016717346, 0.000761476, 0.016758172, -0.010889617, -0.019951282, -4.771627e-10, -0.001395129, 0.07606909, 0.17446826, -1.1832273e-09)
+visible = false
+
+[node name="eduparty_diademaAlien" parent="Poses/Pose_Triste/Gorros" index="2" unique_id=334643666 instance=ExtResource("22_51oi3")]
+transform = Transform3D(-2.1855693e-09, 0.022295699, 0.044753786, 0, 0.044753794, -0.022295695, -0.049999997, -9.74576e-10, -1.95625e-09, 0.026443481, 0.18899766, 0.00010353118)
+visible = false
+
+[node name="eduparty_conotrafico" parent="Poses/Pose_Triste/Gorros" index="3" unique_id=468371872 instance=ExtResource("21_07hp1")]
+transform = Transform3D(0.17664516, 0.09378965, 2.0224147e-09, -0.0937897, 0.17664501, 5.592034e-09, 8.361267e-10, -5.8874363e-09, 0.19999991, 0.043244004, 0.23533654, 0.0025594812)
+visible = false
+
+[node name="eduparty_brotePlanta" parent="Poses/Pose_Triste/Gorros" index="4" unique_id=605536352 instance=ExtResource("22_pvr5r")]
+transform = Transform3D(0.008060411, 0.00463013, 0.0036866781, -0.004641441, 0.00881003, -0.0009167092, -0.0036724226, -0.00097224594, 0.009250295, 0.054565426, 0.22898266, 0.0017477847)
+visible = false
+
+[node name="eduparty_aureola" parent="Poses/Pose_Triste/Gorros" index="5" unique_id=1366072674 instance=ExtResource("5_5jvui")]
+transform = Transform3D(-2.6226832e-09, 0.034000088, 0.054311566, 1.110223e-16, 0.07241542, -0.025500067, -0.059999995, -1.4861911e-09, -2.3740339e-09, 0.052947994, 0.2534876, -0.00015324586)
 
 [editable path="Poses/Pose_NeutralNOArms"]
 [editable path="Poses/Pose_SuperMegaHappy"]
