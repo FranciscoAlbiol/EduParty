@@ -1,0 +1,648 @@
+[gd_scene format=3 uid="uid://bj400rmqf1jvk"]
+
+[ext_resource type="Script" uid="uid://coqr04di3irf7" path="res://Assets/Scenes/apply_shaders.gd" id="1_axn30"]
+[ext_resource type="PackedScene" uid="uid://b2kmslceht2t2" path="res://Assets/Art/3D Models/Entorno/eduparty_mesa_v2.glb" id="2_3hu3k"]
+[ext_resource type="PackedScene" uid="uid://b6asbebowsv2t" path="res://Assets/Art/3D Models/Entorno/eduparty_lapiz.glb" id="3_0i2mv"]
+[ext_resource type="PackedScene" uid="uid://p3orgbsp7ftw" path="res://Assets/Art/3D Models/Entorno/eduparty_taburete.glb" id="4_e8al5"]
+[ext_resource type="PackedScene" uid="uid://bils1y37ix82v" path="res://Assets/Art/3D Models/Entorno/eduparty_bamboo.glb" id="5_ygkoh"]
+[ext_resource type="PackedScene" uid="uid://cw0jmix2h6fdk" path="res://Assets/Art/3D Models/Entorno/eduparty_silla.glb" id="6_uwbmc"]
+[ext_resource type="PackedScene" uid="uid://byixss1hq7wvw" path="res://Assets/Art/3D Models/Entorno/eduparty_libreta.glb" id="7_vm5vf"]
+[ext_resource type="PackedScene" uid="uid://ctia41gi6owv8" path="res://Assets/Art/3D Models/Entorno/eduparty_estuche.glb" id="8_kqtvy"]
+[ext_resource type="PackedScene" uid="uid://bk4db0vac4e31" path="res://Assets/Art/3D Models/Entorno/eduparty_eraser.glb" id="9_lqfdx"]
+[ext_resource type="PackedScene" uid="uid://btqyw5smtkgr2" path="res://Assets/Art/3D Models/Entorno/eduparty_casilla_blanca.glb" id="10_2xa0u"]
+[ext_resource type="PackedScene" uid="uid://u8t0a5f5pyjr" path="res://Assets/Art/3D Models/Entorno/eduparty_casilla_negra.glb" id="11_gea54"]
+[ext_resource type="PackedScene" uid="uid://dcqhwx8p2mhjy" path="res://Assets/Art/3D Models/Entorno/eduparty_pc.glb" id="12_x0iuv"]
+[ext_resource type="PackedScene" uid="uid://0u412y0xy33y" path="res://Assets/Art/3D Models/Entorno/eduparty_enchufe.glb" id="13_sf166"]
+[ext_resource type="PackedScene" uid="uid://vlx8ev88dugs" path="res://Assets/Art/3D Models/Entorno/eduparty_teclado.glb" id="14_78v03"]
+[ext_resource type="PackedScene" uid="uid://1a3ksbdeadjs" path="res://Assets/Art/3D Models/Entorno/eduparty_libro_v2.glb" id="15_h7c37"]
+[ext_resource type="PackedScene" uid="uid://walik78d2xs8" path="res://Assets/Art/3D Models/Entorno/eduparty_crayon.glb" id="16_jdj14"]
+[ext_resource type="PackedScene" uid="uid://cqykskob3xuip" path="res://Assets/Art/3D Models/eduparty_techoaula.glb" id="17_cbn4w"]
+[ext_resource type="Texture2D" uid="uid://dt016py8nvfof" path="res://Assets/Art/Images/Poster1.png" id="18_aivs0"]
+[ext_resource type="Texture2D" uid="uid://danvn6diqe8i" path="res://Assets/Art/Images/Poster2.png" id="19_x3smx"]
+[ext_resource type="PackedScene" uid="uid://b4giwtcfehkux" path="res://Assets/Art/3D Models/Entorno/eduparty_volcan.glb" id="21_dtxb5"]
+[ext_resource type="PackedScene" uid="uid://c2ya3hagtuidm" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_neptune.glb" id="22_hasqa"]
+[ext_resource type="PackedScene" uid="uid://bso3de70oqaif" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_sun.glb" id="23_3o7tj"]
+[ext_resource type="PackedScene" uid="uid://b7p7cy7mur88c" path="res://Assets/Art/3D Models/eduparty_aulaFinalv2.glb" id="24_b47nq"]
+[ext_resource type="PackedScene" uid="uid://ct4icsfani8qj" path="res://Assets/Art/3D Models/eduparty_puertaDerv3.glb" id="25_31p0o"]
+[ext_resource type="PackedScene" uid="uid://cg4sp6d6acfjc" path="res://Assets/Art/3D Models/eduparty_puertaIzqv3.glb" id="26_31mfm"]
+[ext_resource type="PackedScene" uid="uid://cps54c88sek4m" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_AA_cuerda_planetas.glb" id="27_p8yl6"]
+[ext_resource type="PackedScene" uid="uid://bacc1172s0au7" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_jupiter.glb" id="28_rhdkg"]
+[ext_resource type="PackedScene" uid="uid://dr45v3fwok68n" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_saturn.glb" id="29_pn2b8"]
+[ext_resource type="PackedScene" uid="uid://cvt8pua6toaru" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_earth.glb" id="30_27ndc"]
+[ext_resource type="PackedScene" uid="uid://cqdnwlv6dp6kw" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_venus.glb" id="31_w02lk"]
+[ext_resource type="PackedScene" uid="uid://cosce71blhyo1" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_mercury.glb" id="32_mmniw"]
+[ext_resource type="PackedScene" uid="uid://o3jhk5j21k7m" path="res://Assets/Art/3D Models/Entorno/eduparty_estanteria.glb" id="33_k24qx"]
+[ext_resource type="PackedScene" uid="uid://clo5tcbclgawr" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_mars4.glb" id="34_khaw3"]
+[ext_resource type="PackedScene" uid="uid://owu7pms7h8mg" path="res://Assets/Art/3D Models/Entorno/eduparty_traintrack.glb" id="35_yjhsa"]
+[ext_resource type="PackedScene" uid="uid://dw7degwhljoh0" path="res://Assets/Art/3D Models/Entorno/eduparty_traincar.glb" id="36_o5pak"]
+[ext_resource type="PackedScene" uid="uid://bbqx6trvrhamo" path="res://Assets/Art/3D Models/Entorno/eduparty_reloj.glb" id="37_pq5au"]
+[ext_resource type="PackedScene" uid="uid://bgw4csqah6h40" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_uranus2.glb" id="38_7rlpu"]
+[ext_resource type="Texture2D" uid="uid://bifwjiy6740o2" path="res://Assets/Art/Images/cielov2.png" id="39_e7xp0"]
+[ext_resource type="Script" uid="uid://dcihn1kq6ckt3" path="res://Assets/Scripts/path_follow_3d_pf.gd" id="40_3hu3k"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_axn30"]
+load_path = "res://.godot/imported/FindelademoPizarra.png-944e73df3e3fa3c8e19edc617bf630ae.s3tc.ctex"
+
+[sub_resource type="Environment" id="Environment_rgqef"]
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.48916668, 0.5, 1)
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_22gud"]
+
+[sub_resource type="Curve3D" id="Curve3D_0i2mv"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -5.6625423, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="PantallaFinal" type="Node3D" unique_id=1578605821]
+
+[node name="aula_tablero" type="Node3D" parent="." unique_id=288526011]
+script = ExtResource("1_axn30")
+
+[node name="eduparty_mesa_v2" parent="aula_tablero" unique_id=1639585027 instance=ExtResource("2_3hu3k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.855324, 0, -0.2998333)
+
+[node name="eduparty_mesa_v5" parent="aula_tablero" unique_id=1070591285 instance=ExtResource("2_3hu3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.855324, 0, -53.257835)
+
+[node name="eduparty_mesa_v3" parent="aula_tablero" unique_id=67276792 instance=ExtResource("2_3hu3k")]
+transform = Transform3D(0.92014617, 0, -0.39157513, 0, 1, 0, 0.39157513, 0, 0.92014617, 9.753235, 0, -9.103341)
+
+[node name="eduparty_mesa_v4" parent="aula_tablero" unique_id=2115131371 instance=ExtResource("2_3hu3k")]
+transform = Transform3D(0.6523128, 0, -0.7579498, 0, 1, 0, 0.7579498, 0, 0.6523128, -26.90306, 0, -26.977108)
+
+[node name="eduparty_lapiz5" parent="aula_tablero" unique_id=1622496381 instance=ExtResource("3_0i2mv")]
+transform = Transform3D(0.12860811, 0, -0.15316637, 0, 0.19999993, 0, 0.15316637, 0, 0.12860811, -58.77068, 13.618134, -19.917717)
+
+[node name="eduparty_taburete2" parent="aula_tablero" unique_id=1133031074 instance=ExtResource("4_e8al5")]
+transform = Transform3D(0.88175774, 0, -0.18028669, 0, 0.9, 0, 0.18028669, 0, 0.88175774, -15.029133, 0, -12.120504)
+
+[node name="eduparty_taburete3" parent="aula_tablero" unique_id=665872820 instance=ExtResource("4_e8al5")]
+transform = Transform3D(0.8026278, 0, 0.40717134, 0, 0.8999999, 0, -0.40717134, 0, 0.8026278, -8.982296, 0, -17.735426)
+
+[node name="eduparty_taburete5" parent="aula_tablero" unique_id=1574953868 instance=ExtResource("4_e8al5")]
+transform = Transform3D(0.88365495, 0, -0.1707454, 0, 0.90000004, 0, 0.1707454, 0, 0.88365495, -17.333, 0, -19.463)
+
+[node name="eduparty_taburete4" parent="aula_tablero" unique_id=118367486 instance=ExtResource("4_e8al5")]
+transform = Transform3D(0.36081916, 0, 0.8245057, 0, 0.90000004, 0, -0.8245057, 0, 0.36081916, -0.7758751, 0, -16.2957)
+
+[node name="eduparty_taburete6" parent="aula_tablero" unique_id=1388786373 instance=ExtResource("4_e8al5")]
+transform = Transform3D(-0.08651352, 0, 0.89583224, 0, 0.90000004, 0, -0.89583224, 0, -0.08651352, -0.9463234, 0, 0.53850174)
+
+[node name="eduparty_bamboo" parent="aula_tablero" unique_id=2058417027 instance=ExtResource("5_ygkoh")]
+transform = Transform3D(2.62, 0, 0, 0, 2.62, 0, 0, 0, 2.62, -4.6765957, 0, -23.588726)
+
+[node name="eduparty_bamboo2" parent="aula_tablero" unique_id=863390475 instance=ExtResource("5_ygkoh")]
+transform = Transform3D(2.1213956, 0, -1.5375559, 0, 2.6199996, 0, 1.5375559, 0, 2.1213956, -6.6922054, 0, -11.207103)
+
+[node name="eduparty_bamboo3" parent="aula_tablero" unique_id=506278362 instance=ExtResource("5_ygkoh")]
+transform = Transform3D(1.9443228, 0, 1.756134, 0, 2.6199994, 0, -1.756134, 0, 1.9443228, -22.817114, 0, -13.222716)
+
+[node name="eduparty_bamboo4" parent="aula_tablero" unique_id=893917799 instance=ExtResource("5_ygkoh")]
+transform = Transform3D(0.3695613, 0, 2.5938046, 0, 2.6199996, 0, -2.5938046, 0, 0.3695613, -11.731245, 0, -25.028452)
+
+[node name="eduparty_silla" parent="aula_tablero" unique_id=2029956358 instance=ExtResource("6_uwbmc")]
+transform = Transform3D(-4, 0, 3.496911e-07, 0, 4, 0, -3.496911e-07, 0, -4, -27.161152, 0, -0.06586671)
+
+[node name="eduparty_silla2" parent="aula_tablero" unique_id=1675185461 instance=ExtResource("6_uwbmc")]
+transform = Transform3D(-4, 0, 3.496911e-07, 0, 4, 0, -3.496911e-07, 0, -4, -27.161152, 0, -53.536385)
+
+[node name="eduparty_mesa_v11" parent="aula_tablero" unique_id=911927296 instance=ExtResource("2_3hu3k")]
+transform = Transform3D(0.95188344, 0, 0.30646023, 0, 1, 0, -0.30646023, 0, 0.95188344, 4.664093, 0, -52.916073)
+
+[node name="eduparty_silla7" parent="aula_tablero" unique_id=1996706055 instance=ExtResource("6_uwbmc")]
+transform = Transform3D(-3.2002282, 0, -2.3996956, 0, 4, 0, 2.3996956, 0, -3.2002282, -1.8684235, 0, -50.323196)
+
+[node name="eduparty_mesa_v9" parent="aula_tablero" unique_id=2134171292 instance=ExtResource("2_3hu3k")]
+transform = Transform3D(-0.18699327, -0.9823614, 0, 0.9823614, -0.18699327, 0, 0, 0, 1, -73.041504, 9.670242, -64.283936)
+
+[node name="eduparty_mesa_v6" parent="aula_tablero" unique_id=1914560818 instance=ExtResource("2_3hu3k")]
+transform = Transform3D(0.97943544, 0, -0.20175768, 0, 1, 0, 0.20175768, 0, 0.97943544, -19.855324, 0, -78.58241)
+
+[node name="eduparty_silla3" parent="aula_tablero" unique_id=1549869105 instance=ExtResource("6_uwbmc")]
+transform = Transform3D(-3.994046, 0, -0.21816559, 0, 4, 0, 0.21816559, 0, -3.994046, -29.289265, 0, -80.77627)
+
+[node name="eduparty_libreta" parent="aula_tablero" unique_id=817392054 instance=ExtResource("7_vm5vf")]
+transform = Transform3D(0.21143493, 0, -0.9261724, 0, 0.9500001, 0, 0.9261724, 0, 0.21143493, -13.765836, 13.41713, 2.8287451)
+
+[node name="eduparty_libreta2" parent="aula_tablero" unique_id=1380276953 instance=ExtResource("7_vm5vf")]
+transform = Transform3D(0.21143493, 0, -0.9261724, 0, 0.9500001, 0, 0.9261724, 0, 0.21143493, -20.195305, 14.668717, -53.239098)
+
+[node name="eduparty_libreta5" parent="aula_tablero" unique_id=994511348 instance=ExtResource("7_vm5vf")]
+transform = Transform3D(0.6791402, 0, 0.66428065, 0, 0.9500002, 0, -0.66428065, 0, 0.6791402, -17.928667, 13.879364, -20.365967)
+
+[node name="eduparty_estuche" parent="aula_tablero" unique_id=1075328149 instance=ExtResource("8_kqtvy")]
+transform = Transform3D(0.6458813, 0, 0.073056564, 0, 0.65, 0, -0.073056564, 0, 0.6458813, -15.410577, 13.561372, -1.6994371)
+
+[node name="eduparty_estuche3" parent="aula_tablero" unique_id=855450831 instance=ExtResource("8_kqtvy")]
+transform = Transform3D(0.47165284, 0, -0.44726208, 0, 0.65, 0, 0.44726208, 0, 0.47165284, 8.532821, 13.561372, -54.852253)
+
+[node name="eduparty_estuche2" parent="aula_tablero" unique_id=1550975543 instance=ExtResource("8_kqtvy")]
+transform = Transform3D(0.6392156, 0, -0.11791214, 0, 0.65, 0, 0.11791214, 0, 0.6392156, 3.262494, 12.945586, 5.888261)
+
+[node name="eduparty_lapiz" parent="aula_tablero" unique_id=2113025745 instance=ExtResource("3_0i2mv")]
+transform = Transform3D(0.053933956, 0, -0.19259056, 0, 0.19999997, 0, 0.19259056, 0, 0.053933956, -27.257456, 13.618135, 3.9035623)
+
+[node name="eduparty_lapiz3" parent="aula_tablero" unique_id=690534562 instance=ExtResource("3_0i2mv")]
+transform = Transform3D(-0.14372253, 0, -0.13908204, 0, 0.19999993, 0, 0.13908204, 0, -0.14372253, 7.4094467, 13.618134, -3.0419853)
+
+[node name="eduparty_lapiz2" parent="aula_tablero" unique_id=1143468912 instance=ExtResource("3_0i2mv")]
+transform = Transform3D(-0.052984223, -0.0024931799, -0.19283786, 0.0021509123, 0.19996321, -0.0031762882, 0.19284196, -0.0029153633, -0.052947678, 2.5331178, 15.007539, 8.567308)
+
+[node name="eduparty_eraser" parent="aula_tablero" unique_id=1776993619 instance=ExtResource("9_lqfdx")]
+transform = Transform3D(0.25867257, 0, 0.09334613, 0, 0.275, 0, -0.09334613, 0, 0.25867257, -27.514378, 14.753061, -5.436554)
+
+[node name="eduparty_eraser2" parent="aula_tablero" unique_id=357278465 instance=ExtResource("9_lqfdx")]
+transform = Transform3D(0.26671898, 0, -0.06697752, 0, 0.275, 0, 0.06697752, 0, 0.26671898, -26.577518, 14.753061, -4.9747214)
+
+[node name="eduparty_eraser7" parent="aula_tablero" unique_id=1658257297 instance=ExtResource("9_lqfdx")]
+transform = Transform3D(0.21968529, 0, 0.16541886, 0, 0.275, 0, -0.16541886, 0, 0.21968529, 9.886699, 13.541809, -4.87826)
+
+[node name="eduparty_eraser3" parent="aula_tablero" unique_id=1459931400 instance=ExtResource("9_lqfdx")]
+transform = Transform3D(0.09305379, 0, -0.25877792, 0, 0.275, 0, 0.25877792, 0, 0.09305379, 1.897686, 12.782786, 10.592208)
+
+[node name="eduparty_eraser4" parent="aula_tablero" unique_id=1065594376 instance=ExtResource("9_lqfdx")]
+transform = Transform3D(-0.26268554, 0, -0.08137166, 0, 0.275, 0, 0.08137166, 0, -0.26268554, 1.897686, 13.083401, 10.676948)
+
+[node name="eduparty_eraser5" parent="aula_tablero" unique_id=490963455 instance=ExtResource("9_lqfdx")]
+transform = Transform3D(-0.27473834, 0.0119953845, 8.876703e-09, 8.514696e-09, -8.485023e-09, 0.27500007, 0.011995386, 0.27473828, 8.105541e-09, 1.897686, 13.656583, 10.5118265)
+
+[node name="eduparty_eraser6" parent="aula_tablero" unique_id=533415805 instance=ExtResource("9_lqfdx")]
+transform = Transform3D(0.17898498, -0.20573139, -0.035551928, 0.025807464, 0.068270095, -0.26513797, 0.2071795, 0.1692298, 0.063740864, 2.043188, 14.718968, 10.463373)
+
+[node name="eduparty_casilla_blanca" parent="aula_tablero" unique_id=620191254 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.5026131, 0, 0.3276888, 0, 0.59999996, 0, -0.3276888, 0, 0.5026131, -21.110792, 13.5972595, 3.1787493)
+
+[node name="eduparty_casilla_blanca3" parent="aula_tablero" unique_id=1062274359 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.5998517, 0, 0.013335019, 0, 0.59999996, 0, -0.013335019, 0, 0.5998517, -22.755754, 13.5972595, -0.08603287)
+
+[node name="eduparty_casilla_blanca2" parent="aula_tablero" unique_id=1499853349 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.4239132, 0, -0.42461458, 0, 0.59999996, 0, 0.42461458, 0, 0.4239132, -21.159306, 13.5972595, -3.4685185)
+
+[node name="eduparty_casilla_blanca4" parent="aula_tablero" unique_id=355774542 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.52676386, 0, -0.28726244, 0, 0.59999985, 0, 0.28726244, 0, 0.52676386, -18.02361, 13.5972595, -5.5029674)
+
+[node name="eduparty_casilla_blanca9" parent="aula_tablero" unique_id=52249346 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.5759636, 0, -0.16812412, 0, 0.59999985, 0, 0.16812412, 0, -0.5759636, 5.6689487, 13.597261, -11.413445)
+
+[node name="eduparty_casilla_blanca10" parent="aula_tablero" unique_id=1345136577 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.3980913, 0, 0.4489133, 0, 0.59999985, 0, -0.4489133, 0, -0.3980913, 4.7099795, 13.597261, -7.7073154)
+
+[node name="eduparty_casilla_blanca11" parent="aula_tablero" unique_id=1914319674 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.52559966, 0, 0.2893867, 0, 0.5999998, 0, -0.2893867, 0, -0.52559966, 1.9646473, 13.597261, -4.386186)
+
+[node name="eduparty_casilla_blanca5" parent="aula_tablero" unique_id=1907668763 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.3409934, 0, -0.49368343, 0, 0.5999998, 0, 0.49368343, 0, 0.3409934, -13.9029255, 12.709748, -13.4993515)
+
+[node name="eduparty_casilla_blanca25" parent="aula_tablero" unique_id=117517912 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.5959056, 0, -0.069972664, 0, 0.59999967, 0, 0.069972664, 0, 0.5959056, -15.608303, 12.709748, -10.461372)
+
+[node name="eduparty_casilla_blanca6" parent="aula_tablero" unique_id=1601148834 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.16279082, 0, -0.57749367, 0, 0.5999998, 0, 0.57749367, 0, 0.16279082, -9.051749, 12.709747, -17.840034)
+
+[node name="eduparty_casilla_blanca13" parent="aula_tablero" unique_id=902603323 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.34070504, 0, 0.49388245, 0, 0.5999998, 0, -0.49388245, 0, -0.34070504, -3.287795, 12.887364, 5.78701)
+
+[node name="eduparty_casilla_blanca14" parent="aula_tablero" unique_id=1816333152 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.59669924, 0, 0.06284756, 0, 0.59999985, 0, -0.06284756, 0, -0.59669924, -6.092883, 12.887365, 7.778365)
+
+[node name="eduparty_casilla_blanca15" parent="aula_tablero" unique_id=638364941 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.049208447, 0, -0.59797853, 0, 0.59999985, 0, 0.59797853, 0, 0.049208447, -3.4561052, 12.887365, 9.901747)
+
+[node name="eduparty_casilla_blanca16" parent="aula_tablero" unique_id=1866163285 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.049208447, 0, -0.59797853, 0, 0.59999985, 0, 0.59797853, 0, 0.049208447, 0.19077969, 12.887365, 9.06817)
+
+[node name="eduparty_casilla_blanca17" parent="aula_tablero" unique_id=94910120 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.3635247, 0, -0.4773359, 0, 0.59999985, 0, 0.4773359, 0, -0.3635247, 4.164202, 12.887365, 9.909904)
+
+[node name="eduparty_casilla_blanca18" parent="aula_tablero" unique_id=1135936271 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.22602907, 0, -0.5557972, 0, 0.5999998, 0, 0.5557972, 0, 0.22602907, 7.820169, 12.887365, 10.785671)
+
+[node name="eduparty_casilla_blanca19" parent="aula_tablero" unique_id=2138225680 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.582738, 0, -0.1428848, 0, 0.5999997, 0, 0.1428848, 0, 0.582738, 8.900738, 12.887365, 7.287713)
+
+[node name="eduparty_casilla_blanca20" parent="aula_tablero" unique_id=1691247339 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.56200296, 0, -0.21012431, 0, 0.59999967, 0, 0.21012433, 0, -0.5620029, 12.353023, 14.777261, 7.4951596)
+
+[node name="eduparty_casilla_blanca21" parent="aula_tablero" unique_id=567658891 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.42300335, 0, -0.42552054, 0, 0.5999996, 0, 0.42552057, 0, -0.4230033, 14.07557, 15.167852, 11.52848)
+
+[node name="eduparty_casilla_blanca22" parent="aula_tablero" unique_id=439868218 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.5793799, 0, -0.1559442, 0, 0.59999955, 0, 0.1559442, 0, -0.5793799, 18.902863, 16.78273, 11.982751)
+
+[node name="eduparty_casilla_blanca23" parent="aula_tablero" unique_id=2025942217 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.05534127, 0, -0.59744203, 0, 0.5999995, 0, 0.59744203, 0, 0.05534127, 21.386189, 17.936548, 8.146965)
+
+[node name="eduparty_casilla_blanca24" parent="aula_tablero" unique_id=1437591846 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.05534127, 0, -0.59744203, 0, 0.5999995, 0, 0.59744203, 0, 0.05534127, 20.025988, 18.68429, 4.52532)
+
+[node name="eduparty_casilla_blanca26" parent="aula_tablero" unique_id=1841493777 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.17946959, 0, -0.5725298, 0, 0.5999995, 0, 0.5725298, 0, -0.17946959, 20.459354, 24.811087, -2.6467128)
+
+[node name="eduparty_casilla_blanca27" parent="aula_tablero" unique_id=529861003 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.15901649, 0, -0.5785442, 0, 0.59999955, 0, 0.5785442, 0, -0.15901649, 23.609476, 29.60665, -9.051184)
+
+[node name="eduparty_casilla_blanca28" parent="aula_tablero" unique_id=263518967 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.033416755, 0, -0.5990684, 0, 0.59999955, 0, 0.5990684, 0, -0.033416755, 27.030235, 32.48168, -16.379745)
+
+[node name="eduparty_casilla_blanca29" parent="aula_tablero" unique_id=1560485667 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.0007075891, 0, -0.5999993, 0, 0.59999955, 0, 0.5999993, 0, 0.0007075891, 28.299974, 34.89146, -26.137226)
+
+[node name="eduparty_casilla_blanca30" parent="aula_tablero" unique_id=1714014101 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.059767082, 0, -0.5970156, 0, 0.59999955, 0, 0.5970156, 0, 0.059767082, 28.669075, 34.743103, -37.673985)
+
+[node name="eduparty_casilla_blanca31" parent="aula_tablero" unique_id=1874224730 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.059767082, 0, -0.5970156, 0, 0.59999955, 0, 0.5970156, 0, 0.059767082, 26.910515, 34.88303, -48.66678)
+
+[node name="eduparty_casilla_blanca32" parent="aula_tablero" unique_id=748546513 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.24347089, 0, -0.5483809, 0, 0.59999955, 0, 0.5483809, 0, 0.24347089, 23.382381, 34.03303, -59.065155)
+
+[node name="eduparty_casilla_blanca33" parent="aula_tablero" unique_id=176787152 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.42889273, 0, -0.41958404, 0, 0.5999996, 0, 0.41958404, 0, 0.42889273, 18.005554, 31.989029, -66.31428)
+
+[node name="eduparty_casilla_blanca34" parent="aula_tablero" unique_id=2059729247 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.5794628, 0, -0.15563601, 0, 0.59999955, 0, 0.15563601, 0, 0.5794628, 11.400405, 31.642025, -72.07744)
+
+[node name="eduparty_casilla_blanca35" parent="aula_tablero" unique_id=1507527449 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.15847987, 0, -0.57869154, 0, 0.59999955, 0, 0.57869154, 0, 0.15847987, 6.182863, 31.642025, -76.509865)
+
+[node name="eduparty_casilla_blanca37" parent="aula_tablero" unique_id=1232566564 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.4600812, 0, -0.38513005, 0, 0.59999955, 0, 0.38513005, 0, 0.4600812, 4.414193, 28.18091, -87.01249)
+
+[node name="eduparty_casilla_blanca38" parent="aula_tablero" unique_id=1162218187 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.53942156, 0, -0.26272467, 0, 0.5999995, 0, 0.26272467, 0, 0.53942156, 0.7457547, 27.40813, -91.129776)
+
+[node name="eduparty_casilla_blanca36" parent="aula_tablero" unique_id=1831026787 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(0.13389237, 0, -0.5848697, 0, 0.5999995, 0, 0.5848697, 0, 0.13389237, 7.004261, 31.642025, -82.47426)
+
+[node name="eduparty_casilla_blanca7" parent="aula_tablero" unique_id=1200337045 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.25836468, 0, -0.5415233, 0, 0.5999997, 0, 0.5415233, 0, -0.25836468, 0.86609745, 12.709748, -15.388611)
+
+[node name="eduparty_casilla_blanca8" parent="aula_tablero" unique_id=1986947162 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.16704302, 0, -0.57627803, 0, 0.5999997, 0, 0.57627803, 0, -0.16704302, -2.2052877, 12.709748, -16.755993)
+
+[node name="eduparty_casilla_blanca12" parent="aula_tablero" unique_id=1968592817 instance=ExtResource("10_2xa0u")]
+transform = Transform3D(-0.51753163, 0, 0.30357987, 0, 0.5999997, 0, -0.30357987, 0, -0.51753163, -1.0794256, 12.709748, 0.61818206)
+
+[node name="eduparty_casilla_negra" parent="aula_tablero" unique_id=1167489693 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.49037358, 0, 0.34573644, 0, 0.5999999, 0, -0.34573644, 0, 0.49037358, -22.249983, 13.59775, 1.6990781)
+
+[node name="eduparty_casilla_negra25" parent="aula_tablero" unique_id=512620715 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.5503552, 0, -0.23897511, 0, 0.5999999, 0, 0.23897511, 0, 0.5503552, -22.30957, 13.59775, -1.9823241)
+
+[node name="eduparty_casilla_negra2" parent="aula_tablero" unique_id=96114315 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.5924452, 0, 0.094913125, 0, 0.59999985, 0, -0.094913125, 0, 0.5924452, -20.146906, 13.59775, 5.066519)
+
+[node name="eduparty_casilla_negra3" parent="aula_tablero" unique_id=2028784471 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.22266108, 0, -0.5571551, 0, 0.5999998, 0, 0.5571551, 0, 0.22266108, -19.426153, 13.59775, -4.313384)
+
+[node name="eduparty_casilla_negra24" parent="aula_tablero" unique_id=1116208890 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.5998268, 0, -0.014409974, 0, 0.59999985, 0, 0.014409974, 0, 0.5998268, -17.474726, 13.59775, -7.1168003)
+
+[node name="eduparty_casilla_negra7" parent="aula_tablero" unique_id=1803063931 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.35725036, 0, -0.48204976, 0, 0.5999998, 0, 0.48204976, 0, -0.35725036, 4.3433723, 13.59775, -13.109681)
+
+[node name="eduparty_casilla_negra8" parent="aula_tablero" unique_id=389216864 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.5843804, 0, 0.13601224, 0, 0.5999998, 0, -0.13601224, 0, -0.5843804, 5.6378803, 13.59775, -9.388397)
+
+[node name="eduparty_casilla_negra9" parent="aula_tablero" unique_id=1929530753 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.4528229, 0, 0.39363843, 0, 0.5999998, 0, -0.39363843, 0, -0.4528229, 3.1443753, 13.59775, -6.12804)
+
+[node name="eduparty_casilla_negra4" parent="aula_tablero" unique_id=2077772050 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.5275278, 0, -0.28585663, 0, 0.5999998, 0, 0.28585663, 0, 0.5275278, -15.152463, 12.709284, -12.219808)
+
+[node name="eduparty_casilla_negra5" parent="aula_tablero" unique_id=322866495 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.46220118, 0, -0.38258302, 0, 0.5999998, 0, 0.38258302, 0, 0.46220118, -10.440375, 12.709284, -16.67321)
+
+[node name="eduparty_casilla_negra20" parent="aula_tablero" unique_id=1160359415 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.062383235, 0, -0.5967479, 0, 0.5999998, 0, 0.5967479, 0, -0.062383235, -7.351531, 12.709284, -17.990334)
+
+[node name="eduparty_casilla_negra6" parent="aula_tablero" unique_id=695437990 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.5281945, 0, 0.28462318, 0, 0.5999997, 0, -0.28462318, 0, -0.5281945, -0.246845, 12.709284, -0.8946495)
+
+[node name="eduparty_casilla_negra11" parent="aula_tablero" unique_id=1602032315 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.5281945, 0, 0.28462318, 0, 0.5999997, 0, -0.28462318, 0, -0.5281945, -1.7630723, 12.709284, 2.007813)
+
+[node name="eduparty_casilla_negra12" parent="aula_tablero" unique_id=1790255489 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.09529475, 0, 0.5923839, 0, 0.59999985, 0, -0.5923839, 0, -0.09529475, -4.9525027, 12.887365, 6.365276)
+
+[node name="eduparty_casilla_negra13" parent="aula_tablero" unique_id=665524760 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.38948077, 0, 0.45640388, 0, 0.5999997, 0, -0.45640388, 0, -0.38948077, -5.3638854, 12.887365, 9.6445675)
+
+[node name="eduparty_casilla_negra14" parent="aula_tablero" unique_id=256111696 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.5725688, 0, -0.17934582, 0, 0.5999997, 0, 0.17934582, 0, -0.5725688, -1.6383395, 12.887365, 9.6445675)
+
+[node name="eduparty_casilla_negra15" parent="aula_tablero" unique_id=1667764596 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.5983068, 0, 0.045043707, 0, 0.59999967, 0, -0.045043707, 0, -0.5983068, 2.2644725, 12.887365, 9.082056)
+
+[node name="eduparty_casilla_negra16" parent="aula_tablero" unique_id=2095760163 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.5780114, 0, 0.160943, 0, 0.5999996, 0, -0.160943, 0, -0.5780114, 5.859531, 12.887365, 11.053289)
+
+[node name="eduparty_casilla_negra18" parent="aula_tablero" unique_id=258383448 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.579654, 0, -0.15492299, 0, 0.5999996, 0, 0.15492299, 0, -0.579654, 10.026641, 12.887364, 5.849359)
+
+[node name="eduparty_casilla_negra19" parent="aula_tablero" unique_id=561851673 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.03015554, 0, 0.5992415, 0, 0.5999996, 0, -0.5992415, 0, -0.03015554, 12.974946, 14.914351, 9.553213)
+
+[node name="eduparty_casilla_negra21" parent="aula_tablero" unique_id=366955779 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.0033056336, 0, -0.59999055, 0, 0.5999996, 0, 0.59999055, 0, -0.0033056336, 16.562881, 16.06741, 12.462172)
+
+[node name="eduparty_casilla_negra22" parent="aula_tablero" unique_id=765363909 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.54528666, 0, -0.25032368, 0, 0.59999967, 0, 0.25032368, 0, 0.54528666, 20.61967, 17.308004, 10.328072)
+
+[node name="eduparty_casilla_negra23" parent="aula_tablero" unique_id=582142786 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.5482913, 0, 0.24367207, 0, 0.59999955, 0, -0.24367207, 0, 0.5482913, 21.11008, 18.454538, 6.455418)
+
+[node name="eduparty_casilla_negra26" parent="aula_tablero" unique_id=229268974 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.5618241, 0, -0.210602, 0, 0.5999996, 0, 0.210602, 0, 0.5618241, 19.763403, 21.150143, 1.185458)
+
+[node name="eduparty_casilla_negra27" parent="aula_tablero" unique_id=150501289 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.5681546, 0, -0.19287272, 0, 0.59999955, 0, 0.19287272, 0, 0.5681546, 21.580027, 26.795853, -5.7939215)
+
+[node name="eduparty_casilla_negra28" parent="aula_tablero" unique_id=1444911897 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.5681546, 0, -0.19287272, 0, 0.59999955, 0, 0.19287272, 0, 0.5681546, 25.467175, 31.006832, -12.724258)
+
+[node name="eduparty_casilla_negra29" parent="aula_tablero" unique_id=1199436908 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.5999921, 0, 0.0030013323, 0, 0.5999995, 0, -0.0030013323, 0, 0.5999921, 27.935062, 33.515854, -20.588423)
+
+[node name="eduparty_casilla_negra30" parent="aula_tablero" unique_id=1166625170 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.59973466, 0, -0.017823897, 0, 0.5999995, 0, 0.017823897, 0, 0.59973466, 28.301586, 34.60191, -33.00119)
+
+[node name="eduparty_casilla_negra31" parent="aula_tablero" unique_id=1069656761 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.58652675, 0, 0.12643468, 0, 0.5999995, 0, -0.12643468, 0, 0.58652675, 27.718994, 34.60191, -43.764267)
+
+[node name="eduparty_casilla_negra32" parent="aula_tablero" unique_id=1285082857 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.5750804, 0, 0.17111982, 0, 0.5999995, 0, -0.17111982, 0, 0.5750804, 25.09195, 34.356697, -54.858437)
+
+[node name="eduparty_casilla_negra33" parent="aula_tablero" unique_id=557129991 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.48025995, 0, 0.35965237, 0, 0.5999995, 0, -0.35965237, 0, 0.48025995, 20.86137, 32.80695, -63.272923)
+
+[node name="eduparty_casilla_negra34" parent="aula_tablero" unique_id=1084893475 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.37800914, 0, 0.46594912, 0, 0.59999955, 0, -0.46594912, 0, 0.37800914, 14.403708, 31.91425, -69.915565)
+
+[node name="eduparty_casilla_negra35" parent="aula_tablero" unique_id=1847873942 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.43414953, 0, -0.4141423, 0, 0.5999995, 0, 0.4141423, 0, 0.43414953, 7.9392366, 31.642025, -73.9158)
+
+[node name="eduparty_casilla_negra36" parent="aula_tablero" unique_id=533472103 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.2433365, 0, -0.5484406, 0, 0.5999994, 0, 0.5484406, 0, -0.2433365, 6.1959968, 31.642025, -79.78551)
+
+[node name="eduparty_casilla_negra37" parent="aula_tablero" unique_id=232184307 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.42048836, 0, -0.4280061, 0, 0.5999994, 0, 0.4280061, 0, 0.42048836, 5.6864266, 30.490658, -84.76726)
+
+[node name="eduparty_casilla_negra38" parent="aula_tablero" unique_id=1940011087 instance=ExtResource("11_gea54")]
+transform = Transform3D(0.23565428, 0, -0.5517851, 0, 0.5999994, 0, 0.5517851, 0, 0.23565428, 2.2719655, 27.40813, -89.05636)
+
+[node name="eduparty_casilla_negra17" parent="aula_tablero" unique_id=793347587 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.04248686, 0, -0.59849364, 0, 0.59999955, 0, 0.59849364, 0, -0.04248686, 9.009315, 12.887365, 9.2239065)
+
+[node name="eduparty_casilla_negra10" parent="aula_tablero" unique_id=1918195148 instance=ExtResource("11_gea54")]
+transform = Transform3D(-0.22510964, 0, -0.5561702, 0, 0.5999998, 0, 0.5561702, 0, -0.22510964, -0.6575488, 12.709284, -16.143435)
+
+[node name="eduparty_pc" parent="aula_tablero" unique_id=1400299400 instance=ExtResource("12_x0iuv")]
+transform = Transform3D(0.034494303, 0, 0.39850992, 0, 0.4, 0, -0.39850992, 0, 0.034494303, 13.0881405, 13.3988085, -10.047863)
+
+[node name="eduparty_enchufe" parent="aula_tablero" unique_id=2022618156 instance=ExtResource("13_sf166")]
+transform = Transform3D(-0.99995214, 0, -0.009780936, 0, 1, 0, 0.009780936, 0, -0.99995214, 8.450931, 13.881657, -16.866436)
+
+[node name="eduparty_teclado" parent="aula_tablero" unique_id=35394656 instance=ExtResource("14_78v03")]
+transform = Transform3D(0.0021371394, 0, -0.5999962, 0, 0.59999996, 0, 0.5999962, 0, 0.0021371394, 9.736408, 13.528196, -9.38521)
+
+[node name="eduparty_libro_v2" parent="aula_tablero" unique_id=1639886790 instance=ExtResource("15_h7c37")]
+transform = Transform3D(-0.30714965, 0, -0.27158624, 0, 0.41, 0, -0.27158624, 0, 0.30714965, -22.684921, 14.110163, -29.31054)
+
+[node name="eduparty_libro_v7" parent="aula_tablero" unique_id=1642301010 instance=ExtResource("15_h7c37")]
+transform = Transform3D(0.2427641, 0, -0.33040214, 0, 0.41, 0, -0.33040214, 0, -0.2427641, -17.654634, 13.250891, -19.969448)
+
+[node name="eduparty_libro_v4" parent="aula_tablero" unique_id=1098095174 instance=ExtResource("15_h7c37")]
+transform = Transform3D(0.09808805, 0, -0.39809382, 0, 0.41, 0, -0.39809382, 0, -0.09808805, -26.553415, 14.145031, -3.2023978)
+
+[node name="eduparty_libro_v5" parent="aula_tablero" unique_id=1879576012 instance=ExtResource("15_h7c37")]
+transform = Transform3D(0.40111896, 0, 0.08487394, 0, 0.41000006, 0, 0.08487394, 0, -0.40111896, -19.590227, 14.145031, -53.04087)
+
+[node name="eduparty_libro_v3" parent="aula_tablero" unique_id=34995759 instance=ExtResource("15_h7c37")]
+transform = Transform3D(0.40994385, 0, 0.0067840377, 0.0065828706, 0.09910387, -0.39778772, 0.0016398155, -0.39784217, -0.09909029, -2.1529694, 15.358675, 12.3498)
+
+[node name="eduparty_crayon3" parent="aula_tablero" unique_id=1261301161 instance=ExtResource("16_jdj14")]
+transform = Transform3D(0.11291328, 0, -0.2779399, 0, 0.29999995, 0, 0.2779399, 0, 0.11291328, -18.185944, 13.869938, -26.071709)
+
+[node name="eduparty_crayon4" parent="aula_tablero" unique_id=2083318790 instance=ExtResource("16_jdj14")]
+transform = Transform3D(-0.25275287, 0, -0.16160432, 0, 0.29999992, 0, 0.16160432, 0, -0.25275287, -18.050108, 13.869939, 1.1787906)
+
+[node name="eduparty_crayon5" parent="aula_tablero" unique_id=1666315550 instance=ExtResource("16_jdj14")]
+transform = Transform3D(-0.24087663, 0, 0.17882511, 0, 0.29999992, 0, -0.17882511, 0, -0.24087663, 6.6071596, 13.869938, -3.6091075)
+
+[node name="eduparty_mesa_v7" parent="aula_tablero" unique_id=1937623240 instance=ExtResource("2_3hu3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.81416, 0, -53.257835)
+
+[node name="eduparty_silla4" parent="aula_tablero" unique_id=1103093394 instance=ExtResource("6_uwbmc")]
+transform = Transform3D(-4, 0, 3.496911e-07, 0, 4, 0, -3.496911e-07, 0, -4, -62.119987, 0, -53.536385)
+
+[node name="eduparty_mesa_v10" parent="aula_tablero" unique_id=1302573879 instance=ExtResource("2_3hu3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.81416, 0, -81.55238)
+
+[node name="eduparty_silla6" parent="aula_tablero" unique_id=1465939789 instance=ExtResource("6_uwbmc")]
+transform = Transform3D(-4, 0, 3.496911e-07, 0, 4, 0, -3.496911e-07, 0, -4, -62.119987, 0, -81.83093)
+
+[node name="eduparty_mesa_v8" parent="aula_tablero" unique_id=487059158 instance=ExtResource("2_3hu3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.81416, 0.28920746, -25.190508)
+
+[node name="eduparty_silla5" parent="aula_tablero" unique_id=1936653656 instance=ExtResource("6_uwbmc")]
+transform = Transform3D(-4, 0, 3.496911e-07, 0, 4, 0, -3.496911e-07, 0, -4, -62.119987, 0, -25.469057)
+
+[node name="eduparty_libreta3" parent="aula_tablero" unique_id=1993930827 instance=ExtResource("7_vm5vf")]
+transform = Transform3D(-0.93827087, 0, -0.14882211, 0, 0.95000017, 0, 0.14882211, 0, -0.93827087, -51.39851, 13.41713, -30.139715)
+
+[node name="eduparty_estuche4" parent="aula_tablero" unique_id=22124136 instance=ExtResource("8_kqtvy")]
+transform = Transform3D(-0.3076964, 0, -0.5725579, 0, 0.65, 0, 0.5725579, 0, -0.3076964, -55.851624, 13.561372, -84.818954)
+
+[node name="eduparty_lapiz4" parent="aula_tablero" unique_id=739584697 instance=ExtResource("3_0i2mv")]
+transform = Transform3D(-0.119878165, 0, -0.1600912, 0, 0.1999999, 0, 0.1600912, 0, -0.119878165, -57.26925, 13.618135, -50.109364)
+
+[node name="eduparty_eraser8" parent="aula_tablero" unique_id=700905162 instance=ExtResource("9_lqfdx")]
+transform = Transform3D(-0.14952633, 0, 0.23079622, 0, 0.275, 0, -0.23079622, 0, -0.14952633, -60.427814, 13.541809, -22.518213)
+
+[node name="eduparty_crayon6" parent="aula_tablero" unique_id=757603513 instance=ExtResource("16_jdj14")]
+transform = Transform3D(-0.19535518, 0, -0.22767593, 0, 0.29999995, 0, 0.22767593, 0, -0.19535518, -59.39293, 13.869938, -19.157389)
+
+[node name="aula_base" type="Node3D" parent="." unique_id=1641926691]
+script = ExtResource("1_axn30")
+
+[node name="eduparty_techoaula_NOSHADER" parent="aula_base" unique_id=1138940298 instance=ExtResource("17_cbn4w")]
+transform = Transform3D(-4.152582e-07, 0, -9.5, 0, 9.5, 0, 9.5, 0, -4.152582e-07, -22.905586, -30.536102, -42.01831)
+
+[node name="Sprite3D" type="Sprite3D" parent="aula_base" unique_id=1917774779]
+transform = Transform3D(-3.04, 0, 2.657652e-07, 0, 3.04, 0, -2.657652e-07, 0, -3.04, 7.767231, 25.7944, 13.508991)
+modulate = Color(1, 0.9145, 0.81, 1)
+texture = ExtResource("18_aivs0")
+
+[node name="Sprite3D2" type="Sprite3D" parent="aula_base" unique_id=1429254383]
+transform = Transform3D(-3.1474364e-08, 2.1303775e-10, -0.72, -0.004873955, 0.7199836, 4.2609485e-10, 0.7199836, 0.004873955, -3.14722e-08, 41.88384, 24.53688, 1.3140259)
+texture = ExtResource("19_x3smx")
+
+[node name="Sprite3D3" type="Sprite3D" parent="aula_base" unique_id=169991209]
+transform = Transform3D(-4.5900112e-08, 3.1067998e-10, -1.05, -0.0071078506, 1.0499759, 6.213882e-10, 1.0499759, 0.0071078506, -4.5896957e-08, 41.52377, 23.596222, -42.224434)
+texture = SubResource("CompressedTexture2D_axn30")
+region_enabled = true
+region_rect = Rect2(0, 0, 4439, 2091)
+
+[node name="eduparty_bamboo6" parent="aula_base" unique_id=1748157993 instance=ExtResource("5_ygkoh")]
+transform = Transform3D(2.7265558, 0, -0.9878733, 0, 2.9, 0, 0.9878733, 0, 2.7265558, -78.45428, -0.30774117, 7.2469997)
+
+[node name="eduparty_bamboo7" parent="aula_base" unique_id=921976217 instance=ExtResource("5_ygkoh")]
+transform = Transform3D(1.2533771, 0, 2.6151571, 0, 2.9, 0, -2.6151571, 0, 1.2533771, 37.510838, -0.30774117, -91.68368)
+
+[node name="eduparty_enchufe2" parent="aula_base" unique_id=1729080674 instance=ExtResource("13_sf166")]
+transform = Transform3D(0.9974952, 0, -0.07073582, 0, 1, 0, 0.07073582, 0, 0.9974952, -44.8487, 27.576836, -94.30951)
+
+[node name="eduparty_libreta4" parent="aula_base" unique_id=1877655970 instance=ExtResource("7_vm5vf")]
+transform = Transform3D(-0.4574121, 0, -0.832631, 0, 0.9500002, 0, 0.832631, 0, -0.4574121, -38.218307, 28.34021, -92.72475)
+
+[node name="eduparty_libro_v6" parent="aula_base" unique_id=1271675233 instance=ExtResource("15_h7c37")]
+transform = Transform3D(0.24336334, 0, 0.32996106, 0, 0.41000003, 0, 0.32996106, 0, -0.24336334, -37.897846, 27.816525, -92.17455)
+
+[node name="eduparty_volcan" parent="aula_base" unique_id=784342619 instance=ExtResource("21_dtxb5")]
+transform = Transform3D(-0.52512044, 0, 1.1892217, 0, 1.3, 0, -1.1892217, 0, -0.52512044, 17.87592, 19.068094, 7.720953)
+
+[node name="eduparty_neptune" parent="aula_base" unique_id=1043715403 instance=ExtResource("22_hasqa")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 20.388205, 24.819809, -2.6929464)
+
+[node name="eduparty_sun" parent="aula_base" unique_id=638731821 instance=ExtResource("23_3o7tj")]
+transform = Transform3D(5, 0, 0, 0, -2.1855695e-07, 5, 0, -5, -2.1855695e-07, 11.800757, 31.52996, -78.11792)
+
+[node name="eduparty_aulaFinalv2_NOSHADER" parent="aula_base" unique_id=1202152019 instance=ExtResource("24_b47nq")]
+transform = Transform3D(-4.152582e-07, 0, -9.5, 0, 9.5, 0, 9.5, 0, -4.152582e-07, -22.905586, 0, -42.01831)
+
+[node name="eduparty_puertaDerv3_NOSHADER" parent="aula_base" unique_id=1079645436 instance=ExtResource("25_31p0o")]
+transform = Transform3D(-4.1569527e-07, 0, -9.509999, 0, 9.509999, 0, 9.509999, 0, -4.1569527e-07, -37.700615, 15.942081, 13.654641)
+
+[node name="eduparty_puertaIzqv3_NOSHADER" parent="aula_base" unique_id=88928870 instance=ExtResource("26_31mfm")]
+transform = Transform3D(-4.1569533e-07, 0, -9.51, 0, 9.51, 0, 9.51, 0, -4.1569533e-07, -8.510508, 15.942081, 13.654643)
+
+[node name="eduparty_AA_cuerda_planetas" parent="aula_base" unique_id=972017625 instance=ExtResource("27_p8yl6")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 20.429947, 24.829725, -2.680501)
+
+[node name="eduparty_AA_cuerda_planetas2" parent="aula_base" unique_id=311153519 instance=ExtResource("27_p8yl6")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 24.40121, 29.344679, -9.1664715)
+
+[node name="eduparty_AA_cuerda_planetas3" parent="aula_base" unique_id=1230406445 instance=ExtResource("27_p8yl6")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 26.976204, 32.12552, -16.369658)
+
+[node name="eduparty_jupiter" parent="aula_base" unique_id=469123936 instance=ExtResource("28_rhdkg")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 28.167025, 33.402134, -26.102757)
+
+[node name="eduparty_saturn" parent="aula_base" unique_id=1143342579 instance=ExtResource("29_pn2b8")]
+transform = Transform3D(0.6840496, 0, 4.447705, 0, 4.5, 0, -4.447705, 0, 0.6840496, 26.934462, 32.413017, -16.382103)
+
+[node name="eduparty_AA_cuerda_planetas4" parent="aula_base" unique_id=1267363155 instance=ExtResource("27_p8yl6")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 28.208767, 33.114635, -26.090311)
+
+[node name="eduparty_AA_cuerda_planetas5" parent="aula_base" unique_id=1622441491 instance=ExtResource("27_p8yl6")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 28.601532, 33.72387, -37.674614)
+
+[node name="eduparty_AA_cuerda_planetas6" parent="aula_base" unique_id=877887282 instance=ExtResource("27_p8yl6")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 26.903759, 33.722084, -48.650383)
+
+[node name="eduparty_earth" parent="aula_base" unique_id=1800965509 instance=ExtResource("30_27ndc")]
+transform = Transform3D(-5.9393573, 0, 0.85090184, 0, 6, 0, -0.85090184, 0, -5.9393573, 26.862017, 34.009583, -48.662827)
+
+[node name="eduparty_AA_cuerda_planetas7" parent="aula_base" unique_id=986180686 instance=ExtResource("27_p8yl6")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 23.36647, 32.925083, -59.123287)
+
+[node name="eduparty_venus" parent="aula_base" unique_id=2142135554 instance=ExtResource("31_w02lk")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 23.324728, 33.21258, -59.13573)
+
+[node name="eduparty_AA_cuerda_planetas8" parent="aula_base" unique_id=1624184548 instance=ExtResource("27_p8yl6")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 18.027876, 31.327652, -66.30554)
+
+[node name="eduparty_mercury" parent="aula_base" unique_id=554601059 instance=ExtResource("32_mmniw")]
+transform = Transform3D(6.5, 0, 0, 0, 6.5, 0, 0, 0, 6.5, 17.986134, 31.61515, -66.31798)
+
+[node name="eduparty_AA_cuerda_planetas9" parent="aula_base" unique_id=1971582020 instance=ExtResource("27_p8yl6")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 11.8425, 31.327652, -78.11735)
+
+[node name="eduparty_estanteria" parent="aula_base" unique_id=1041283797 instance=ExtResource("33_k24qx")]
+transform = Transform3D(-9.616505e-08, 0, 2.2, 0, 2.2, 0, -2.2, 0, -9.616505e-08, -4.830135, 26.363125, -92.95973)
+
+[node name="eduparty_estanteria2" parent="aula_base" unique_id=1056906923 instance=ExtResource("33_k24qx")]
+transform = Transform3D(-9.616505e-08, 0, 2.2, 0, 2.2, 0, -2.2, 0, -9.616505e-08, -41.708218, 26.363125, -92.95973)
+
+[node name="eduparty_mars4" parent="aula_base" unique_id=960433786 instance=ExtResource("34_khaw3")]
+transform = Transform3D(6.2, 0, 0, 0, 6.2, 0, 0, 0, 6.2, 28.55979, 34.011368, -37.687057)
+
+[node name="eduparty_traintrack" parent="aula_base" unique_id=925611758 instance=ExtResource("35_yjhsa")]
+transform = Transform3D(0.49222812, 0, -0.0878151, 0, 0.5, 0, 0.0878151, 0, 0.49222812, -10.389128, 27.357405, -93.68495)
+
+[node name="eduparty_traintrack2" parent="aula_base" unique_id=1104279031 instance=ExtResource("35_yjhsa")]
+transform = Transform3D(0.49222812, 0, -0.0878151, 0, 0.5, 0, 0.0878151, 0, 0.49222812, -4.6178026, 27.357405, -92.65961)
+
+[node name="eduparty_traincar" parent="aula_base" unique_id=959576884 instance=ExtResource("36_o5pak")]
+transform = Transform3D(0.49222812, 0, -0.0878151, 0, 0.5, 0, 0.0878151, 0, 0.49222812, -4.6178026, 27.357405, -92.65961)
+
+[node name="eduparty_reloj" parent="aula_base" unique_id=766291888 instance=ExtResource("37_pq5au")]
+transform = Transform3D(4.4, 0, 0, 0, -1.8358783e-07, -4.2, 0, 4.2, -1.8358783e-07, -4.8000393, 34.886524, -97.41038)
+
+[node name="eduparty_reloj2" parent="aula_base" unique_id=706721415 instance=ExtResource("37_pq5au")]
+transform = Transform3D(-1.923301e-07, -4.2, 1.8358783e-07, 0, -1.8358783e-07, -4.2, 4.4, -1.8358783e-07, 8.024878e-15, 41.823822, 36.167446, 0.75165176)
+
+[node name="eduparty_crayon" parent="aula_base" unique_id=1332878336 instance=ExtResource("16_jdj14")]
+transform = Transform3D(0.2032285, 0, 0.22067662, 0, 0.29999998, 0, -0.22067662, 0, 0.2032285, 0.080165386, 27.64389, -95.15805)
+
+[node name="eduparty_crayon2" parent="aula_base" unique_id=767148911 instance=ExtResource("16_jdj14")]
+transform = Transform3D(0.11291328, 0, -0.2779399, 0, 0.29999995, 0, 0.2779399, 0, 0.11291328, -5.248652, 27.64389, -88.653496)
+
+[node name="eduparty_uranus2" parent="aula_base" unique_id=2021125654 instance=ExtResource("38_7rlpu")]
+transform = Transform3D(2.5250475, 0, -6.528716, 0, 7, 0, 6.528716, 0, 2.5250475, 24.359468, 29.63218, -9.178917)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="aula_base" unique_id=536194751]
+transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, 15.023132, 24.984573, -106.75375)
+light_color = Color(1, 1, 0.62352943, 1)
+sky_mode = 1
+
+[node name="SpotLight3D13" type="SpotLight3D" parent="aula_base" unique_id=1552659993]
+transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, 15.023132, 24.984573, -106.75375)
+light_color = Color(1, 0.83137256, 0.40392157, 1)
+light_energy = 15.0
+spot_range = 188.0314
+spot_angle = 57.502342
+
+[node name="SpotLight3D15" type="SpotLight3D" parent="aula_base" unique_id=1826630771]
+transform = Transform3D(1, 0, 0, 0, -0.97226167, 0.23389578, 0, -0.23389578, -0.97226167, -24.457764, 24.984573, -106.75375)
+light_color = Color(1, 0.8163333, 0.62, 1)
+light_energy = 15.0
+spot_range = 113.50989
+spot_angle = 57.502342
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="aula_base" unique_id=213164827]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 15.023132, 43.1967, -26.607641)
+light_color = Color(0.93333334, 1, 0.8862745, 1)
+light_energy = 25.0
+spot_range = 113.50989
+spot_angle = 57.502342
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="aula_base" unique_id=1114495092]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -23.543133, 43.1967, -10.119497)
+light_color = Color(0.93333334, 1, 0.8862745, 1)
+light_energy = 20.0
+spot_range = 113.50989
+spot_angle = 57.502342
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=493067340]
+environment = SubResource("Environment_rgqef")
+camera_attributes = SubResource("CameraAttributesPractical_22gud")
+
+[node name="Cielo" type="Sprite3D" parent="." unique_id=402882995]
+transform = Transform3D(5.999416, 0.05864116, 0, -0.083758704, 4.1988697, -0.07781808, -0.0015521575, 0.0778105, 4.1992793, -29.366852, 40.61435, -106.712776)
+modulate = Color(0.75686276, 1, 1, 1)
+texture = ExtResource("39_e7xp0")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=945803311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.638233, 23.434675, -40.666977)
+curve = SubResource("Curve3D_0i2mv")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=1566435700]
+transform = Transform3D(-4.3710102e-08, 0, -0.9999693, 0, 0.9999785, 0, 0.9999706, 0, -4.3710045e-08, -5.6625423, 0, 0)
+script = ExtResource("40_3hu3k")
+
+[node name="Camera3D_paneo" type="Camera3D" parent="Path3D/PathFollow3D" unique_id=815627516]

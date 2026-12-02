@@ -20,6 +20,8 @@ var voice_pitch : float = 0.7
 @onready var text_label: RichTextLabel = $DialogueBox/TextLabel
 @onready var name_tag: Label = $DialogueBox/NamePlate/NameLabel
 
+var escena_a_cambiar = preload("res://Assets/Scenes/customizacion_scene.tscn")
+
 
 var scene_changing := false
 
@@ -161,10 +163,16 @@ func get_next_line():
 		load_block(current_block)
 		
 	else:
-		visible = false
-		await get_tree().create_timer(0.1).timeout
- 
+		scene_changing = true
 		currently_talking = false
+		visible = false
+
+		
+		await get_tree().create_timer(1.0).timeout
+		await TransicionCirculo.play_animation()
+		await get_tree().create_timer(2.0).timeout
+		# Avisar de que la cinemática ha terminado
+		get_tree().change_scene_to_packed(escena_a_cambiar)
 
 func end_dialogue() -> void:
 	currently_talking = false

@@ -5,6 +5,7 @@ extends PathFollow3D
 @export var inclinacion: float = -20.0
 
 @onready var camara: Camera3D = $Camera3D_paneo
+var escena_a_cambiar = preload("res://Assets/Scenes/Presentacion.tscn")
 
 var recorrido_activo := false
 var rotacion_suavizada: Quaternion
@@ -29,10 +30,11 @@ func _process(delta):
 	var tiempo_restante = (longitud - progress) / velocidad
 
 	# Cambiar de escena 2 segundos antes de terminar
-	if tiempo_restante <= 4.0 and not cambio_escena_iniciado:
+	if tiempo_restante <= 2.0 and not cambio_escena_iniciado:
 		cambio_escena_iniciado = true
 		await TransicionFundido.play_animation()
 		await get_tree().create_timer(2.0).timeout
+		get_tree().change_scene_to_packed(escena_a_cambiar)
 		print("cambio escena")
 		return
 
