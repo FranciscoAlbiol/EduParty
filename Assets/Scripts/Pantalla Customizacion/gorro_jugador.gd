@@ -6,13 +6,7 @@ extends MeshInstance3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#DEBUG
-	if not get_parent().get_parent().parent:
-		var player = get_parent().get_parent().get_parent().get_parent().player
-		print(player)
-		DataManager.set_player_hat(player, lista_gorros_data[player])
-		if player == 1:
-			DataManager.set_player_hat(player, lista_gorros_data[5])
+	pass
 
 	
 func get_mesh_gorro(index : int) -> Mesh:
