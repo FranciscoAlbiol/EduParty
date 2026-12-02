@@ -6,6 +6,9 @@ class_name PlayerCustomization
 @export var colored_outline : bool = false
 @export var parent : bool = false
 
+@export var estamos_en_ranking : bool = false
+@export var hat_object_dic : Dictionary[Gorro_Data, Node3D]
+
 @export var set_color : bool = true
 @export var set_hat : bool = true
 
@@ -53,19 +56,26 @@ func set_players_colors() -> void:
 
 func set_players_hat() :
 	if player > 0:
-		var hat_object = self.get_child(1).get_child(0)
-		print("Rotacion: ", hat_object.rotation)
-		var hat_mesh = get_mesh()
-		if not hat_mesh:
-			return
+		if not estamos_en_ranking:
+			var hat_object = self.get_child(1)
+			print("Rotacion: ", hat_object.rotation)
+			var hat_mesh = get_mesh()
+			if not hat_mesh:
+				return
+			
+			hat_object.mesh = hat_mesh
+			
+			var hat_data = DataManager.get_player_hat(player)
+			
+			hat_object.scale = hat_data.escala * Vector3(0.2, 0.2, 0.2)
+			hat_object.rotation = hat_data.rotacion + hat_object.rotation
+			hat_object.position = hat_data.posicion
 		
-		hat_object.mesh = hat_mesh
-		
-		var hat_data = DataManager.get_player_hat(player)
-		
-		hat_object.scale = hat_data.escala * Vector3(0.2, 0.2, 0.2)
-		hat_object.rotation = hat_data.rotacion + hat_object.rotation
-		#hat_object.position = hat_data.posicion
+		else:
+			var hat_data = DataManager.get_player_hat(player)
+			if not hat_data == null and not hat_data.nombre == "none":
+				hat_object_dic[hat_data].visible = true
+			
 
 func get_mesh() :
 	var current = DataManager.get_player_hat(player)

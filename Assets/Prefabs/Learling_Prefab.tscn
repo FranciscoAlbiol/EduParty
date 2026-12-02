@@ -1314,12 +1314,8 @@ script = ExtResource("2_h71iv")
 visible = false
 mesh = SubResource("ArrayMesh_waioq")
 
-[node name="Marker3D" type="Marker3D" parent="." index="1" unique_id=286548300]
-transform = Transform3D(1, -1.5482367e-08, -2.833744e-09, 1.5482367e-08, 0.9351715, 0.3541953, -2.833744e-09, -0.3541953, 0.9351715, -0.013916016, 0.25369263, -0.004520416)
-visible = false
-
-[node name="Hat" type="MeshInstance3D" parent="Marker3D" index="0" unique_id=1414672225]
-transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
+[node name="Hat" type="MeshInstance3D" parent="." index="1" unique_id=1414672225]
+transform = Transform3D(0.19999999, -3.0964733e-09, -5.6674876e-10, 3.0964733e-09, 0.18703428, 0.070839055, -5.6674876e-10, -0.070839055, 0.18703428, -0.013916016, 0.2527485, -0.004162826)
 script = ExtResource("2_k2qbq")
 lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
 
@@ -1330,17 +1326,13 @@ visible = false
 [node name="Poses" type="Node3D" parent="." index="3" unique_id=246131809]
 
 [node name="Pose_NeutralNOArms" parent="Poses" index="0" unique_id=1147478177 instance=ExtResource("15_ta6pq")]
-visible = false
 script = ExtResource("2_h71iv")
 
 [node name="Pawn_003" parent="Poses/Pose_NeutralNOArms" index="0" unique_id=1596998933]
 mesh = SubResource("ArrayMesh_x4bej")
 
-[node name="Marker3D" type="Marker3D" parent="Poses/Pose_NeutralNOArms" index="1" unique_id=1545765710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25369263, 0)
-
-[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_NeutralNOArms/Marker3D" index="0" unique_id=830688509]
-transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
+[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_NeutralNOArms" index="1" unique_id=830688509]
+transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, 0.25268304, 0)
 script = ExtResource("2_k2qbq")
 lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
 
@@ -1348,20 +1340,26 @@ lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtRe
 transform = Transform3D(0.043, 0, 0, 0, 0.043, 0, 0, 0, 0.1, 0.0025371436, 0.21480085, 0.04528044)
 texture = SubResource("CompressedTexture2D_ta6pq")
 
-[node name="Pose_SuperMegaHappy" parent="Poses" index="1" unique_id=456561066 instance=ExtResource("20_j6acl")]
+[node name="Pose_SuperMegaHappy" parent="Poses" index="1" unique_id=456561066 node_paths=PackedStringArray("hat_object_dic") instance=ExtResource("20_j6acl")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 visible = false
 script = ExtResource("2_h71iv")
+estamos_en_ranking = true
+hat_object_dic = {
+ExtResource("4_5jvui"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("10_tu6uo"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("9_dg61n"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("12_2qhf8"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_hyqmt"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("11_f7wgt"): NodePath("Gorros/eduparty_aureola")
+}
 
 [node name="Cara3" type="Sprite3D" parent="Poses/Pose_SuperMegaHappy" index="0" unique_id=807794937]
 transform = Transform3D(-1.8683335e-09, -0.018974733, 0.0897373, -0.00469894, 0.038355954, 0.043863017, -0.042742487, -0.0042167013, -0.0048221303, 0.02880095, 0.22445966, -0.003063573)
 texture = SubResource("CompressedTexture2D_wek8j")
 
-[node name="Marker3D" type="Marker3D" parent="Poses/Pose_SuperMegaHappy" index="1" unique_id=86025771]
-transform = Transform3D(-4.371139e-08, -0.35347486, 0.93544406, 0, 0.93544406, 0.35347486, -1, 1.5450876e-08, -4.0889557e-08, -0.042266846, 0.23757935, -0.004659651)
-
-[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_SuperMegaHappy/Marker3D" index="0" unique_id=1319025231]
-transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
+[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_SuperMegaHappy" index="1" unique_id=1319025231]
+transform = Transform3D(-8.742277e-09, -0.07069497, 0.1870888, 0, 0.1870888, 0.07069497, -0.19999999, 3.0901752e-09, -8.177912e-09, -0.04190998, 0.23663494, -0.004659651)
 script = ExtResource("2_k2qbq")
 lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
 
@@ -1378,6 +1376,7 @@ mesh = SubResource("ArrayMesh_p6u2i")
 
 [node name="eduparty_lacito" parent="Poses/Pose_SuperMegaHappy/Gorros" index="0" unique_id=1855419010 instance=ExtResource("18_ta6pq")]
 transform = Transform3D(0.00060551433, 0.010887744, 0.010300017, 0.0053386334, 0.0094756065, -0.0103301415, -0.014004727, 0.0040828707, -0.0034925372, 1.0501464e-09, 0.25229344, 0.02402455)
+visible = false
 
 [node name="eduparty_gafitas" parent="Poses/Pose_SuperMegaHappy/Gorros" index="1" unique_id=1347969588 instance=ExtResource("19_wek8j")]
 transform = Transform3D(0.00034983488, -0.0030174786, 0.019767962, -0.0022765787, 0.019636435, 0.00303769, -0.019866928, -0.0023033011, -8.630564e-10, 0.032714844, 0.21445334, -1.4300112e-09)
@@ -1399,20 +1398,26 @@ visible = false
 transform = Transform3D(-2.5954734e-09, -5.024136e-10, 0.06, -0.008620412, 0.07917, 2.7755576e-17, -0.059377503, -0.011493883, -2.6226832e-09, -0.016326904, 0.2655188, -0.01107788)
 visible = false
 
-[node name="Pose_MuyFeliz" parent="Poses" index="2" unique_id=1674414383 instance=ExtResource("23_wek8j")]
+[node name="Pose_MuyFeliz" parent="Poses" index="2" unique_id=1674414383 node_paths=PackedStringArray("hat_object_dic") instance=ExtResource("23_wek8j")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 visible = false
 script = ExtResource("2_h71iv")
+estamos_en_ranking = true
+hat_object_dic = {
+ExtResource("11_f7wgt"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("12_2qhf8"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_hyqmt"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("9_dg61n"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("10_tu6uo"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("4_5jvui"): NodePath("Gorros/eduparty_conotrafico")
+}
 
 [node name="Cara4" type="Sprite3D" parent="Poses/Pose_MuyFeliz" index="0" unique_id=139607208]
 transform = Transform3D(-1.8094143e-09, -5.088e-10, -0.1, -0.011639987, 0.041394573, -1.110223e-16, 0.041394573, 0.011639987, -4.371139e-09, -0.04528044, 0.21480085, 0.017203908)
 texture = SubResource("CompressedTexture2D_07hp1")
 
-[node name="Marker3D" type="Marker3D" parent="Poses/Pose_MuyFeliz" index="1" unique_id=121024973]
-transform = Transform3D(1, -1.5482367e-08, -2.833744e-09, 1.5482367e-08, 0.9351715, 0.3541953, -2.833744e-09, -0.3541953, 0.9351715, -0.013916016, 0.25369263, -0.004520416)
-
-[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_MuyFeliz/Marker3D" index="0" unique_id=535093360]
-transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
+[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_MuyFeliz" index="1" unique_id=535093360]
+transform = Transform3D(0.19999999, -3.096473e-09, -5.667484e-10, 3.0964733e-09, 0.18703428, 0.070839055, -5.667484e-10, -0.070839055, 0.18703428, -0.013916016, 0.2527485, -0.004162826)
 script = ExtResource("2_k2qbq")
 lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
 
@@ -1449,20 +1454,27 @@ visible = false
 
 [node name="eduparty_aureola" parent="Poses/Pose_MuyFeliz/Gorros" index="5" unique_id=620448882 instance=ExtResource("5_5jvui")]
 transform = Transform3D(-2.7225349e-09, -2.1864728e-09, 0.06, 0.02027468, 0.07529423, 2.4633704e-09, -0.05647067, 0.027032904, -2.008264e-09, -0.016326906, 0.25933933, 0.036040545)
+visible = false
 
-[node name="Pose_Neutra" parent="Poses" index="3" unique_id=1004145180 instance=ExtResource("24_07hp1")]
+[node name="Pose_Neutra" parent="Poses" index="3" unique_id=1004145180 node_paths=PackedStringArray("hat_object_dic") instance=ExtResource("24_07hp1")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 visible = false
 script = ExtResource("2_h71iv")
+estamos_en_ranking = true
+hat_object_dic = {
+ExtResource("4_5jvui"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("10_tu6uo"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("9_dg61n"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("8_hyqmt"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("12_2qhf8"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("11_f7wgt"): NodePath("Gorros/eduparty_aureola")
+}
 
 [node name="hand_l_001" parent="Poses/Pose_Neutra" index="0" unique_id=590852388]
 mesh = SubResource("ArrayMesh_nvuwx")
 
-[node name="Marker3D" type="Marker3D" parent="Poses/Pose_Neutra" index="1" unique_id=1404382111]
-transform = Transform3D(1, -1.5482367e-08, -2.833744e-09, 1.5482367e-08, 0.9351715, 0.3541953, -2.833744e-09, -0.3541953, 0.9351715, -0.013916016, 0.25369263, -0.004520416)
-
-[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_Neutra/Marker3D" index="0" unique_id=28998114]
-transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
+[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_Neutra" index="1" unique_id=28998114]
+transform = Transform3D(0.19999999, -3.0964735e-09, -5.667493e-10, 3.0964733e-09, 0.18703428, 0.070839055, -5.667484e-10, -0.070839055, 0.18703428, -0.013916016, 0.2527485, -0.004162826)
 script = ExtResource("2_k2qbq")
 lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
 
@@ -1480,6 +1492,7 @@ texture = SubResource("CompressedTexture2D_pvr5r")
 
 [node name="eduparty_lacito" parent="Poses/Pose_Neutra/Gorros" index="0" unique_id=753936682 instance=ExtResource("18_ta6pq")]
 transform = Transform3D(0.0011517706, 0.010867, 0.010275295, 0.008520125, 0.0079930825, -0.009408397, -0.012291489, 0.0065588746, -0.005558803, 0.018234255, 0.2409611, 0.03581322)
+visible = false
 
 [node name="eduparty_gafitas" parent="Poses/Pose_Neutra/Gorros" index="1" unique_id=330454924 instance=ExtResource("19_wek8j")]
 transform = Transform3D(-0.0013951297, 0, 0.019951276, 0, 0.02, 0, -0.019951282, 0, -0.0013951292, 0.049, 0.207, 0)
@@ -1501,19 +1514,26 @@ visible = false
 transform = Transform3D(-2.6226832e-09, 0, 0.06, 0, 0.07999999, 0, -0.059999995, 0, -2.6226832e-09, -0.016326908, 0.25933933, -0.00015324283)
 visible = false
 
-[node name="Pose_Triste" parent="Poses" index="4" unique_id=1370307433 instance=ExtResource("25_pvr5r")]
+[node name="Pose_Triste" parent="Poses" index="4" unique_id=1370307433 node_paths=PackedStringArray("hat_object_dic") instance=ExtResource("25_pvr5r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
 script = ExtResource("2_h71iv")
+estamos_en_ranking = true
+hat_object_dic = {
+ExtResource("11_f7wgt"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("12_2qhf8"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_hyqmt"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("9_dg61n"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("10_tu6uo"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("4_5jvui"): NodePath("Gorros/eduparty_conotrafico")
+}
 
 [node name="Cara2" type="Sprite3D" parent="Poses/Pose_Triste" index="0" unique_id=2138623596]
 transform = Transform3D(-1.8795898e-09, 0.031095175, 0.06906977, -1.110223e-16, 0.029700004, -0.07231436, -0.043, -1.3592133e-09, -3.0191352e-09, 0.07311247, 0.17872907, -0.002537147)
 texture = SubResource("CompressedTexture2D_67nnw")
 
-[node name="Marker3D" type="Marker3D" parent="Poses/Pose_Triste" index="1" unique_id=311823892]
-transform = Transform3D(1, -1.5482367e-08, -2.833744e-09, 1.5482367e-08, 0.9351715, 0.3541953, -2.833744e-09, -0.3541953, 0.9351715, -0.013916016, 0.25369263, -0.004520416)
-
-[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_Triste/Marker3D" index="0" unique_id=1105105695]
-transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
+[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_Triste" index="1" unique_id=1105105695]
+transform = Transform3D(0.19999999, -3.0964735e-09, -5.667493e-10, 3.0964733e-09, 0.18703428, 0.070839055, -5.667484e-10, -0.070839055, 0.18703428, -0.013916016, 0.2527485, -0.004162826)
 script = ExtResource("2_k2qbq")
 lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
 
@@ -1560,6 +1580,7 @@ visible = false
 
 [node name="eduparty_aureola" parent="Poses/Pose_Triste/Gorros" index="5" unique_id=1366072674 instance=ExtResource("5_5jvui")]
 transform = Transform3D(-2.6226832e-09, 0.034000088, 0.054311566, 1.110223e-16, 0.07241542, -0.025500067, -0.059999995, -1.4861911e-09, -2.3740339e-09, 0.052947994, 0.2534876, -0.00015324586)
+visible = false
 
 [editable path="Poses/Pose_NeutralNOArms"]
 [editable path="Poses/Pose_SuperMegaHappy"]

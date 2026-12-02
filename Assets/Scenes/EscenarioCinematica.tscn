@@ -45,10 +45,16 @@
 [ext_resource type="Material" uid="uid://xqov8i71wrmb" path="res://Assets/Shaders/new_shader_material.tres" id="41_ns0oi"]
 [ext_resource type="Shader" uid="uid://6q5tkwfriutl" path="res://Assets/Shaders/outline_learling.gdshader" id="42_s165w"]
 [ext_resource type="PackedScene" uid="uid://cdwfwgroqgcft" path="res://Assets/Prefabs/mr_tablero.tscn" id="44_s165w"]
+[ext_resource type="Resource" uid="uid://bpdtewmrpdjgq" path="res://Assets/Data/Data Gorros/gorro_cono.tres" id="44_sq3lf"]
 [ext_resource type="Texture2D" uid="uid://vief7w8cax3h" path="res://Assets/Art/UI/CajaDiálogoBocadillo.png" id="45_5gg2t"]
+[ext_resource type="Resource" uid="uid://cxasdr4lefnwy" path="res://Assets/Data/Data Gorros/gorro_gafas.tres" id="45_eic41"]
 [ext_resource type="Shader" uid="uid://dpclojcyrjuad" path="res://Assets/Shaders/outline.gdshader" id="45_l7y5e"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="46_l7y5e"]
+[ext_resource type="Resource" uid="uid://cfbg4gw6xg780" path="res://Assets/Data/Data Gorros/gorro_brote.tres" id="46_swbf2"]
 [ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="47_2cpya"]
+[ext_resource type="Resource" uid="uid://cim26cbqwtvei" path="res://Assets/Data/Data Gorros/gorro_lazo.tres" id="47_y0qyk"]
+[ext_resource type="Resource" uid="uid://i54vq861l3hl" path="res://Assets/Data/Data Gorros/gorro_alien.tres" id="48_2fska"]
+[ext_resource type="Resource" uid="uid://d288sd04trs8i" path="res://Assets/Data/Data Gorros/gorro_halo.tres" id="49_ielnx"]
 [ext_resource type="Script" uid="uid://dh8ke16iyb2gp" path="res://Assets/Scripts/Cinematica/paneo_cinematica.gd" id="50_72mpj"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
@@ -1386,8 +1392,48 @@ transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -18.599651, 16.360325, 18.414
 player = 1
 parent = true
 
-[node name="Pawn_002" parent="Learling_NOSHADER" index="0" unique_id=602905021]
+[node name="Pawn_002" parent="Learling_NOSHADER" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_6b4r4")
+
+[node name="Pose_SuperMegaHappy" parent="Learling_NOSHADER/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="1" unique_id=456561066 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("44_sq3lf"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("45_eic41"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("46_swbf2"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("47_y0qyk"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("48_2fska"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("49_ielnx"): NodePath("Gorros/eduparty_aureola")
+}
+
+[node name="Pose_MuyFeliz" parent="Learling_NOSHADER/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="2" unique_id=1674414383 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("49_ielnx"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("47_y0qyk"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("48_2fska"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("46_swbf2"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("45_eic41"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("44_sq3lf"): NodePath("Gorros/eduparty_conotrafico")
+}
+
+[node name="Pose_Neutra" parent="Learling_NOSHADER/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="3" unique_id=1004145180 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("44_sq3lf"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("45_eic41"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("46_swbf2"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("48_2fska"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("47_y0qyk"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("49_ielnx"): NodePath("Gorros/eduparty_aureola")
+}
+
+[node name="Pose_Triste" parent="Learling_NOSHADER/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="4" unique_id=1370307433 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("49_ielnx"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("47_y0qyk"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("48_2fska"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("46_swbf2"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("45_eic41"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("44_sq3lf"): NodePath("Gorros/eduparty_conotrafico")
+}
 
 [node name="Learling2_NOSHADER" parent="." unique_id=1268214213 instance=ExtResource("40_kl8ec")]
 transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -20.03627, 16.360325, 19.30055)
@@ -1412,7 +1458,7 @@ script = ExtResource("39_kl8ec")
 [node name="mr_tablero" parent="AnimationPlayer" unique_id=1047363787 instance=ExtResource("44_s165w")]
 transform = Transform3D(-0.68954325, 0, 0.7242445, 0, 1, 0, -0.7242445, 0, -0.68954325, -27.214579, 16.7902, 19.428484)
 
-[node name="Cube" parent="AnimationPlayer/mr_tablero/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1047363787, 956557193) index="0" unique_id=1796228396]
+[node name="Cube" parent="AnimationPlayer/mr_tablero/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1047363787, 1820205319) index="0" unique_id=397896313]
 mesh = SubResource("ArrayMesh_2cpya")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="AnimationPlayer" unique_id=1336878557]
