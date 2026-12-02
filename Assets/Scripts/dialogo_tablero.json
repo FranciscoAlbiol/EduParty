@@ -1,0 +1,34 @@
+{
+	"start": {
+		"name": " ",
+		"text": "¡Hola de nuevo, pequeños Learlings!",
+		"next": "1"
+	},
+	"1": {
+		"name": " ",
+		"text": "Antes de comenzar a jugar, será mejor que os explique las reglas.",
+		"next": "2"
+	},
+	"2": {
+		"name": " ",
+		"text": "Deberéis lanzar los dados para abriros paso hasta la última casilla del tablero, donde os espera una prueba final para demostrar quién ha estado más atento en clase.",
+		"next": "3"
+	},
+	"3": {
+		"name": " ",
+		"text": "En cada ronda, competiréis en un minijuego para conseguir un dado extra que puede sumar hasta 6 o 4 casillas. El último en completar el minijuego, recibirá un dado que resta hasta 4 casillas.",
+		"next": "4"
+	},
+	
+	"4": {
+		"name": " ",
+		"text": "Para avanzar, tiraréis vuestros dados por turnos. Si tenéis un dado extra, también lo lanzaréis.",
+		"next": "final"
+	},
+	
+	"final": {
+		"name": " ",
+		"text": "El primer Learling que llegue a la cima y supere el reto final ganará la partida de hoy.",
+		
+	}
+}

@@ -1,6 +1,8 @@
 
 extends AnimationPlayer
 
+signal cinematica_terminada
+
 @onready var tablero = $mr_tablero/AnimationPlayer
 @onready var frase = $CanvasLayer/Label
 @onready var fondo = $CanvasLayer/CajaDiálogoBocadillo
@@ -16,31 +18,39 @@ func _ready():
 func iniciar_ciclo_tablero():
 	frase.hide()
 	fondo.hide()
+
+	# Comenzar idle
+	tablero.play("idle_float")
+	await esperar_fin_de_ciclo("idle_float", 13.0)
+
+	# Comenzar a hablar
+	tablero.play("talk")
+	mostrar_frase()
+
+	# Hablar al menos 5 segundos y esperar al final del ciclo
+	await esperar_fin_de_ciclo("talk", 2.5)
+
+	# Volver a idle desde el principio
+	tablero.play("idle_float")
 	
-	var leaving_scene = false
-	while not leaving_scene:
-		# Reproducir idle y esperar a que termine su ciclo
-		tablero.play("idle_float")
-		await esperar_fin_de_ciclo("idle_float", 13.0)
-
-		# Empezar a hablar y mostrar el diálogo
-		tablero.play("talk")
-		mostrar_frase()
-
-		# Esperar al menos 5 segundos y terminar el ciclo de talk
-		await esperar_fin_de_ciclo("talk", 5.0)
-
-		# Ocultar el diálogo
-		frase.hide()
-		fondo.hide()
-		
-		leaving_scene = true
-		
-	#cambiar de escena
-	await get_tree().create_timer(1.0).timeout
-	await TransicionCirculo.play_animation()
 	await get_tree().create_timer(2.0).timeout
-	get_tree().change_scene_to_packed(escena_a_cambiar)
+	# Ocultar diálogo
+	frase.hide()
+	fondo.hide()
+
+	# Esperar un segundo en idle
+	await get_tree().create_timer(2.0).timeout
+	await TransicionFundido.play_animation()
+	await get_tree().create_timer(1.0).timeout
+	# Avisar de que la cinemática ha terminado
+	cinematica_terminada.emit()
+
+	# Esperar antes de la transición
+	#await get_tree().create_timer(1.0).timeout
+	#await TransicionCirculo.play_animation()
+	#await get_tree().create_timer(2.0).timeout
+
+	#get_tree().change_scene_to_packed(escena_a_cambiar)
 
 
 func esperar_fin_de_ciclo(nombre_anim: String, tiempo: float):
@@ -70,5 +80,5 @@ func mostrar_frase():
 		frase,
 		"visible_characters",
 		frase.get_total_character_count(),
-		4.0
+		3.0
 	)

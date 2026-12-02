@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://culuwrcny51pj"]
 
+[ext_resource type="Script" uid="uid://401w5l711p8x" path="res://Assets/Scripts/Cinematica/controlador_cinematica.gd" id="1_2cpya"]
 [ext_resource type="Script" uid="uid://coqr04di3irf7" path="res://Assets/Scenes/apply_shaders.gd" id="1_kl8ec"]
 [ext_resource type="PackedScene" uid="uid://b2kmslceht2t2" path="res://Assets/Art/3D Models/Entorno/eduparty_mesa_v2.glb" id="2_x45og"]
 [ext_resource type="PackedScene" uid="uid://cw0jmix2h6fdk" path="res://Assets/Art/3D Models/Entorno/eduparty_silla.glb" id="3_ns0oi"]
@@ -37,7 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://bso3de70oqaif" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_sun.glb" id="37_vhp42"]
 [ext_resource type="Texture2D" uid="uid://bifwjiy6740o2" path="res://Assets/Art/Images/cielov2.png" id="39_2f65w"]
 [ext_resource type="PackedScene" uid="uid://b7p7cy7mur88c" path="res://Assets/Art/3D Models/eduparty_aulaFinalv2.glb" id="39_dmcgm"]
-[ext_resource type="Script" uid="uid://dow4nfaryp2ix" path="res://Assets/Scripts/cinematica.gd" id="39_kl8ec"]
+[ext_resource type="Script" uid="uid://dow4nfaryp2ix" path="res://Assets/Scripts/Cinematica/cinematica.gd" id="39_kl8ec"]
 [ext_resource type="PackedScene" uid="uid://ct4icsfani8qj" path="res://Assets/Art/3D Models/eduparty_puertaDerv3.glb" id="40_gglxt"]
 [ext_resource type="PackedScene" uid="uid://bqbaw474vbxub" path="res://Assets/Prefabs/Learling_Prefab.tscn" id="40_kl8ec"]
 [ext_resource type="PackedScene" uid="uid://cg4sp6d6acfjc" path="res://Assets/Art/3D Models/eduparty_puertaIzqv3.glb" id="41_5hvm3"]
@@ -48,6 +49,7 @@
 [ext_resource type="Shader" uid="uid://dpclojcyrjuad" path="res://Assets/Shaders/outline.gdshader" id="45_l7y5e"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="46_l7y5e"]
 [ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="47_2cpya"]
+[ext_resource type="Script" uid="uid://dh8ke16iyb2gp" path="res://Assets/Scripts/Cinematica/paneo_cinematica.gd" id="50_72mpj"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 ambient_light_source = 2
@@ -134,7 +136,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../aula_base/eduparty_puertaDerv3_NOSHADER:rotation")
+tracks/3/path = NodePath("../aula_base/eduparty_puertaIzqv3_NOSHADER:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -146,127 +148,127 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../aula_base/eduparty_puertaIzqv3_NOSHADER:rotation")
+tracks/4/path = NodePath("../Cielo:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, -1.5707964, 0)]
+"values": [Vector3(-29.366852, 23.009266, -106.712776)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../Cielo:position")
+tracks/5/path = NodePath("../Cielo:modulate")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-29.366852, 23.009266, -106.712776)]
+"values": [Color(0.75686276, 1, 1, 1)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../Cielo:modulate")
+tracks/6/path = NodePath("../aula_base/DirectionalLight3D:light_color")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0.75686276, 1, 1, 1)]
+"values": [Color(0.96862745, 0.7647059, 0.48235294, 1)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("../aula_base/DirectionalLight3D:light_color")
+tracks/7/path = NodePath("../aula_base/SpotLight3D13:light_color")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0.96862745, 0.7647059, 0.48235294, 1)]
+"values": [Color(0.97394377, 0.77291393, 0, 1)]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("../aula_base/SpotLight3D13:light_color")
+tracks/8/path = NodePath("../aula_base/SpotLight3D15:light_color")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0.97394377, 0.77291393, 0, 1)]
+"values": [Color(0.90982044, 0.8040663, 1.1551381e-06, 1)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("../aula_base/SpotLight3D15:light_color")
+tracks/9/path = NodePath("../Learling_NOSHADER:position")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0.90982044, 0.8040663, 1.1551381e-06, 1)]
+"values": [Vector3(-18.599651, 16.360325, 18.414682)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("../Learling_NOSHADER:position")
+tracks/10/path = NodePath("../Learling2_NOSHADER:position")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-18.599651, 16.360325, 18.414682)]
+"values": [Vector3(-20.03627, 16.360325, 19.30055)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("../Learling2_NOSHADER:position")
+tracks/11/path = NodePath("../Learling3_NOSHADER:position")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-20.03627, 16.360325, 19.30055)]
+"values": [Vector3(-21.74953, 16.360325, 17.909534)]
 }
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("../Learling3_NOSHADER:position")
+tracks/12/path = NodePath("../Learling4_NOSHADER:position")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-21.74953, 16.360325, 17.909534)]
+"values": [Vector3(-17.435677, 16.360325, 17.909534)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("../Learling4_NOSHADER:position")
+tracks/13/path = NodePath("../aula_base/eduparty_puertaDerv3_NOSHADER:rotation")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-17.435677, 16.360325, 17.909534)]
+"values": [Vector3(0, -1.5707964, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_847k2"]
 resource_name = "cinematica_aula"
-length = 24.0
+length = 30.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -306,134 +308,134 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../aula_base/eduparty_puertaDerv3_NOSHADER:rotation")
-tracks/3/interp = 2
+tracks/3/path = NodePath("../aula_base/eduparty_puertaIzqv3_NOSHADER:rotation")
+tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(4.2666664, 6.8666663, 10.5),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(4.2666664, 6.8676744, 10.5, 28.566668, 29.833334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, -1.5707964, 0), Vector3(0, -1.5707964, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, -1.5707964, 0), Vector3(0, -1.5707964, 0), Vector3(0, -3.1415927, 0), Vector3(0, -3.1415927, 0), Vector3(0, -1.5707964, 0)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../aula_base/eduparty_puertaIzqv3_NOSHADER:rotation")
+tracks/4/path = NodePath("../Cielo:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(4.2666664, 6.8676744, 10.5),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, -1.5707964, 0), Vector3(0, -1.5707964, 0), Vector3(0, -3.1415927, 0)]
+"values": [Vector3(-29.366852, 23.009266, -106.712776), Vector3(-29.366852, 41.25304, -106.712776)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../Cielo:position")
+tracks/5/path = NodePath("../Cielo:modulate")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0, 4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-29.366852, 23.009266, -106.712776), Vector3(-29.366852, 41.25304, -106.712776)]
+"values": [Color(0.75686276, 1, 1, 1), Color(1, 1, 0.8570065, 1)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../Cielo:modulate")
+tracks/6/path = NodePath("../aula_base/DirectionalLight3D:light_color")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0, 4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.75686276, 1, 1, 1), Color(1, 1, 0.8570065, 1)]
+"values": [Color(1, 1, 1, 1), Color(0.96862745, 0.7647059, 0.48235294, 1)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("../aula_base/DirectionalLight3D:light_color")
+tracks/7/path = NodePath("../aula_base/SpotLight3D13:light_color")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0, 4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(0.96862745, 0.7647059, 0.48235294, 1)]
+"values": [Color(0.7647059, 1, 1, 1), Color(0.97394377, 0.77291393, 0, 1)]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("../aula_base/SpotLight3D13:light_color")
+tracks/8/path = NodePath("../aula_base/SpotLight3D15:light_color")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
 "times": PackedFloat32Array(0, 4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.7647059, 1, 1, 1), Color(0.97394377, 0.77291393, 0, 1)]
+"values": [Color(0.6156863, 1, 1, 1), Color(0.90982044, 0.8040663, 1.1551381e-06, 1)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("../aula_base/SpotLight3D15:light_color")
+tracks/9/path = NodePath("../Learling_NOSHADER:position")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(0.6156863, 1, 1, 1), Color(0.90982044, 0.8040663, 1.1551381e-06, 1)]
-}
-tracks/10/type = "value"
-tracks/10/imported = false
-tracks/10/enabled = true
-tracks/10/path = NodePath("../Learling_NOSHADER:position")
-tracks/10/interp = 1
-tracks/10/loop_wrap = true
-tracks/10/keys = {
 "times": PackedFloat32Array(20.583332, 20.813332, 21.02333, 21.27, 21.5, 21.71, 21.879997, 22.109997, 22.319998, 22.566666, 22.796665, 23.006666),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(-18.599651, 16.360325, 18.414682), Vector3(-18.599651, 17.099047, 18.414682), Vector3(-18.6, 16.3, 18.415), Vector3(-18.599651, 16.360325, 18.414682), Vector3(-18.599651, 17.099047, 18.414682), Vector3(-18.6, 16.3, 18.415), Vector3(-18.599651, 16.360325, 18.414682), Vector3(-18.599651, 17.099047, 18.414682), Vector3(-18.6, 16.3, 18.415), Vector3(-18.599651, 16.360325, 18.414682), Vector3(-18.599651, 17.099047, 18.414682), Vector3(-18.6, 16.3, 18.415)]
 }
-tracks/11/type = "value"
-tracks/11/imported = false
-tracks/11/enabled = true
-tracks/11/path = NodePath("../Learling2_NOSHADER:position")
-tracks/11/interp = 1
-tracks/11/loop_wrap = true
-tracks/11/keys = {
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../Learling2_NOSHADER:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
 "times": PackedFloat32Array(20.155579, 20.335579, 20.5, 20.655579, 20.835579, 21, 21.166664, 21.346664, 21.511086, 21.666664, 21.846664, 22.011086, 22.166664, 22.346664, 22.511086),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(-20.03627, 16.360325, 19.30055), Vector3(-20.036, 17, 19.301), Vector3(-20.036, 16.36, 19.301), Vector3(-20.03627, 16.360325, 19.30055), Vector3(-20.036, 17, 19.301), Vector3(-20.036, 16.36, 19.301), Vector3(-20.03627, 16.360325, 19.30055), Vector3(-20.036, 17, 19.301), Vector3(-20.036, 16.36, 19.301), Vector3(-20.03627, 16.360325, 19.30055), Vector3(-20.036, 17, 19.301), Vector3(-20.036, 16.36, 19.301), Vector3(-20.03627, 16.360325, 19.30055), Vector3(-20.036, 17, 19.301), Vector3(-20.036, 16.36, 19.301)]
 }
-tracks/12/type = "value"
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/path = NodePath("../Learling3_NOSHADER:position")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/keys = {
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../Learling3_NOSHADER:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
 "times": PackedFloat32Array(20.313465, 20.463467, 20.633467, 20.813332, 20.963333, 21.133331, 21.283466, 21.433468, 21.603466, 21.783333, 21.933332, 22.079998, 22.229998, 22.4, 22.579863, 22.729864, 22.899864),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(-21.74953, 16.360325, 17.909534), Vector3(-21.75, 17, 17.91), Vector3(-21.75, 16.36, 17.91), Vector3(-21.74953, 16.360325, 17.909534), Vector3(-21.75, 17, 17.91), Vector3(-21.75, 16.36, 17.91), Vector3(-21.74953, 16.360325, 17.909534), Vector3(-21.75, 17, 17.91), Vector3(-21.75, 16.36, 17.91), Vector3(-21.74953, 16.360325, 17.909534), Vector3(-21.75, 16.36, 17.91), Vector3(-21.74953, 16.360325, 17.909534), Vector3(-21.75, 17, 17.91), Vector3(-21.75, 16.36, 17.91), Vector3(-21.74953, 16.360325, 17.909534), Vector3(-21.75, 17, 17.91), Vector3(-21.75, 16.36, 17.91)]
 }
-tracks/13/type = "value"
-tracks/13/imported = false
-tracks/13/enabled = true
-tracks/13/path = NodePath("../Learling4_NOSHADER:position")
-tracks/13/interp = 1
-tracks/13/loop_wrap = true
-tracks/13/keys = {
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../Learling4_NOSHADER:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
 "times": PackedFloat32Array(20.699999, 20.833332, 20.966665, 21.099998, 21.233332, 21.366665, 21.499998, 21.633331, 21.766665, 21.899998),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(-17.435677, 16.360325, 17.909534), Vector3(-17.436, 17, 17.91), Vector3(-17.436, 16.36, 17.91), Vector3(-17.435677, 16.360325, 17.909534), Vector3(-17.435677, 16.360325, 17.909534), Vector3(-17.436, 17, 17.91), Vector3(-17.436, 16.36, 17.91), Vector3(-17.435677, 16.360325, 17.909534), Vector3(-17.436, 17, 17.91), Vector3(-17.436, 16.36, 17.91)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../aula_base/eduparty_puertaDerv3_NOSHADER:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(4.2667, 6.8677, 10.5, 28.5667, 29.8333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0), Vector3(0, -1.5707964, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -1.5707964, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2f65w"]
@@ -659,9 +661,18 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
+[sub_resource type="Curve3D" id="Curve3D_w8d5f"]
+_data = {
+"points": PackedVector3Array(-12.040842, -5.2485714, 2.248929, 12.040842, 5.2485714, -2.248929, -1.8622646, 0.465374, -2.0486813, -13.495164, 0.21486282, 1.5637302, 13.495164, -0.21486282, -1.5637302, 10.647405, 0.13603783, -28.029985, -10.494598, -1.6126461, -4.1513515, 10.494598, 1.6126461, 4.1513515, 29.357285, -1.5708923, -6.2960286, -1.7937126, -2.0162354, 17.216843, 1.7937126, 2.0162354, -17.216843, 49.967075, 16.352587, -40.530632, 15.343964, 1.4617882, 7.2195816, -15.343964, -1.4617882, -7.2195816, 31.472855, 15.229761, -85.77923, 3.6143475, 0.8994942, 4.740631, -3.6143475, -0.8994942, -4.740631, 6.2684717, 12.442453, -101.52826),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
 [node name="Cinematica" type="Node3D" unique_id=1202658471]
+script = ExtResource("1_2cpya")
 
 [node name="aula_ordenada" type="Node3D" parent="." unique_id=1734910157]
+visible = false
 script = ExtResource("1_kl8ec")
 
 [node name="eduparty_mesa_v9" parent="aula_ordenada" unique_id=787773222 instance=ExtResource("2_x45og")]
@@ -782,7 +793,6 @@ transform = Transform3D(-0.9477519, 0, -0.06531966, 0, 0.9500002, 0, 0.06531966,
 transform = Transform3D(0.4097724, 0, 0.013661191, 0, 0.41000003, 0, 0.013661191, 0, -0.4097724, -65.45691, 14.808519, -66.856186)
 
 [node name="aula_tablero" type="Node3D" parent="." unique_id=1650468638]
-visible = false
 script = ExtResource("1_kl8ec")
 
 [node name="eduparty_mesa_v2" parent="aula_tablero" unique_id=1133606606 instance=ExtResource("2_x45og")]
@@ -1237,7 +1247,7 @@ transform = Transform3D(5, 0, 0, 0, -2.1855695e-07, 5, 0, -5, -2.1855695e-07, 11
 transform = Transform3D(-4.152582e-07, 0, -9.5, 0, 9.5, 0, 9.5, 0, -4.152582e-07, -22.905586, 0, -42.01831)
 
 [node name="eduparty_puertaDerv3_NOSHADER" parent="aula_base" unique_id=1867650075 instance=ExtResource("40_gglxt")]
-transform = Transform3D(-4.1569533e-07, 0, -9.51, 0, 9.51, 0, 9.51, 0, -4.1569533e-07, -37.700615, 15.942081, 13.654641)
+transform = Transform3D(-4.1569527e-07, 0, -9.509999, 0, 9.509999, 0, 9.509999, 0, -4.1569527e-07, -37.700615, 15.942081, 13.654641)
 
 [node name="eduparty_puertaIzqv3_NOSHADER" parent="aula_base" unique_id=1035189988 instance=ExtResource("41_5hvm3")]
 transform = Transform3D(-4.1569533e-07, 0, -9.51, 0, 9.51, 0, 9.51, 0, -4.1569533e-07, -8.510508, 15.942081, 13.654643)
@@ -1376,7 +1386,7 @@ transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -18.599651, 16.360325, 18.414
 player = 1
 parent = true
 
-[node name="Pawn_002" parent="Learling_NOSHADER" index="0" unique_id=989205438]
+[node name="Pawn_002" parent="Learling_NOSHADER" index="0" unique_id=602905021]
 mesh = SubResource("ArrayMesh_6b4r4")
 
 [node name="Learling2_NOSHADER" parent="." unique_id=1268214213 instance=ExtResource("40_kl8ec")]
@@ -1402,7 +1412,7 @@ script = ExtResource("39_kl8ec")
 [node name="mr_tablero" parent="AnimationPlayer" unique_id=1047363787 instance=ExtResource("44_s165w")]
 transform = Transform3D(-0.68954325, 0, 0.7242445, 0, 1, 0, -0.7242445, 0, -0.68954325, -27.214579, 16.7902, 19.428484)
 
-[node name="Cube" parent="AnimationPlayer/mr_tablero/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1047363787, 1820205319) index="0" unique_id=397896313]
+[node name="Cube" parent="AnimationPlayer/mr_tablero/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1047363787, 956557193) index="0" unique_id=1796228396]
 mesh = SubResource("ArrayMesh_2cpya")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="AnimationPlayer" unique_id=1336878557]
@@ -1424,6 +1434,19 @@ theme_override_fonts/font = ExtResource("47_2cpya")
 theme_override_font_sizes/font_size = 30
 text = "Ha llegado la hora...
 ¿Habéis estado atentos?"
+
+[node name="Path3D" type="Path3D" parent="." unique_id=1423628872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.638233, 23.434675, 10.098267)
+curve = SubResource("Curve3D_w8d5f")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=1648623641]
+transform = Transform3D(0.18359458, -0.3871509, -0.9035213, 0, 0.9191535, -0.39384258, 0.9829717, 0.07231013, 0.16875522, -1.8622646, 0.465374, -2.0486813)
+script = ExtResource("50_72mpj")
+
+[node name="Camera3D_paneo" type="Camera3D" parent="Path3D/PathFollow3D" unique_id=1790039331]
+
+[node name="PuntoObjetivo" type="Marker3D" parent="." unique_id=1234862281]
+transform = Transform3D(0.9998267, 0.01861466, 0, -0.01861466, 0.9998267, 0, 0, 0, 1, -5.3231983, 19.247728, -34.068024)
 
 [editable path="Learling_NOSHADER"]
 [editable path="Learling_NOSHADER/Poses/Pose_NeutralNOArms"]
