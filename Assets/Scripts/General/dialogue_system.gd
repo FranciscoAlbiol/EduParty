@@ -2,6 +2,8 @@ extends CanvasLayer
 class_name Dialogue_Manager
 
 signal new_letter
+signal texto_iniciado
+signal texto_terminado
 
 var currently_talking : bool = false
 var choice_active : bool = false
@@ -17,6 +19,7 @@ var voice_pitch : float = 0.7
 
 @onready var text_label: RichTextLabel = $DialogueBox/TextLabel
 @onready var name_tag: Label = $DialogueBox/NamePlate/NameLabel
+
 
 var scene_changing := false
 
@@ -42,6 +45,7 @@ func _ready() -> void:
 	
 	add_child(dialogue_Audioplayer)
 	add_child(button_Audioplayer)
+	
 	visible = false
 	
 func _input(event: InputEvent) -> void:
@@ -72,10 +76,10 @@ func get_json(source: String):
 		print("File found")
 		
 	current_dialogue = JSON.parse_string(json_text)
-	
-	start_dialogue()
+
 	await get_tree().process_frame
 	currently_talking = true
+	start_dialogue()
 
 
 func load_block(block : Dictionary):
@@ -93,12 +97,12 @@ func load_block(block : Dictionary):
 		if typing_tween and typing_tween.is_running():
 			typing_tween.kill()
 		
-			text_label.text = block["text"]
-			text_label.visible_characters = 0
+		text_label.text = block["text"]
+		text_label.visible_characters = 0
 		
 		var total_characters = block["text"].length()
 		var duration = total_characters * text_speed
-		
+		texto_iniciado.emit()
 		typing_tween = create_tween()
 		var target_label 
 
@@ -110,6 +114,7 @@ func load_block(block : Dictionary):
 			total_characters,
 			duration
 		)
+		typing_tween.finished.connect(func(): texto_terminado.emit())
 	
 	if(block.has("name")):
 		name_tag.text = block["name"]
@@ -118,6 +123,8 @@ func load_block(block : Dictionary):
 		if not portraits.has(block["portrait"]):
 			print("picture not found in database: ", name)
 			return
+			
+
 
 func show_characters(new_char_count: int) -> void:
 	var target_label 
@@ -141,6 +148,7 @@ func get_next_line():
 	if typing_tween and typing_tween.is_running():
 		typing_tween.kill()
 		text_label.visible_characters = -1 # -1: show all characters
+		texto_terminado.emit()
 		return
 		
 	if current_block.has("change_scene"):
