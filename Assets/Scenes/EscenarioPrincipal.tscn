@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ctia41gi6owv8" path="res://Assets/Art/3D Models/Entorno/eduparty_estuche.glb" id="7_6wp0v"]
 [ext_resource type="Texture2D" uid="uid://dt016py8nvfof" path="res://Assets/Art/Images/Poster1.png" id="7_34yso"]
 [ext_resource type="PackedScene" uid="uid://b6asbebowsv2t" path="res://Assets/Art/3D Models/Entorno/eduparty_lapiz.glb" id="8_ot477"]
+[ext_resource type="PackedScene" uid="uid://dyggg48o54ue7" path="res://Assets/Art/3D Models/Entorno/eduparty_libro_verde.glb" id="9_0rriv"]
 [ext_resource type="PackedScene" uid="uid://bk4db0vac4e31" path="res://Assets/Art/3D Models/Entorno/eduparty_eraser.glb" id="9_yqrhb"]
 [ext_resource type="PackedScene" uid="uid://btqyw5smtkgr2" path="res://Assets/Art/3D Models/Entorno/eduparty_casilla_blanca.glb" id="10_s3y4x"]
 [ext_resource type="PackedScene" uid="uid://u8t0a5f5pyjr" path="res://Assets/Art/3D Models/Entorno/eduparty_casilla_negra.glb" id="11_nhx6r"]
@@ -18,12 +19,15 @@
 [ext_resource type="PackedScene" uid="uid://1a3ksbdeadjs" path="res://Assets/Art/3D Models/Entorno/eduparty_libro_v2.glb" id="15_sm50p"]
 [ext_resource type="PackedScene" uid="uid://b4giwtcfehkux" path="res://Assets/Art/3D Models/Entorno/eduparty_volcan.glb" id="16_v663d"]
 [ext_resource type="PackedScene" uid="uid://cqykskob3xuip" path="res://Assets/Art/3D Models/eduparty_techoaula.glb" id="17_yqrhb"]
+[ext_resource type="PackedScene" uid="uid://b724je584kyhe" path="res://Assets/Art/3D Models/Entorno/eduparty_libro_azul.glb" id="18_faxnh"]
 [ext_resource type="PackedScene" uid="uid://c2ya3hagtuidm" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_neptune.glb" id="18_tdf26"]
 [ext_resource type="PackedScene" uid="uid://cps54c88sek4m" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_AA_cuerda_planetas.glb" id="19_jgvcg"]
+[ext_resource type="PackedScene" uid="uid://cagi4hb1cd04j" path="res://Assets/Art/3D Models/Entorno/eduparty_libro_magenta.glb" id="19_knugb"]
 [ext_resource type="Texture2D" uid="uid://danvn6diqe8i" path="res://Assets/Art/Images/Poster2.png" id="19_vl4aj"]
 [ext_resource type="PackedScene" uid="uid://bacc1172s0au7" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_jupiter.glb" id="20_5dpgj"]
 [ext_resource type="Texture2D" uid="uid://d2jgm7frxrujv" path="res://Assets/Art/Images/DecoraciónPizarra.png" id="20_vl4aj"]
 [ext_resource type="Texture2D" uid="uid://djjewh2utj5u3" path="res://Assets/Art/Images/cieloatardecer.png" id="21_a3v87"]
+[ext_resource type="PackedScene" uid="uid://d3nxowrv67aod" path="res://Assets/Art/3D Models/Entorno/eduparty_libro_amarillo.glb" id="21_f6n3e"]
 [ext_resource type="PackedScene" uid="uid://dr45v3fwok68n" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_saturn.glb" id="21_mb8gh"]
 [ext_resource type="PackedScene" uid="uid://cvt8pua6toaru" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_earth.glb" id="22_pq53r"]
 [ext_resource type="PackedScene" uid="uid://cqdnwlv6dp6kw" path="res://Assets/Art/3D Models/Entorno/Planetas/eduparty_venus.glb" id="23_314q1"]
@@ -40,6 +44,8 @@
 [ext_resource type="PackedScene" uid="uid://b15yu20xveusr" path="res://Assets/Art/3D Models/mr_tablero.glb" id="39_a3v87"]
 [ext_resource type="PackedScene" uid="uid://ct4icsfani8qj" path="res://Assets/Art/3D Models/eduparty_puertaDerv3.glb" id="39_vl4aj"]
 [ext_resource type="PackedScene" uid="uid://cg4sp6d6acfjc" path="res://Assets/Art/3D Models/eduparty_puertaIzqv3.glb" id="40_datb4"]
+[ext_resource type="PackedScene" uid="uid://bncn6vov7n5it" path="res://Assets/Art/3D Models/Entorno/eduparty_mesaProfe.glb" id="45_4ummq"]
+[ext_resource type="PackedScene" uid="uid://d4kmlnv15ocgx" path="res://Assets/Art/3D Models/Entorno/Remling.glb" id="46_faxnh"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 ambient_light_source = 2
@@ -143,11 +149,20 @@ transform = Transform3D(-0.14372253, 0, -0.13908204, 0, 0.19999993, 0, 0.1390820
 [node name="eduparty_lapiz2" parent="aula_tablero" unique_id=1641217218 instance=ExtResource("8_ot477")]
 transform = Transform3D(-0.052984223, -0.0024931799, -0.19283786, 0.0021509123, 0.19996321, -0.0031762882, 0.19284196, -0.0029153633, -0.052947678, 2.5331178, 15.007539, 8.567308)
 
+[node name="eduparty_libro_verde" parent="aula_tablero" unique_id=1290090475 instance=ExtResource("9_0rriv")]
+transform = Transform3D(0.2427641, 2.1223112e-08, -0.33040214, -3.5843335e-08, 0.41, 0, -0.33040214, -2.8884674e-08, -0.2427641, -17.654634, 13.250891, -19.969448)
+
 [node name="eduparty_eraser" parent="aula_tablero" unique_id=538908027 instance=ExtResource("9_yqrhb")]
 transform = Transform3D(0.25867257, 0, 0.09334613, 0, 0.275, 0, -0.09334613, 0, 0.25867257, -27.514378, 14.753061, -5.436554)
 
 [node name="eduparty_eraser2" parent="aula_tablero" unique_id=930653463 instance=ExtResource("9_yqrhb")]
 transform = Transform3D(0.26671898, 0, -0.06697752, 0, 0.275, 0, 0.06697752, 0, 0.26671898, -26.577518, 14.753061, -4.9747214)
+
+[node name="eduparty_eraser9" parent="aula_tablero" unique_id=399797475 instance=ExtResource("9_yqrhb")]
+transform = Transform3D(0.25867257, 0, 0.09334613, 0, 0.275, 0, -0.09334613, 0, 0.25867257, -45.592197, 12.806107, 7.0682936)
+
+[node name="eduparty_eraser10" parent="aula_tablero" unique_id=402430507 instance=ExtResource("9_yqrhb")]
+transform = Transform3D(0.26671898, 0, -0.06697752, 0, 0.275, 0, 0.06697752, 0, 0.26671898, -44.65534, 12.806107, 8.314154)
 
 [node name="eduparty_eraser7" parent="aula_tablero" unique_id=786413296 instance=ExtResource("9_yqrhb")]
 transform = Transform3D(0.21968529, 0, 0.16541886, 0, 0.275, 0, -0.16541886, 0, 0.21968529, 9.886699, 13.541809, -4.87826)
@@ -401,20 +416,11 @@ transform = Transform3D(-0.99995214, 0, -0.009780936, 0, 1, 0, 0.009780936, 0, -
 [node name="eduparty_teclado" parent="aula_tablero" unique_id=545689303 instance=ExtResource("14_ot477")]
 transform = Transform3D(0.0021371394, 0, -0.5999962, 0, 0.59999996, 0, 0.5999962, 0, 0.0021371394, 9.736408, 13.528196, -9.38521)
 
-[node name="eduparty_libro_v2" parent="aula_tablero" unique_id=1442592363 instance=ExtResource("15_sm50p")]
-transform = Transform3D(-0.30714965, 0, -0.27158624, 0, 0.41, 0, -0.27158624, 0, 0.30714965, -22.684921, 14.110163, -29.31054)
-
-[node name="eduparty_libro_v7" parent="aula_tablero" unique_id=864363806 instance=ExtResource("15_sm50p")]
-transform = Transform3D(0.2427641, 0, -0.33040214, 0, 0.41, 0, -0.33040214, 0, -0.2427641, -17.654634, 13.250891, -19.969448)
-
 [node name="eduparty_libro_v4" parent="aula_tablero" unique_id=1911628072 instance=ExtResource("15_sm50p")]
 transform = Transform3D(0.09808805, 0, -0.39809382, 0, 0.41, 0, -0.39809382, 0, -0.09808805, -26.553415, 14.145031, -3.2023978)
 
 [node name="eduparty_libro_v5" parent="aula_tablero" unique_id=931797322 instance=ExtResource("15_sm50p")]
 transform = Transform3D(0.40111896, 0, 0.08487394, 0, 0.41000006, 0, 0.08487394, 0, -0.40111896, -19.590227, 14.145031, -53.04087)
-
-[node name="eduparty_libro_v3" parent="aula_tablero" unique_id=1787664984 instance=ExtResource("15_sm50p")]
-transform = Transform3D(0.40994385, 0, 0.0067840377, 0.0065828706, 0.09910387, -0.39778772, 0.0016398155, -0.39784217, -0.09909029, -2.1529694, 15.358675, 12.3498)
 
 [node name="eduparty_crayon3" parent="aula_tablero" unique_id=1208699444 instance=ExtResource("30_datb4")]
 transform = Transform3D(0.11291328, 0, -0.2779399, 0, 0.29999995, 0, 0.2779399, 0, 0.11291328, -18.185944, 13.869938, -26.071709)
@@ -444,7 +450,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.81416, 0.28920746, -25.19
 transform = Transform3D(-4, 0, 3.496911e-07, 0, 4, 0, -3.496911e-07, 0, -4, -62.119987, 0, -25.469057)
 
 [node name="eduparty_libreta3" parent="aula_tablero" unique_id=141247820 instance=ExtResource("6_3dqtg")]
-transform = Transform3D(-0.93827087, 0, -0.14882211, 0, 0.95000017, 0, 0.14882211, 0, -0.93827087, -51.39851, 13.41713, -30.139715)
+transform = Transform3D(-0.93827087, 0, -0.14882211, 0, 0.95000017, 0, 0.14882211, 0, -0.93827087, -51.39851, 13.790036, -30.139715)
+
+[node name="eduparty_libro_v8" parent="aula_tablero/eduparty_libreta3" unique_id=960247791 instance=ExtResource("15_sm50p")]
+transform = Transform3D(1.773683e-08, -0.40577105, 0.058736295, 0.40999997, 1.7921673e-08, -6.064368e-16, 2.5674447e-09, -0.058736295, -0.40577114, 6.615711, 2.7435684, -42.90986)
+
+[node name="eduparty_libro_v11" parent="aula_tablero/eduparty_libreta3" unique_id=1807288736 instance=ExtResource("15_sm50p")]
+transform = Transform3D(0.0918803, -0.3952319, 0.058736242, 0.39935094, 0.09283787, 6.2306174e-09, 0.013299871, -0.057210654, -0.40577105, 1.9685249, 2.7435684, -43.58255)
+
+[node name="eduparty_libro_azul" parent="aula_tablero/eduparty_libreta3" unique_id=806209649 instance=ExtResource("18_faxnh")]
+transform = Transform3D(1.7736806e-08, -0.40577105, 0.058736295, 0.40999997, 1.7921678e-08, -1.9089427e-15, 2.5674427e-09, -0.058736287, -0.40577114, 3.996315, 2.7435684, -43.289017)
+
+[node name="eduparty_libro_magenta" parent="aula_tablero/eduparty_libreta3" unique_id=1936267408 instance=ExtResource("19_knugb")]
+transform = Transform3D(1.7736808e-08, -0.40577105, 0.0587363, 0.40999994, 1.7921678e-08, -2.4181274e-15, 2.5674414e-09, -0.05873628, -0.40577108, 7.985321, 2.7435684, -42.70191)
+
+[node name="eduparty_libro_verde" parent="aula_tablero/eduparty_libreta3" unique_id=563626860 instance=ExtResource("9_0rriv")]
+transform = Transform3D(1.7736806e-08, -0.40577105, 0.058736295, 0.40999997, 1.7921678e-08, -1.9089427e-15, 2.5674427e-09, -0.058736287, -0.40577114, 5.310192, 2.7435684, -43.098846)
 
 [node name="eduparty_estuche4" parent="aula_tablero" unique_id=1450382443 instance=ExtResource("7_6wp0v")]
 transform = Transform3D(-0.3076964, 0, -0.5725579, 0, 0.65, 0, 0.5725579, 0, -0.3076964, -55.851624, 13.561372, -84.818954)
@@ -461,6 +482,12 @@ transform = Transform3D(-0.14952633, 0, 0.23079622, 0, 0.275, 0, -0.23079622, 0,
 
 [node name="eduparty_crayon6" parent="aula_tablero" unique_id=1944363575 instance=ExtResource("30_datb4")]
 transform = Transform3D(-0.19535518, 0, -0.22767593, 0, 0.29999995, 0, 0.22767593, 0, -0.19535518, -59.39293, 13.869938, -19.157389)
+
+[node name="eduparty_libro_amarillo" parent="aula_tablero" unique_id=1194744340 instance=ExtResource("21_f6n3e")]
+transform = Transform3D(0.40994382, -1.2218951e-08, 0.006784044, 0.006582879, 0.09910397, -0.3977877, 0.0016398047, -0.39784214, -0.09909041, -2.1529694, 15.358675, 12.3498)
+
+[node name="eduparty_libro_magenta" parent="aula_tablero" unique_id=1818953845 instance=ExtResource("19_knugb")]
+transform = Transform3D(-0.30714965, -2.6851875e-08, -0.27158624, -3.584334e-08, 0.41, 0, -0.27158624, -2.3742825e-08, 0.30714965, -22.684921, 14.110163, -29.31054)
 
 [node name="eduparty_techoaula_NOSHADER" parent="." unique_id=1846724569 instance=ExtResource("17_yqrhb")]
 transform = Transform3D(-4.152582e-07, 0, -9.5, 0, 9.5, 0, 9.5, 0, -4.152582e-07, -22.905586, -30.536102, -42.01831)
@@ -638,3 +665,16 @@ transform = Transform3D(-4.1569533e-07, 0, -9.51, 0, 9.51, 0, 9.51, 0, -4.156953
 
 [node name="mr_tablero" parent="." unique_id=999396247 instance=ExtResource("39_a3v87")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.46912, 24.372759, -29.791452)
+visible = false
+
+[node name="eduparty_mesaProfe" parent="." unique_id=2063600107 instance=ExtResource("45_4ummq")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 19.762495, -1.9073486e-06, -76.617165)
+
+[node name="eduparty_silla19" parent="." unique_id=643010606 instance=ExtResource("5_vlhcy")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 30.52072, 0, -80.75838)
+
+[node name="eduparty_libreta9" parent="." unique_id=527232827 instance=ExtResource("6_3dqtg")]
+transform = Transform3D(0.47094524, 0, -0.82505184, 0, 0.95000017, 0, 0.82505184, 0, 0.47094524, 23.788424, 16.346153, -83.06928)
+
+[node name="Remling" parent="." unique_id=2007767750 instance=ExtResource("46_faxnh")]
+transform = Transform3D(8.74747, 0, -2.1170216, 0, 9, 0, 2.1170216, 0, 8.74747, -35.780426, 26.778078, -90.43117)

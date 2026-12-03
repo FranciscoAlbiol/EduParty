@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://coav3hnj20ewj" path="res://Assets/Art/3D Models/Learlings/Learning_NeutralNOArms.glb" id="15_ta6pq"]
 [ext_resource type="PackedScene" uid="uid://8urwitxvalss" path="res://Assets/Art/3D Models/Learlings/Learning_SuperMegaHappy_MasGrande.glb" id="20_j6acl"]
 [ext_resource type="Material" uid="uid://b0n10v7od1of6" path="res://Assets/Shaders/Shader_Learling.tres" id="21_ta6pq"]
+[ext_resource type="PackedScene" uid="uid://bchl5j27s54sm" path="res://Assets/Art/3D Models/Gorritos/GLB/eduparty_diademaAlien.glb" id="22_51oi3"]
 [ext_resource type="PackedScene" uid="uid://dbw116inpoh57" path="res://Assets/Art/3D Models/Learlings/Learning_HappyArmUp_MasGrande.glb" id="23_wek8j"]
 [ext_resource type="PackedScene" uid="uid://wdugdmhynk4h" path="res://Assets/Art/3D Models/Learlings/Learning_NeutralArms.glb" id="24_07hp1"]
 [ext_resource type="PackedScene" uid="uid://drnw3t5bm4qj" path="res://Assets/Art/3D Models/Learlings/Learning_Triste.glb" id="25_pvr5r"]
@@ -1309,43 +1310,63 @@ script = ExtResource("2_h71iv")
 visible = false
 mesh = SubResource("ArrayMesh_waioq")
 
-[node name="Hat" type="MeshInstance3D" parent="." index="1" unique_id=673378585]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.25268304, 0)
+[node name="Marker3D" type="Marker3D" parent="." index="1" unique_id=286548300]
+transform = Transform3D(1, -1.5482367e-08, -2.833744e-09, 1.5482367e-08, 0.9351715, 0.3541953, -2.833744e-09, -0.3541953, 0.9351715, -0.013916016, 0.25369263, -0.004520416)
+visible = false
+
+[node name="Hat" type="MeshInstance3D" parent="Marker3D" index="0" unique_id=1414672225]
+transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
 script = ExtResource("2_k2qbq")
 lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
 
 [node name="eduparty_aureola" parent="." index="2" unique_id=452686837 instance=ExtResource("5_5jvui")]
-transform = Transform3D(0.06, 0, 0, 0, 0.08, 0, 0, 0, 0.06, 0, 0.2655188, 0)
+transform = Transform3D(-2.6226834e-09, 0, 0.06, 8.881784e-16, 0.07999999, 0, -0.059999995, 0, -2.6226832e-09, 0, 0.2655188, 0)
 visible = false
 
 [node name="Poses" type="Node3D" parent="." index="3" unique_id=246131809]
 
 [node name="Pose_NeutralNOArms" parent="Poses" index="0" unique_id=1147478177 instance=ExtResource("15_ta6pq")]
+visible = false
 script = ExtResource("2_h71iv")
 
 [node name="Pawn_003" parent="Poses/Pose_NeutralNOArms" index="0" unique_id=1596998933]
 mesh = SubResource("ArrayMesh_x4bej")
 
-[node name="Cara2" type="Sprite3D" parent="Poses/Pose_NeutralNOArms" index="1" unique_id=451613053]
+[node name="Marker3D" type="Marker3D" parent="Poses/Pose_NeutralNOArms" index="1" unique_id=1545765710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25369263, 0)
+
+[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_NeutralNOArms/Marker3D" index="0" unique_id=830688509]
+transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
+script = ExtResource("2_k2qbq")
+lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
+
+[node name="Cara2" type="Sprite3D" parent="Poses/Pose_NeutralNOArms" index="2" unique_id=451613053]
 transform = Transform3D(0.043, 0, 0, 0, 0.043, 0, 0, 0, 0.1, 0.0025371436, 0.21480085, 0.04528044)
 texture = SubResource("CompressedTexture2D_ta6pq")
 
 [node name="Pose_SuperMegaHappy" parent="Poses" index="1" unique_id=456561066 instance=ExtResource("20_j6acl")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
-visible = false
 script = ExtResource("2_h71iv")
 
 [node name="Cara3" type="Sprite3D" parent="Poses/Pose_SuperMegaHappy" index="0" unique_id=807794937]
 transform = Transform3D(-1.8683335e-09, -0.018974733, 0.0897373, -0.00469894, 0.038355954, 0.043863017, -0.042742487, -0.0042167013, -0.0048221303, 0.02880095, 0.22445966, -0.003063573)
 texture = SubResource("CompressedTexture2D_wek8j")
 
-[node name="hand_l_003" parent="Poses/Pose_SuperMegaHappy" index="1" unique_id=144454194]
+[node name="Marker3D" type="Marker3D" parent="Poses/Pose_SuperMegaHappy" index="1" unique_id=86025771]
+transform = Transform3D(-4.371139e-08, -0.35347486, 0.93544406, 0, 0.93544406, 0.35347486, -1, 1.5450876e-08, -4.0889557e-08, -0.042266846, 0.23757935, -0.004659651)
+
+[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_SuperMegaHappy/Marker3D" index="0" unique_id=1319025231]
+transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
+script = ExtResource("2_k2qbq")
+lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
+
+[node name="hand_l_003" parent="Poses/Pose_SuperMegaHappy" index="2" unique_id=144454194]
 mesh = SubResource("ArrayMesh_67nnw")
 
-[node name="hand_r_003" parent="Poses/Pose_SuperMegaHappy" index="2" unique_id=1156804608]
+[node name="hand_r_003" parent="Poses/Pose_SuperMegaHappy" index="3" unique_id=1156804608]
 mesh = SubResource("ArrayMesh_r523b")
 
-[node name="Pawn_005" parent="Poses/Pose_SuperMegaHappy" index="3" unique_id=772126581]
+[node name="Pawn_005" parent="Poses/Pose_SuperMegaHappy" index="4" unique_id=772126581]
 mesh = SubResource("ArrayMesh_p6u2i")
 
 [node name="Pose_MuyFeliz" parent="Poses" index="2" unique_id=1674414383 instance=ExtResource("23_wek8j")]
@@ -1357,13 +1378,21 @@ script = ExtResource("2_h71iv")
 transform = Transform3D(-1.8094143e-09, -5.088e-10, -0.1, -0.011639987, 0.041394573, -1.110223e-16, 0.041394573, 0.011639987, -4.371139e-09, -0.04528044, 0.21480085, 0.017203908)
 texture = SubResource("CompressedTexture2D_07hp1")
 
-[node name="hand_l_004" parent="Poses/Pose_MuyFeliz" index="1" unique_id=340939200]
+[node name="Marker3D" type="Marker3D" parent="Poses/Pose_MuyFeliz" index="1" unique_id=121024973]
+transform = Transform3D(1, -1.5482367e-08, -2.833744e-09, 1.5482367e-08, 0.9351715, 0.3541953, -2.833744e-09, -0.3541953, 0.9351715, -0.013916016, 0.25369263, -0.004520416)
+
+[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_MuyFeliz/Marker3D" index="0" unique_id=535093360]
+transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
+script = ExtResource("2_k2qbq")
+lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
+
+[node name="hand_l_004" parent="Poses/Pose_MuyFeliz" index="2" unique_id=340939200]
 mesh = SubResource("ArrayMesh_746u3")
 
-[node name="hand_r_004" parent="Poses/Pose_MuyFeliz" index="2" unique_id=457502338]
+[node name="hand_r_004" parent="Poses/Pose_MuyFeliz" index="3" unique_id=457502338]
 mesh = SubResource("ArrayMesh_i20os")
 
-[node name="Pawn_006" parent="Poses/Pose_MuyFeliz" index="3" unique_id=69346525]
+[node name="Pawn_006" parent="Poses/Pose_MuyFeliz" index="4" unique_id=69346525]
 mesh = SubResource("ArrayMesh_4mati")
 
 [node name="Pose_Neutra" parent="Poses" index="3" unique_id=1004145180 instance=ExtResource("24_07hp1")]
@@ -1374,13 +1403,21 @@ script = ExtResource("2_h71iv")
 [node name="hand_l_001" parent="Poses/Pose_Neutra" index="0" unique_id=590852388]
 mesh = SubResource("ArrayMesh_nvuwx")
 
-[node name="hand_r_001" parent="Poses/Pose_Neutra" index="1" unique_id=137009598]
+[node name="Marker3D" type="Marker3D" parent="Poses/Pose_Neutra" index="1" unique_id=1404382111]
+transform = Transform3D(1, -1.5482367e-08, -2.833744e-09, 1.5482367e-08, 0.9351715, 0.3541953, -2.833744e-09, -0.3541953, 0.9351715, -0.013916016, 0.25369263, -0.004520416)
+
+[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_Neutra/Marker3D" index="0" unique_id=28998114]
+transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
+script = ExtResource("2_k2qbq")
+lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
+
+[node name="hand_r_001" parent="Poses/Pose_Neutra" index="2" unique_id=137009598]
 mesh = SubResource("ArrayMesh_h10ci")
 
-[node name="Pawn_001" parent="Poses/Pose_Neutra" index="2" unique_id=1974354008]
+[node name="Pawn_001" parent="Poses/Pose_Neutra" index="3" unique_id=1974354008]
 mesh = SubResource("ArrayMesh_ebfpb")
 
-[node name="Cara" type="Sprite3D" parent="Poses/Pose_Neutra" index="3" unique_id=2078266784]
+[node name="Cara" type="Sprite3D" parent="Poses/Pose_Neutra" index="4" unique_id=2078266784]
 transform = Transform3D(-1.8795898e-09, 0, 0.1, 0, 0.043, 0, -0.043, 0, -4.371139e-09, 0.04528044, 0.21480085, -0.0025371457)
 texture = SubResource("CompressedTexture2D_pvr5r")
 
@@ -1393,15 +1430,31 @@ script = ExtResource("2_h71iv")
 transform = Transform3D(-1.8795898e-09, 0.031095175, 0.06906977, -1.110223e-16, 0.029700004, -0.07231436, -0.043, -1.3592133e-09, -3.0191352e-09, 0.07311247, 0.17872907, -0.002537147)
 texture = SubResource("CompressedTexture2D_67nnw")
 
-[node name="hand_l_002" parent="Poses/Pose_Triste" index="1" unique_id=1092016177]
+[node name="Marker3D" type="Marker3D" parent="Poses/Pose_Triste" index="1" unique_id=311823892]
+transform = Transform3D(1, -1.5482367e-08, -2.833744e-09, 1.5482367e-08, 0.9351715, 0.3541953, -2.833744e-09, -0.3541953, 0.9351715, -0.013916016, 0.25369263, -0.004520416)
+
+[node name="Hat" type="MeshInstance3D" parent="Poses/Pose_Triste/Marker3D" index="0" unique_id=1105105695]
+transform = Transform3D(0.19999999, 0, 0, 0, 0.19999999, 0, 0, 0, 0.19999999, 0, -0.0010095835, 0)
+script = ExtResource("2_k2qbq")
+lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
+
+[node name="eduparty_diademaAlien" parent="Poses/Pose_Triste" index="2" unique_id=818189597 instance=ExtResource("22_51oi3")]
+transform = Transform3D(-2.1855695e-09, 0.03213938, 0.038302224, 0, 0.038302224, -0.03213938, -0.05, -1.4048569e-09, -1.6742433e-09, 0.042, 0.196, 0)
+visible = false
+
+[node name="eduparty_aureola" parent="Poses/Pose_Triste" index="3" unique_id=1924187526 instance=ExtResource("5_5jvui")]
+transform = Transform3D(-2.6226832e-09, 0.051422995, 0.045962658, 0, 0.061283544, -0.03856725, -0.059999995, -2.2477704e-09, -2.0090918e-09, 0.075, 0.24, 0)
+visible = false
+
+[node name="hand_l_002" parent="Poses/Pose_Triste" index="4" unique_id=1092016177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.064740345, 0.082833, -0.053686)
 mesh = SubResource("ArrayMesh_rhim5")
 
-[node name="hand_r_002" parent="Poses/Pose_Triste" index="2" unique_id=26193681]
+[node name="hand_r_002" parent="Poses/Pose_Triste" index="5" unique_id=26193681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06474033, 0.082833, 0.053686)
 mesh = SubResource("ArrayMesh_gkkxa")
 
-[node name="Pawn_004" parent="Poses/Pose_Triste" index="3" unique_id=160363213]
+[node name="Pawn_004" parent="Poses/Pose_Triste" index="6" unique_id=160363213]
 mesh = SubResource("ArrayMesh_0ysn4")
 
 [editable path="Poses/Pose_NeutralNOArms"]

@@ -3,6 +3,7 @@ extends MeshInstance3D
 @export var lista_gorros_data : Array[Gorro_Data]
 @export var valor_escala_gorro = 0.2
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
