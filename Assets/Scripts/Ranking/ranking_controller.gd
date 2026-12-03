@@ -2,6 +2,9 @@ extends Node3D
 class_name Ranking
 
 @export var player_models : Array[PlayerCustomization]
+var ui_audioPlayer : AudioStreamPlayer
+@export var sfx_click : AudioStream
+
 
 #POSITIONS
 var first_place : Vector3 = Vector3(-0.478, 0.014, 0.19)
@@ -38,6 +41,11 @@ func _ready() -> void:
 	var index = 1
 	get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_ORTHOGONAL
 	#set_ranking()
+	
+	ui_audioPlayer = AudioStreamPlayer.new()
+	ui_audioPlayer.bus = "sfx"
+	add_child(ui_audioPlayer)
+
 
 	'''for player in player_models:
 		var current_pos = dict_positions[DataManager.get_player_win_position(index)]
@@ -54,6 +62,9 @@ func _ready() -> void:
 	
 
 func back_to_game() :
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	TransicionSlide.play_animation()
 	await get_tree().create_timer(0.7).timeout
 	#get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_PERSPECTIVE

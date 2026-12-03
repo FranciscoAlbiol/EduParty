@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://du6gb72qddo1r"]
 
 [ext_resource type="Script" uid="uid://0u14jxq7dvym" path="res://Assets/Scripts/Ranking/ranking_controller.gd" id="1_j0uec"]
+[ext_resource type="AudioStream" uid="uid://bppxpt8he6dt6" path="res://Assets/Audio/SonidoBotón.mp3" id="2_sg37l"]
 [ext_resource type="PackedScene" uid="uid://bqbaw474vbxub" path="res://Assets/Prefabs/Learling_Prefab.tscn" id="2_wsqkw"]
 [ext_resource type="Resource" uid="uid://bpdtewmrpdjgq" path="res://Assets/Data/Data Gorros/gorro_cono.tres" id="3_8x7hl"]
 [ext_resource type="Texture2D" uid="uid://b4kacaj2x2pwx" path="res://Assets/Art/Podio/Lapiz.png" id="3_cnjpn"]
@@ -292,6 +293,7 @@ shadow_mesh = SubResource("ArrayMesh_76048")
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
 script = ExtResource("1_j0uec")
 player_models = [NodePath("Learling"), NodePath("Learling2"), NodePath("Learling3"), NodePath("Learling4")]
+sfx_click = ExtResource("2_sg37l")
 
 [node name="Learling4" parent="." unique_id=1293945333 instance=ExtResource("2_wsqkw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46760708, -0.14242369, 0.19004273)
