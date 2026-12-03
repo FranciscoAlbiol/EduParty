@@ -20,6 +20,7 @@
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="11_6dcm3"]
 [ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="12_fukrr"]
 [ext_resource type="Texture2D" uid="uid://b4kacaj2x2pwx" path="res://Assets/Art/Podio/Lapiz.png" id="13_sm1nl"]
+[ext_resource type="Texture2D" uid="uid://bvm3mhffcg8ul" path="res://Assets/Art/UI personalizacion peones/TextoPersonalizacion.png" id="21_o7le0"]
 
 [sub_resource type="Shader" id="Shader_nr0e1"]
 code = "shader_type spatial;
@@ -639,6 +640,18 @@ ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico")
 }
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=449947358]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1028212433]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -276.01367
+offset_top = 28.0
+offset_right = 276.01367
+offset_bottom = 116.0
+grow_horizontal = 2
+texture = ExtResource("21_o7le0")
+expand_mode = 1
 
 [node name="BotonJugar" type="TextureButton" parent="CanvasLayer" unique_id=1415666665]
 z_index = 7

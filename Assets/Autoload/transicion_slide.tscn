@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjfdap8iaicdx" path="res://Assets/Autoload/transicion_slide.gd" id="1_56ye0"]
 [ext_resource type="Texture2D" uid="uid://df4iaxc5cho0m" path="res://Assets/Art/UI personalizacion peones/FondoLibreta.png" id="1_pwbva"]
+[ext_resource type="Texture2D" uid="uid://dd1e6l0o1vbsy" path="res://Assets/Art/UI/Transiciones/TransicionEstrellitas.png" id="3_omjfk"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_56ye0"]
 load_path = "res://.godot/imported/EstrellitasTransiciones.png-47f4dec8fb6f171820791e69ba28f6b0.ctex"
@@ -9,20 +10,6 @@ load_path = "res://.godot/imported/EstrellitasTransiciones.png-47f4dec8fb6f17182
 [sub_resource type="AtlasTexture" id="AtlasTexture_omjfk"]
 atlas = SubResource("CompressedTexture2D_56ye0")
 region = Rect2(37, 49, 168, 157)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_omjfk"]
-load_path = "res://.godot/imported/EstrellitasTransiciones.png-47f4dec8fb6f171820791e69ba28f6b0.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o5t35"]
-atlas = SubResource("CompressedTexture2D_omjfk")
-region = Rect2(621, 511, 179, 187)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_drem0"]
-load_path = "res://.godot/imported/EstrellitasTransiciones.png-47f4dec8fb6f171820791e69ba28f6b0.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b1rlt"]
-atlas = SubResource("CompressedTexture2D_drem0")
-region = Rect2(1225, 73, 122, 121)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o5t35"]
 load_path = "res://.godot/imported/EstrellitasTransiciones.png-47f4dec8fb6f171820791e69ba28f6b0.ctex"
@@ -82,7 +69,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-978.6831, 142.5)]
+"values": [Vector2(-2000, 142.5)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -152,13 +139,13 @@ tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("Control/Decoracion2:position")
-tracks/2/interp = 2
+tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.36666673, 0.66666657),
+"times": PackedFloat32Array(0, 1.0333333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-978.6831, 142.5), Vector2(1400, 142.5)]
+"values": [Vector2(-2800.715, -100), Vector2(1211, -100)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -167,10 +154,10 @@ tracks/3/path = NodePath("Control/Decoracion3:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.20000005, 0.36666662),
+"times": PackedFloat32Array(0, 1.0333333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-1163.6831, 442.5), Vector2(1300, 442.5)]
+"values": [Vector2(-1425, -100), Vector2(2575, -100)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -228,6 +215,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Fondo" type="TextureRect" parent="Control" unique_id=184876938]
+visible = false
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -236,7 +224,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -2437.0
 offset_top = -359.0
-offset_right = -1193.6853
+offset_right = -1193.6857
 offset_bottom = 360.0
 grow_horizontal = 0
 grow_vertical = 2
@@ -244,6 +232,7 @@ texture = ExtResource("1_pwbva")
 expand_mode = 2
 
 [node name="Decoracion1" type="TextureRect" parent="Control" unique_id=489746967]
+visible = false
 layout_mode = 0
 offset_left = -1170.6831
 offset_top = 40.5
@@ -254,32 +243,35 @@ texture = SubResource("AtlasTexture_omjfk")
 
 [node name="Decoracion2" type="TextureRect" parent="Control" unique_id=1788012678]
 layout_mode = 0
-offset_left = -978.6831
+offset_left = -2000.0
 offset_top = 142.5
-offset_right = -799.6831
-offset_bottom = 329.5
+offset_right = 1112.0015
+offset_bottom = 1892.5
 scale = Vector2(0.4604533, 0.4604533)
-texture = SubResource("AtlasTexture_o5t35")
+texture = ExtResource("3_omjfk")
 
 [node name="Decoracion3" type="TextureRect" parent="Control" unique_id=717549407]
 layout_mode = 0
 offset_left = -1163.6831
 offset_top = 442.5
-offset_right = -995.6831
-offset_bottom = 599.5
-scale = Vector2(1.1804533, 1.1804533)
-texture = SubResource("AtlasTexture_b1rlt")
+offset_right = 1948.3281
+offset_bottom = 2192.5
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("3_omjfk")
+flip_h = true
 
 [node name="Decoracion5" type="TextureRect" parent="Control" unique_id=767876357]
+visible = false
 layout_mode = 0
 offset_left = -647.0
 offset_top = 100.0
-offset_right = -479.00024
+offset_right = -478.99957
 offset_bottom = 256.99997
 scale = Vector2(1.1804533, 1.1804533)
 texture = SubResource("AtlasTexture_drem0")
 
 [node name="Decoracion6" type="TextureRect" parent="Control" unique_id=1800951597]
+visible = false
 layout_mode = 0
 offset_left = -765.0
 offset_top = 20.0
@@ -289,6 +281,7 @@ scale = Vector2(0.595332, 0.90045315)
 texture = SubResource("AtlasTexture_uvrcg")
 
 [node name="Decoracion7" type="TextureRect" parent="Control" unique_id=1271697647]
+visible = false
 layout_mode = 0
 offset_left = -647.0
 offset_top = 560.0
@@ -298,11 +291,12 @@ scale = Vector2(1.1804533, 1.1804533)
 texture = SubResource("AtlasTexture_ep1dq")
 
 [node name="Decoracion4" type="TextureRect" parent="Control" unique_id=1163339469]
+visible = false
 layout_mode = 0
 offset_left = -791.6831
 offset_top = 357.5
 offset_right = -623.6831
-offset_bottom = 514.4997
+offset_bottom = 514.50446
 scale = Vector2(0.6204533, 0.6204533)
 texture = SubResource("AtlasTexture_sw5m8")
 

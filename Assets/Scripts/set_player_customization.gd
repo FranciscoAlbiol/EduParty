@@ -22,7 +22,7 @@ func set_parameters_children() :
 	for child in get_children():
 		if "Poses" in child.name:
 			for grandchild in child.get_children():
-				print(grandchild.name, player)
+				print("POSE: " , grandchild.name, " JUGADOR: ", player)
 				if grandchild is PlayerCustomization:
 					grandchild.player = player
 					grandchild.colored_outline = colored_outline

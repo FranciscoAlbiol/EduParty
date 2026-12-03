@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgx01xps65spv"]
 
 [ext_resource type="Script" uid="uid://dq1u0bdfe8mtn" path="res://Assets/Autoload/transicion_circulo.gd" id="1_7lhwt"]
-[ext_resource type="Texture2D" uid="uid://vxh1ha2uq2gw" path="res://Assets/Art/UI/Transiciones/circulo_linea.png" id="1_o4s5i"]
+[ext_resource type="Texture2D" uid="uid://bpm6wa25mgqac" path="res://Assets/Art/UI/Transiciones/CirculoBlanco.png" id="2_3ncyc"]
 [ext_resource type="Texture2D" uid="uid://cltklhqis6yxw" path="res://Assets/Art/UI/Transiciones/circulo.png" id="2_7lhwt"]
 
 [sub_resource type="Animation" id="Animation_7lhwt"]
@@ -118,7 +118,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1e-05, 1e-05)
 pivot_offset_ratio = Vector2(0.5, 0.5)
-texture = ExtResource("1_o4s5i")
+texture = ExtResource("2_3ncyc")
 expand_mode = 1
 
 [node name="Circum2" type="TextureRect" parent="Control" unique_id=869135906]
@@ -138,7 +138,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1e-05, 1e-05)
 pivot_offset_ratio = Vector2(0.5, 0.5)
-texture = ExtResource("1_o4s5i")
+texture = ExtResource("2_3ncyc")
 expand_mode = 1
 
 [node name="Circum3" type="TextureRect" parent="Control" unique_id=1019893377]

@@ -9,7 +9,7 @@ var dice_thrown_this_turn = false
 
 var volver_a_controles_al_cargar := false
 
-var minigame_index : int = 2 #OG : -1
+var minigame_index : int = -1 #OG : -1
 
 @export_group("Game Objects")
 @export var camera_3d : Camera3D
@@ -71,7 +71,7 @@ func start_new_turn() -> Node3D:
 
 
 func trigger_minigame():
-	TransicionCirculo.play_animation()
+	TransicionSlide.play_animation()
 	await get_tree().create_timer(0.2).timeout 
 	
 	self.process_mode = Node.PROCESS_MODE_DISABLED
@@ -144,9 +144,10 @@ func _on_minigame_ended(es_prueba: bool):
 
 func set_player_position(pos : int):
 	var player_index = current_turn - 1 % players.size()
-	current_player_positions[player_index] = pos
-	print("FINAL: Jugador ", player_index, ", posicion ", current_player_positions[player_index]
-		, ", turno ", current_turn)
+	#current_player_positions[player_index] = pos
+	current_player_positions[player_index - 1] = pos
+	#print("FINAL: Jugador ", player_index, ", posicion ", current_player_positions[player_index]
+	#	, ", turno ", current_turn)
 	
 func hide_show_scene(show : bool) :
 	$EscenarioPrincipal.visible = show

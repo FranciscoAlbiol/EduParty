@@ -20,21 +20,16 @@ var dict_positions = {
 	
 func set_ranking() :
 	$CanvasLayer.visible = true
-	var index = 1
+	var index = 1 #posicion
 	get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_ORTHOGONAL
 
 	
 	for player in player_models:
-		'''var current_pos = dict_positions[DataManager.get_player_win_position(index)]
-		player.position = current_pos
+		#esto pilla un puesto (1 - 4) y se asigna los valores del jugador en esa posicion
+		player.player = DataManager.get_player_win_position(index)  #el jugador de la pose i se convierte en el valor que le pase dataManager
+		player.set_parameters_children() #le pone al modelo esos valores a todas sus poses (asi no tengo que buscar una en concreto)
 		
-		set_face(player.get_child(2), DataManager.get_player_win_position(index))
-		'''
-		
-		player.player = DataManager.get_player_win_position(index)
-		player.set_parameters_children()
 		print("Puesto ", index, " jugador ", player.player)
-		
 		
 		index += 1
 
@@ -42,21 +37,20 @@ func set_ranking() :
 func _ready() -> void:
 	var index = 1
 	get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_ORTHOGONAL
+	set_ranking()
 
-	
-	for player in player_models:
-		'''var current_pos = dict_positions[DataManager.get_player_win_position(index)]
+	'''for player in player_models:
+		var current_pos = dict_positions[DataManager.get_player_win_position(index)]
 		player.position = current_pos
 		
 		set_face(player.get_child(2), DataManager.get_player_win_position(index))
-		'''
+		
 		
 		player.player = DataManager.get_player_win_position(index)
 		player.set_parameters_children()
 		print("Puesto ", index, " jugador ", player.player)
 		
-		
-		index += 1
+		index += 1'''
 	
 
 func back_to_game() :
@@ -67,6 +61,7 @@ func back_to_game() :
 	$CanvasLayer.visible = false
 	self.visible = false
 	$"../..".hide_show_scene(true)
+	
 '''func set_face(learling : SeleccionadorCaras , pos : int):
 	match pos:
 			0:
