@@ -145,7 +145,7 @@ func _on_minigame_ended(es_prueba: bool):
 func set_player_position(pos : int):
 	var player_index = current_turn - 1 % players.size()
 	#current_player_positions[player_index] = pos
-	current_player_positions[player_index - 1] = pos
+	current_player_positions[player_index] = pos
 	#print("FINAL: Jugador ", player_index, ", posicion ", current_player_positions[player_index]
 	#	, ", turno ", current_turn)
 	

@@ -23,18 +23,16 @@ var dict_positions = {
 	
 func set_ranking() :
 	$CanvasLayer.visible = true
-	var index = 1 #posicion
-	get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_ORTHOGONAL
-
 	
-	for player in player_models:
-		#esto pilla un puesto (1 - 4) y se asigna los valores del jugador en esa posicion
-		player.player = DataManager.get_player_win_position(index)  #el jugador de la pose i se convierte en el valor que le pase dataManager
-		player.set_parameters_children() #le pone al modelo esos valores a todas sus poses (asi no tengo que buscar una en concreto)
+	var puesto := 1
+	for player_node in player_models:
+		var player_id: int = DataManager.get_player_in_position(puesto)
 		
-		print("Puesto ", index, " jugador ", player.player)
+		player_node.player = player_id
+		player_node.set_parameters_children()
 		
-		index += 1
+		print("Puesto ", puesto, " -> Jugador ", player_id)
+		puesto += 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

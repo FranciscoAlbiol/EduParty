@@ -1,7 +1,7 @@
 extends Node2D
 
 var players_finished : int = 0
-var total_players : int = 1 # NOTA: CAMBIAR A 4
+var total_players : int = 4 # NOTA: CAMBIAR A 4
 var modo_prueba : bool = false
 var jugadores_preparados : int = 0
 var minigame_finished : bool = false

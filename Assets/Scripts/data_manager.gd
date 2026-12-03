@@ -67,6 +67,13 @@ func set_player_win_position(player : int, position : int) :
 func get_player_win_position(player : int) -> int :
 	return win_order_minigame[player]
 
+func get_player_in_position(puesto: int) -> int:
+	var player_id = win_order_minigame.find_key(puesto)
+	if player_id == null:
+		push_warning("No player found for puesto %d in win_order_minigame: %s" % [puesto, str(win_order_minigame)])
+		return 1
+	return int(player_id)
+
 func set_player_color(player : int, new_color : Color) :
 	player_data[player].player_color = new_color
 	
