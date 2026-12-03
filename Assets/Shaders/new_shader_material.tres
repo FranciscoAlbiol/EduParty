@@ -19,5 +19,5 @@ void fragment() {
 [resource]
 render_priority = 0
 shader = SubResource("Shader_x4bej")
-shader_parameter/width = 0.004
+shader_parameter/width = 0.1
 shader_parameter/color = Color(0.14, 0.1288, 0.1288, 1)

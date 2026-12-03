@@ -50,7 +50,6 @@
 [ext_resource type="PackedScene" uid="uid://cdwfwgroqgcft" path="res://Assets/Prefabs/mr_tablero.tscn" id="44_s165w"]
 [ext_resource type="Resource" uid="uid://bpdtewmrpdjgq" path="res://Assets/Data/Data Gorros/gorro_cono.tres" id="44_sq3lf"]
 [ext_resource type="Texture2D" uid="uid://vief7w8cax3h" path="res://Assets/Art/UI/CajaDiálogoBocadillo.png" id="45_5gg2t"]
-[ext_resource type="Resource" uid="uid://cxasdr4lefnwy" path="res://Assets/Data/Data Gorros/gorro_gafas.tres" id="45_eic41"]
 [ext_resource type="PackedScene" uid="uid://d4kmlnv15ocgx" path="res://Assets/Art/3D Models/Entorno/Remling.glb" id="45_eic41"]
 [ext_resource type="Shader" uid="uid://dpclojcyrjuad" path="res://Assets/Shaders/outline.gdshader" id="45_l7y5e"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="46_l7y5e"]
@@ -60,6 +59,7 @@
 [ext_resource type="Resource" uid="uid://i54vq861l3hl" path="res://Assets/Data/Data Gorros/gorro_alien.tres" id="48_2fska"]
 [ext_resource type="Resource" uid="uid://d288sd04trs8i" path="res://Assets/Data/Data Gorros/gorro_halo.tres" id="49_ielnx"]
 [ext_resource type="Script" uid="uid://dh8ke16iyb2gp" path="res://Assets/Scripts/Cinematica/paneo_cinematica.gd" id="50_72mpj"]
+[ext_resource type="Resource" uid="uid://cxasdr4lefnwy" path="res://Assets/Data/Data Gorros/gorro_gafas.tres" id="51_gebhk"]
 [ext_resource type="PackedScene" uid="uid://b724je584kyhe" path="res://Assets/Art/3D Models/Entorno/eduparty_libro_azul.glb" id="54_swbf2"]
 [ext_resource type="PackedScene" uid="uid://dyggg48o54ue7" path="res://Assets/Art/3D Models/Entorno/eduparty_libro_verde.glb" id="55_y0qyk"]
 [ext_resource type="PackedScene" uid="uid://bncn6vov7n5it" path="res://Assets/Art/3D Models/Entorno/eduparty_mesaProfe.glb" id="56_sq3lf"]
@@ -460,7 +460,7 @@ _data = {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2cpya"]
 render_priority = 0
 shader = ExtResource("45_l7y5e")
-shader_parameter/width = 0.03
+shader_parameter/width = 0.15
 shader_parameter/color = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7y5e"]
@@ -472,6 +472,7 @@ roughness = 0.74615383
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v6rf3"]
 resource_name = "Material.001"
+next_pass = ExtResource("41_ns0oi")
 cull_mode = 2
 albedo_color = Color(0.80379397, 0.51166636, 0.2483699, 1)
 roughness = 0.7692308
@@ -1351,6 +1352,7 @@ transform = Transform3D(-4.152582e-07, 0, -9.5, 0, 9.5, 0, 9.5, 0, -4.152582e-07
 
 [node name="eduparty_puertaDerv3_NOSHADER" parent="aula_base" unique_id=1867650075 instance=ExtResource("40_gglxt")]
 transform = Transform3D(-4.1569527e-07, 0, -9.509999, 0, 9.509999, 0, 9.509999, 0, -4.1569527e-07, -37.700615, 15.942081, 13.654641)
+visible = false
 
 [node name="eduparty_puertaIzqv3_NOSHADER" parent="aula_base" unique_id=1035189988 instance=ExtResource("41_5hvm3")]
 transform = Transform3D(-4.1569533e-07, 0, -9.51, 0, 9.51, 0, 9.51, 0, -4.1569533e-07, -8.510508, 15.942081, 13.654643)
@@ -1513,13 +1515,13 @@ transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -18.599651, 16.360325, 18.414
 player = 1
 parent = true
 
-[node name="Pawn_002" parent="Learling_NOSHADER" index="0" unique_id=755250451]
+[node name="Pawn_002" parent="Learling_NOSHADER" index="0" unique_id=989205438]
 mesh = SubResource("ArrayMesh_6b4r4")
 
 [node name="Pose_SuperMegaHappy" parent="Learling_NOSHADER/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="1" unique_id=456561066 node_paths=PackedStringArray("hat_object_dic")]
 hat_object_dic = {
 ExtResource("44_sq3lf"): NodePath("Gorros/eduparty_conotrafico"),
-ExtResource("45_eic41"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("51_gebhk"): NodePath("Gorros/eduparty_gafitas"),
 ExtResource("46_swbf2"): NodePath("Gorros/eduparty_brotePlanta"),
 ExtResource("47_y0qyk"): NodePath("Gorros/eduparty_lacito"),
 ExtResource("48_2fska"): NodePath("Gorros/eduparty_diademaAlien"),
@@ -1532,14 +1534,14 @@ ExtResource("49_ielnx"): NodePath("Gorros/eduparty_aureola"),
 ExtResource("47_y0qyk"): NodePath("Gorros/eduparty_lacito"),
 ExtResource("48_2fska"): NodePath("Gorros/eduparty_diademaAlien"),
 ExtResource("46_swbf2"): NodePath("Gorros/eduparty_brotePlanta"),
-ExtResource("45_eic41"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("51_gebhk"): NodePath("Gorros/eduparty_gafitas"),
 ExtResource("44_sq3lf"): NodePath("Gorros/eduparty_conotrafico")
 }
 
 [node name="Pose_Neutra" parent="Learling_NOSHADER/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="3" unique_id=1004145180 node_paths=PackedStringArray("hat_object_dic")]
 hat_object_dic = {
 ExtResource("44_sq3lf"): NodePath("Gorros/eduparty_conotrafico"),
-ExtResource("45_eic41"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("51_gebhk"): NodePath("Gorros/eduparty_gafitas"),
 ExtResource("46_swbf2"): NodePath("Gorros/eduparty_brotePlanta"),
 ExtResource("48_2fska"): NodePath("Gorros/eduparty_diademaAlien"),
 ExtResource("47_y0qyk"): NodePath("Gorros/eduparty_lacito"),
@@ -1552,7 +1554,7 @@ ExtResource("49_ielnx"): NodePath("Gorros/eduparty_aureola"),
 ExtResource("47_y0qyk"): NodePath("Gorros/eduparty_lacito"),
 ExtResource("48_2fska"): NodePath("Gorros/eduparty_diademaAlien"),
 ExtResource("46_swbf2"): NodePath("Gorros/eduparty_brotePlanta"),
-ExtResource("45_eic41"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("51_gebhk"): NodePath("Gorros/eduparty_gafitas"),
 ExtResource("44_sq3lf"): NodePath("Gorros/eduparty_conotrafico")
 }
 
@@ -1579,7 +1581,7 @@ script = ExtResource("39_kl8ec")
 [node name="mr_tablero" parent="AnimationPlayer" unique_id=1047363787 instance=ExtResource("44_s165w")]
 transform = Transform3D(-0.68954325, 0, 0.7242445, 0, 1, 0, -0.7242445, 0, -0.68954325, -27.214579, 16.7902, 19.428484)
 
-[node name="Cube" parent="AnimationPlayer/mr_tablero/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1047363787, 844455604) index="0" unique_id=799335028]
+[node name="Cube" parent="AnimationPlayer/mr_tablero/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1047363787, 1820205319) index="0" unique_id=397896313]
 mesh = SubResource("ArrayMesh_2cpya")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="AnimationPlayer" unique_id=1336878557]
