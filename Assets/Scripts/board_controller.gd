@@ -112,11 +112,13 @@ func _on_minigame_ended(es_prueba: bool):
 
 	self.process_mode = Node.PROCESS_MODE_INHERIT
 	
+	#VERSION DE RANKING INSTANCIANDO LA ESCENA
 	'''ranking = load("res://Assets/Scenes/Minijuegos Varios Jugadores/ranking.tscn")
 	
 	ranking = ranking.instantiate()
 	camera_3d.add_child(ranking)'''
 	
+	#VERSION DE RANKING TENIENDOLO SIEMPRE ENCIMA
 	var ranking_obj = $Camera3D/Ranking
 	ranking_obj.set_ranking()
 	ranking_obj.visible = true

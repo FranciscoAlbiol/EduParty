@@ -430,9 +430,6 @@ colored_outline = true
 visible = true
 mesh = SubResource("ArrayMesh_fukrr")
 
-[node name="Hat" parent="Players/Learling" index="1" unique_id=1414672225]
-visible = false
-
 [node name="Pawn_003" parent="Players/Learling/Poses/Pose_NeutralNOArms" parent_id_path=PackedInt32Array(1293945333, 1147478177) index="0" unique_id=1596998933]
 visible = false
 
@@ -494,9 +491,6 @@ colored_outline = true
 visible = true
 mesh = SubResource("ArrayMesh_w67ct")
 
-[node name="Hat" parent="Players/Learling2" index="1" unique_id=1414672225]
-visible = false
-
 [node name="Pawn_003" parent="Players/Learling2/Poses/Pose_NeutralNOArms" parent_id_path=PackedInt32Array(826903724, 1147478177) index="0" unique_id=1596998933]
 visible = false
 
@@ -549,9 +543,6 @@ colored_outline = true
 visible = true
 mesh = SubResource("ArrayMesh_lhc1o")
 
-[node name="Hat" parent="Players/Learling3" index="1" unique_id=1414672225]
-visible = false
-
 [node name="Pawn_003" parent="Players/Learling3/Poses/Pose_NeutralNOArms" parent_id_path=PackedInt32Array(1423584893, 1147478177) index="0" unique_id=1596998933]
 visible = false
 
@@ -603,9 +594,6 @@ colored_outline = true
 [node name="Pawn_002" parent="Players/Learling4" index="0" unique_id=989205438]
 visible = true
 mesh = SubResource("ArrayMesh_1qd2m")
-
-[node name="Hat" parent="Players/Learling4" index="1" unique_id=1414672225]
-visible = false
 
 [node name="Pawn_003" parent="Players/Learling4/Poses/Pose_NeutralNOArms" parent_id_path=PackedInt32Array(394452968, 1147478177) index="0" unique_id=1596998933]
 visible = false
