@@ -66,7 +66,7 @@ func back_to_game() :
 	#self.queue_free()
 	$CanvasLayer.visible = false
 	self.visible = false
-
+	$"../..".hide_show_scene(true)
 '''func set_face(learling : SeleccionadorCaras , pos : int):
 	match pos:
 			0:

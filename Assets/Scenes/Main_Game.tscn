@@ -488,6 +488,9 @@ ExtResource("8_vmfcx"): NodePath("Gorros/eduparty_gafitas"),
 ExtResource("7_b1xmg"): NodePath("Gorros/eduparty_conotrafico")
 }
 
+[node name="CanvasLayer" parent="Camera3D/Ranking" index="7" unique_id=1241539691]
+visible = false
+
 [node name="EscenarioPrincipal" parent="." unique_id=1202658471 instance=ExtResource("13_pt218")]
 
 [node name="Board_Controller" type="Node" parent="." unique_id=1990421084]

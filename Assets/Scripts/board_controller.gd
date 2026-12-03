@@ -33,7 +33,6 @@ func _ready() -> void:
 	preload("res://Assets/Scenes/Minijuegos Varios Jugadores/ranking.tscn")
 	
 	
-	
 	if players.size() <= 0:
 		print("Tonto culo no tenemos jugadores")
 		return
@@ -119,9 +118,25 @@ func _on_minigame_ended(es_prueba: bool):
 	camera_3d.add_child(ranking)'''
 	
 	#VERSION DE RANKING TENIENDOLO SIEMPRE ENCIMA
-	var ranking_obj = $Camera3D/Ranking
+	'''var ranking_obj = $Camera3D/Ranking
 	ranking_obj.set_ranking()
+	ranking_obj.visible = true'''
+	
+	hide_show_scene(false)
+	
+	var ranking_obj = $Camera3D/Ranking
 	ranking_obj.visible = true
+
+	# Keep it safely in front of the camera lens (-Z is forward in Camera3D)
+	ranking_obj.position = Vector3(0.0, 0.0, -10.0)
+	ranking_obj.rotation = Vector3.ZERO
+
+	# Uniform scale: increase this multiplier until the ranking fits the view
+	var view_scale := 10
+	ranking_obj.scale = Vector3.ONE * view_scale
+
+	ranking_obj.set_ranking()
+	
 	
 	current_turn = 0
 	start_new_turn()
@@ -132,3 +147,6 @@ func set_player_position(pos : int):
 	print("FINAL: Jugador ", player_index, ", posicion ", current_player_positions[player_index]
 		, ", turno ", current_turn)
 	
+func hide_show_scene(show : bool) :
+	$EscenarioPrincipal.visible = show
+	$Path3D.visible = show

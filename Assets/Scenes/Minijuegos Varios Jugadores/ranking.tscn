@@ -516,16 +516,11 @@ texture = ExtResource("3_cnjpn")
 transform = Transform3D(0.05230129, 0, 0, 0, 0.052301295, -2.9802322e-08, 0, 1.8626451e-09, 1.0000001, 0, -0.10675651, 0.42060488)
 texture = ExtResource("4_qp8h8")
 
-[node name="Podio3" type="Sprite3D" parent="." unique_id=1981565798]
-transform = Transform3D(0.074999556, 0, 0, 0, 0.07499953, 0, 0, 0, 0.9999998, 0, 0.41599998, 0.68046623)
-texture = ExtResource("5_qp8h8")
-
 [node name="Fondo" type="Sprite3D" parent="." unique_id=302523356]
 transform = Transform3D(-0.064520866, 0, 0, 0, -0.064520866, 0, 0, 0, 1, 0, 0, 0)
 texture = ExtResource("3_wsqkw")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1241539691]
-visible = false
 
 [node name="BotonEmpezar" type="TextureButton" parent="CanvasLayer" unique_id=2139701708]
 z_index = 7
@@ -556,6 +551,17 @@ theme_override_fonts/font = ExtResource("11_aopfq")
 theme_override_font_sizes/font_size = 80
 text = "Empezar"
 horizontal_alignment = 1
+
+[node name="Podio3" type="TextureRect" parent="CanvasLayer" unique_id=320090498]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -167.73755
+offset_right = 167.73755
+offset_bottom = 134.0
+grow_horizontal = 2
+texture = ExtResource("5_qp8h8")
+expand_mode = 2
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1829304614]
 transform = Transform3D(1, 0, 0, 0, 0.96547264, 0.2605045, 0, -0.2605045, 0.96547264, 0, 1.751, 1.264)
