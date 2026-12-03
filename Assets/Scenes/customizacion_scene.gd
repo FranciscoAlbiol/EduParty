@@ -261,6 +261,7 @@ func set_color_taken(btn: ColorButton, value: bool) -> void:
 
 func start_game() :
 	print("Empieza el juego !!")
+	
 	await TransicionCirculo.play_animation()
 	await get_tree().create_timer(2.0).timeout
 	get_tree().change_scene_to_file(main_game_scene)

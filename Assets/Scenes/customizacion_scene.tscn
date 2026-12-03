@@ -655,10 +655,10 @@ expand_mode = 1
 
 [node name="BotonJugar" type="TextureButton" parent="CanvasLayer" unique_id=1415666665]
 z_index = 7
-offset_left = 973.0
-offset_top = 563.00006
+offset_left = 972.99994
+offset_top = 563.0
 offset_right = 1416.4854
-offset_bottom = 740.14307
+offset_bottom = 740.143
 scale = Vector2(0.35, 0.35)
 texture_normal = ExtResource("8_nr0e1")
 texture_pressed = ExtResource("9_sm1nl")
