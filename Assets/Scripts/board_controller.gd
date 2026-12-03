@@ -79,7 +79,12 @@ func trigger_minigame():
 	if not volver_a_controles_al_cargar:
 		minigame_index+=1
 		if minigame_index>=2:
-			pass #pantalla final
+			var final_scene = load("res://Assets/Scenes/pantalla_final.tscn")
+			var scene_final = final_scene.instantiate()
+			get_tree().root.add_child(scene_final)
+			self.queue_free()
+			
+			
 	var minigame_scene = load(minigames[minigame_index])
 	active_minigame = minigame_scene.instantiate()
 	get_tree().root.add_child(active_minigame)
@@ -116,8 +121,6 @@ func _on_minigame_ended(es_prueba: bool):
 	ranking_obj.set_ranking()
 	ranking_obj.visible = true
 	
-	
-
 	current_turn = 0
 	start_new_turn()
 
