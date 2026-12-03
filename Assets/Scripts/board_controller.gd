@@ -9,7 +9,7 @@ var dice_thrown_this_turn = false
 
 var volver_a_controles_al_cargar := false
 
-var minigame_index : int = -1
+var minigame_index : int = 2 #OG : -1
 
 @export_group("Game Objects")
 @export var camera_3d : Camera3D
@@ -82,6 +82,7 @@ func trigger_minigame():
 			var scene_final = final_scene.instantiate()
 			get_tree().root.add_child(scene_final)
 			self.queue_free()
+			return
 			
 			
 	var minigame_scene = load(minigames[minigame_index])
