@@ -51,7 +51,7 @@ func throw_dice():
 func get_player_dice() -> Array[Dice] :
 	var position_index = DataManager.get_player_win_position(board.current_turn)
 	print("POSICION INDICE: ", position_index)
-	return DataManager.minigame_rewards[position_index].reward
+	return DataManager.minigame_rewards[position_index - 1].reward
 
 func _on_pressed() -> void:
 	throw_dice()

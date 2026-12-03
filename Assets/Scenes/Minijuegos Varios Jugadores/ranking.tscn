@@ -517,7 +517,7 @@ transform = Transform3D(0.05230129, 0, 0, 0, 0.052301295, -2.9802322e-08, 0, 1.8
 texture = ExtResource("4_qp8h8")
 
 [node name="Podio3" type="Sprite3D" parent="." unique_id=1981565798]
-transform = Transform3D(0.074999556, 0, 0, 0, 0.074999556, 0, 0, 0, 1, 0, 0.4157852, 0.3568251)
+transform = Transform3D(0.074999556, 0, 0, 0, 0.07499953, 0, 0, 0, 0.9999998, 0, 0.41599998, 0.68046623)
 texture = ExtResource("5_qp8h8")
 
 [node name="Fondo" type="Sprite3D" parent="." unique_id=302523356]
@@ -525,6 +525,7 @@ transform = Transform3D(-0.064520866, 0, 0, 0, -0.064520866, 0, 0, 0, 1, 0, 0, 0
 texture = ExtResource("3_wsqkw")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1241539691]
+visible = false
 
 [node name="BotonEmpezar" type="TextureButton" parent="CanvasLayer" unique_id=2139701708]
 z_index = 7

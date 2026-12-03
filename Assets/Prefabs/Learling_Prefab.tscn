@@ -1316,6 +1316,7 @@ mesh = SubResource("ArrayMesh_waioq")
 
 [node name="Hat" type="MeshInstance3D" parent="." index="1" unique_id=1414672225]
 transform = Transform3D(0.19999999, -3.0964733e-09, -5.6674876e-10, 3.0964733e-09, 0.18703428, 0.070839055, -5.6674876e-10, -0.070839055, 0.18703428, -0.013916016, 0.2527485, -0.004162826)
+visible = false
 script = ExtResource("2_k2qbq")
 lista_gorros_data = Array[ExtResource("3_kdntk")]([ExtResource("4_5jvui"), ExtResource("8_hyqmt"), ExtResource("9_dg61n"), ExtResource("10_tu6uo"), ExtResource("11_f7wgt"), ExtResource("12_2qhf8"), ExtResource("13_yxpm1")])
 

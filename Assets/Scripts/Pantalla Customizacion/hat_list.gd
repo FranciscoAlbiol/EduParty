@@ -45,11 +45,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if index >= mesh_list.size():
 			index = 0
 	
-	if Input.is_action_just_pressed("ui_right"):
-		index += 1
-		if index >= mesh_list.size():
-			index = 0
-	
 	if Input.is_action_just_pressed("MANDO" + str(player) + "_Izquierda"):
 		index -= 1
 		if index < 0:

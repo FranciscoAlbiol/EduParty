@@ -22,6 +22,7 @@ var current_position : int
 
 @export_group("Minigames")
 @export var minigames : Array[String] = [] #esto, en algun punto, moverlo a un "data" autoload
+var ranking
 var active_minigame
 
 
@@ -29,6 +30,9 @@ var active_minigame
 func _ready() -> void:
 	preload("res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_fracciones_4j.tscn")
 	preload("res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_planetas_4j.tscn")
+	preload("res://Assets/Scenes/Minijuegos Varios Jugadores/ranking.tscn")
+	
+	
 	
 	if players.size() <= 0:
 		print("Tonto culo no tenemos jugadores")
@@ -69,6 +73,8 @@ func start_new_turn() -> Node3D:
 
 func trigger_minigame():
 	TransicionCirculo.play_animation()
+	await get_tree().create_timer(0.2).timeout 
+	
 	self.process_mode = Node.PROCESS_MODE_DISABLED
 	if not volver_a_controles_al_cargar:
 		minigame_index+=1
@@ -100,6 +106,17 @@ func _on_minigame_ended(es_prueba: bool):
 		return
 
 	self.process_mode = Node.PROCESS_MODE_INHERIT
+	
+	'''ranking = load("res://Assets/Scenes/Minijuegos Varios Jugadores/ranking.tscn")
+	
+	ranking = ranking.instantiate()
+	camera_3d.add_child(ranking)'''
+	
+	var ranking_obj = $Camera3D/Ranking
+	ranking_obj.set_ranking()
+	ranking_obj.visible = true
+	
+	
 
 	current_turn = 0
 	start_new_turn()

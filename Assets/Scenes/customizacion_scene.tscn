@@ -4,11 +4,17 @@
 [ext_resource type="Script" uid="uid://dnc1dqfjwhdqx" path="res://Assets/Scenes/customizacion_scene.gd" id="1_qjfec"]
 [ext_resource type="Texture2D" uid="uid://df4iaxc5cho0m" path="res://Assets/Art/UI personalizacion peones/FondoLibreta.png" id="2_w2nye"]
 [ext_resource type="Texture2D" uid="uid://bhc5g2bsburqh" path="res://Assets/Art/UI personalizacion peones/CajaCeras.png" id="3_e2133"]
+[ext_resource type="Resource" uid="uid://bpdtewmrpdjgq" path="res://Assets/Data/Data Gorros/gorro_cono.tres" id="4_4uqch"]
 [ext_resource type="Script" uid="uid://di17x7av0vcfc" path="res://Assets/Scripts/Pantalla Customizacion/color_button.gd" id="4_w2nye"]
 [ext_resource type="Shader" uid="uid://6q5tkwfriutl" path="res://Assets/Shaders/outline_learling.gdshader" id="5_3u2et"]
+[ext_resource type="Resource" uid="uid://cxasdr4lefnwy" path="res://Assets/Data/Data Gorros/gorro_gafas.tres" id="5_o7le0"]
 [ext_resource type="Texture2D" uid="uid://dhnty83m2cgfe" path="res://Assets/Art/UI personalizacion peones/TapaCajaCeras.png" id="5_w2nye"]
+[ext_resource type="Resource" uid="uid://cfbg4gw6xg780" path="res://Assets/Data/Data Gorros/gorro_brote.tres" id="6_w67ct"]
+[ext_resource type="Resource" uid="uid://cim26cbqwtvei" path="res://Assets/Data/Data Gorros/gorro_lazo.tres" id="7_04l6d"]
 [ext_resource type="PackedScene" uid="uid://bf227370y8dd2" path="res://Assets/Scenes/selector_gorrito.tscn" id="7_sscre"]
+[ext_resource type="Resource" uid="uid://i54vq861l3hl" path="res://Assets/Data/Data Gorros/gorro_alien.tres" id="8_ah3le"]
 [ext_resource type="Texture2D" uid="uid://cf13aojlgjxd8" path="res://Assets/Art/UI/BotonAzul.png" id="8_nr0e1"]
+[ext_resource type="Resource" uid="uid://d288sd04trs8i" path="res://Assets/Data/Data Gorros/gorro_halo.tres" id="9_23efd"]
 [ext_resource type="Texture2D" uid="uid://duwpix3y0pgg4" path="res://Assets/Art/UI/BotonAzulPress.png" id="9_sm1nl"]
 [ext_resource type="Texture2D" uid="uid://dkia1sxcmic0n" path="res://Assets/Art/UI/BotonAzulHover.png" id="10_3u2et"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="11_6dcm3"]
@@ -424,11 +430,51 @@ colored_outline = true
 visible = true
 mesh = SubResource("ArrayMesh_fukrr")
 
-[node name="Hat" parent="Players/Learling" index="1" unique_id=673378585]
+[node name="Hat" parent="Players/Learling" index="1" unique_id=1414672225]
 visible = false
 
 [node name="Pawn_003" parent="Players/Learling/Poses/Pose_NeutralNOArms" parent_id_path=PackedInt32Array(1293945333, 1147478177) index="0" unique_id=1596998933]
 visible = false
+
+[node name="Pose_SuperMegaHappy" parent="Players/Learling/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="1" unique_id=456561066 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola")
+}
+
+[node name="Pose_MuyFeliz" parent="Players/Learling/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="2" unique_id=1674414383 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico")
+}
+
+[node name="Pose_Neutra" parent="Players/Learling/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="3" unique_id=1004145180 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola")
+}
+
+[node name="Pose_Triste" parent="Players/Learling/Poses" parent_id_path=PackedInt32Array(1293945333, 246131809) index="4" unique_id=1370307433 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico")
+}
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Players/Learling" unique_id=945836547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21766353, 0.08227539)
@@ -448,11 +494,51 @@ colored_outline = true
 visible = true
 mesh = SubResource("ArrayMesh_w67ct")
 
-[node name="Hat" parent="Players/Learling2" index="1" unique_id=673378585]
+[node name="Hat" parent="Players/Learling2" index="1" unique_id=1414672225]
 visible = false
 
 [node name="Pawn_003" parent="Players/Learling2/Poses/Pose_NeutralNOArms" parent_id_path=PackedInt32Array(826903724, 1147478177) index="0" unique_id=1596998933]
 visible = false
+
+[node name="Pose_SuperMegaHappy" parent="Players/Learling2/Poses" parent_id_path=PackedInt32Array(826903724, 246131809) index="1" unique_id=456561066 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola")
+}
+
+[node name="Pose_MuyFeliz" parent="Players/Learling2/Poses" parent_id_path=PackedInt32Array(826903724, 246131809) index="2" unique_id=1674414383 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico")
+}
+
+[node name="Pose_Neutra" parent="Players/Learling2/Poses" parent_id_path=PackedInt32Array(826903724, 246131809) index="3" unique_id=1004145180 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola")
+}
+
+[node name="Pose_Triste" parent="Players/Learling2/Poses" parent_id_path=PackedInt32Array(826903724, 246131809) index="4" unique_id=1370307433 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico")
+}
 
 [node name="Learling3" parent="Players" unique_id=1423584893 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.091975644, 0.3648474, 0)
@@ -463,11 +549,51 @@ colored_outline = true
 visible = true
 mesh = SubResource("ArrayMesh_lhc1o")
 
-[node name="Hat" parent="Players/Learling3" index="1" unique_id=673378585]
+[node name="Hat" parent="Players/Learling3" index="1" unique_id=1414672225]
 visible = false
 
 [node name="Pawn_003" parent="Players/Learling3/Poses/Pose_NeutralNOArms" parent_id_path=PackedInt32Array(1423584893, 1147478177) index="0" unique_id=1596998933]
 visible = false
+
+[node name="Pose_SuperMegaHappy" parent="Players/Learling3/Poses" parent_id_path=PackedInt32Array(1423584893, 246131809) index="1" unique_id=456561066 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola")
+}
+
+[node name="Pose_MuyFeliz" parent="Players/Learling3/Poses" parent_id_path=PackedInt32Array(1423584893, 246131809) index="2" unique_id=1674414383 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico")
+}
+
+[node name="Pose_Neutra" parent="Players/Learling3/Poses" parent_id_path=PackedInt32Array(1423584893, 246131809) index="3" unique_id=1004145180 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola")
+}
+
+[node name="Pose_Triste" parent="Players/Learling3/Poses" parent_id_path=PackedInt32Array(1423584893, 246131809) index="4" unique_id=1370307433 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico")
+}
 
 [node name="Learling4" parent="Players" unique_id=394452968 instance=ExtResource("1_k6g3i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37098593, 0.3648474, 0)
@@ -478,11 +604,51 @@ colored_outline = true
 visible = true
 mesh = SubResource("ArrayMesh_1qd2m")
 
-[node name="Hat" parent="Players/Learling4" index="1" unique_id=673378585]
+[node name="Hat" parent="Players/Learling4" index="1" unique_id=1414672225]
 visible = false
 
 [node name="Pawn_003" parent="Players/Learling4/Poses/Pose_NeutralNOArms" parent_id_path=PackedInt32Array(394452968, 1147478177) index="0" unique_id=1596998933]
 visible = false
+
+[node name="Pose_SuperMegaHappy" parent="Players/Learling4/Poses" parent_id_path=PackedInt32Array(394452968, 246131809) index="1" unique_id=456561066 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola")
+}
+
+[node name="Pose_MuyFeliz" parent="Players/Learling4/Poses" parent_id_path=PackedInt32Array(394452968, 246131809) index="2" unique_id=1674414383 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico")
+}
+
+[node name="Pose_Neutra" parent="Players/Learling4/Poses" parent_id_path=PackedInt32Array(394452968, 246131809) index="3" unique_id=1004145180 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola")
+}
+
+[node name="Pose_Triste" parent="Players/Learling4/Poses" parent_id_path=PackedInt32Array(394452968, 246131809) index="4" unique_id=1370307433 node_paths=PackedStringArray("hat_object_dic")]
+hat_object_dic = {
+ExtResource("9_23efd"): NodePath("Gorros/eduparty_aureola"),
+ExtResource("7_04l6d"): NodePath("Gorros/eduparty_lacito"),
+ExtResource("8_ah3le"): NodePath("Gorros/eduparty_diademaAlien"),
+ExtResource("6_w67ct"): NodePath("Gorros/eduparty_brotePlanta"),
+ExtResource("5_o7le0"): NodePath("Gorros/eduparty_gafitas"),
+ExtResource("4_4uqch"): NodePath("Gorros/eduparty_conotrafico")
+}
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=449947358]
 

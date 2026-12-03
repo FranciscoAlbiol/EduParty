@@ -73,7 +73,11 @@ func set_players_hat() :
 		
 		else:
 			var hat_data = DataManager.get_player_hat(player)
+			
 			if not hat_data == null and not hat_data.nombre == "none":
+				for obj in hat_object_dic:
+					hat_object_dic[hat_data].visible = false
+					
 				hat_object_dic[hat_data].visible = true
 			
 
