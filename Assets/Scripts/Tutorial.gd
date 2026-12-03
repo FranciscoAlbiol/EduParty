@@ -12,8 +12,17 @@ signal prueba_pressed
 
 @export var tiene_dos_pantallas: bool = true
 
+var ui_audioPlayer : AudioStreamPlayer
+@export var sfx_click : AudioStream
+
+
 
 func _ready() -> void:
+	ui_audioPlayer = AudioStreamPlayer.new()
+	ui_audioPlayer.bus = "sfx"
+	add_child(ui_audioPlayer)
+
+	
 	titulo_tutorial.show()
 	pantalla_video.show()
 	pantalla_1.hide()
@@ -25,6 +34,9 @@ func _ready() -> void:
 
 # VIDEO -> REGLAS
 func _on_boton_reglas_pressed() -> void:
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	titulo_tutorial.show()
 	pantalla_video.hide()
 	pantalla_1.show()
@@ -32,6 +44,9 @@ func _on_boton_reglas_pressed() -> void:
 
 # PANTALLA 1 -> PANTALLA 2
 func _on_boton_siguiente_pressed() -> void:
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	if pantalla_2 == null:
 		return
 
@@ -41,6 +56,9 @@ func _on_boton_siguiente_pressed() -> void:
 
 # PANTALLA 1 -> CONTROLES (una página)
 func _on_boton_controles_1_pressed() -> void:
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	titulo_tutorial.hide()
 	pantalla_1.hide()
 	pantalla_controles.show()
@@ -48,12 +66,18 @@ func _on_boton_controles_1_pressed() -> void:
 
 # PANTALLA 1 -> VIDEO
 func _on_boton_atras_pressed() -> void:
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	pantalla_1.hide()
 	pantalla_video.show()
 
 
 # PANTALLA 2 -> PANTALLA 1
 func _on_boton_atras_2_pressed() -> void:
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	if pantalla_2 == null:
 		return
 
@@ -63,6 +87,9 @@ func _on_boton_atras_2_pressed() -> void:
 
 # PANTALLA 2 -> CONTROLES (dos páginas)
 func _on_boton_controles_2_pressed() -> void:
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	if pantalla_2 == null:
 		return
 
@@ -73,6 +100,9 @@ func _on_boton_controles_2_pressed() -> void:
 
 # CONTROLES -> VOLVER A REGLAS
 func _on_boton_atras_3_pressed() -> void:
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	titulo_tutorial.show()
 	pantalla_controles.hide()
 
@@ -84,13 +114,22 @@ func _on_boton_atras_3_pressed() -> void:
 
 # CONTROLES -> JUGAR
 func _on_boton_jugar_pressed() -> void:
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	jugar_pressed.emit()
 
 
 func _on_boton_prueba_pressed() -> void:
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	prueba_pressed.emit()
 	
 func volver_a_controles() -> void:
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	pantalla_video.hide()
 	pantalla_1.hide()
 

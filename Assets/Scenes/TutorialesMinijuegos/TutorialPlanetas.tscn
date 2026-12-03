@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b01vf3dfee3w8" path="res://Assets/Art/MinijuegoPlanetas/Captura de pantalla 2026-11-14 130325.png" id="2_afsbw"]
 [ext_resource type="Script" uid="uid://bywdfe8av514q" path="res://Assets/Scripts/Tutorial.gd" id="3_14h3a"]
 [ext_resource type="Texture2D" uid="uid://guf1makbaswt" path="res://Assets/Art/UI/TítuloTutorial.PNG" id="4_ckss2"]
+[ext_resource type="AudioStream" uid="uid://gyqx30nwh11o" path="res://Assets/Audio/SonidoPasarPágina(Tuto).mp3" id="4_wscmx"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="5_dd0gu"]
 [ext_resource type="FontFile" uid="uid://doug1c31liv3a" path="res://Assets/Art/Fonts/Canda Tawa Regular.ttf" id="6_o2cvr"]
 [ext_resource type="VideoStream" uid="uid://clbvhdfwkx0bx" path="res://Assets/Art/Videos/videofplanetas.ogv" id="7_14h3a"]
@@ -68,6 +69,7 @@ position = Vector2(923, 523.99994)
 scale = Vector2(0.35, 0.35)
 script = ExtResource("3_14h3a")
 tiene_dos_pantallas = false
+sfx_click = ExtResource("4_wscmx")
 
 [node name="Pantallas" type="Node2D" parent="ControladorPantallas" unique_id=1841935061]
 position = Vector2(-2637.1426, -1497.1426)

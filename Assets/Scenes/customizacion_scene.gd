@@ -14,6 +14,11 @@ extends Node3D
 @export_category("Escena a cargar")
 @export var main_game_scene : String
 
+@export_category("Audio")
+var ui_audioPlayer : AudioStreamPlayer
+@export var sfx_click : AudioStream
+
+
 const HOVER_OFFSET_Y : float = 150.0
 
 # Stick hysteresis, cooldown & diagonal filtering
@@ -54,6 +59,11 @@ var p4_locked = false #deberia ser false pero de momento es true porque solo ten
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	ui_audioPlayer = AudioStreamPlayer.new()
+	ui_audioPlayer.bus = "SFX"
+	add_child(ui_audioPlayer)
+
+
 	p1_color = get_button_at(p1_index_x, p1_index_y)
 	p2_color = get_button_at(p2_index_x, p2_index_y)
 	p3_color = get_button_at(p3_index_x, p3_index_y)
@@ -261,6 +271,9 @@ func set_color_taken(btn: ColorButton, value: bool) -> void:
 
 func start_game() :
 	print("Empieza el juego !!")
+	
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
 	
 	await TransicionCirculo.play_animation()
 	await get_tree().create_timer(2.0).timeout

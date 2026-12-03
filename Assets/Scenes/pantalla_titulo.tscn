@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://i5irp662adjn" path="res://Assets/Scripts/path_follow_3d_pi.gd" id="2_guum6"]
 [ext_resource type="Texture2D" uid="uid://dbeb18iiwto2" path="res://Assets/Art/UI/EduPartyLogo (2).png" id="3_ndd0h"]
 [ext_resource type="Script" uid="uid://mlrcukudla5t" path="res://Assets/Scripts/pantalla_inicio.gd" id="4_7jejl"]
+[ext_resource type="AudioStream" uid="uid://bppxpt8he6dt6" path="res://Assets/Audio/SonidoBotón.mp3" id="4_s3tgh"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="5_7iehh"]
 [ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="6_s3tgh"]
 
@@ -35,6 +36,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3231983, 18.330893, -6.279
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1875879289]
 script = ExtResource("4_7jejl")
+sfx_click = ExtResource("4_s3tgh")
 
 [node name="TituloJuego" type="Sprite2D" parent="CanvasLayer" unique_id=841117947]
 position = Vector2(600, 302)

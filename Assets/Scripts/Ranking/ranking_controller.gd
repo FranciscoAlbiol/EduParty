@@ -37,7 +37,7 @@ func set_ranking() :
 func _ready() -> void:
 	var index = 1
 	get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_ORTHOGONAL
-	set_ranking()
+	#set_ranking()
 
 	'''for player in player_models:
 		var current_pos = dict_positions[DataManager.get_player_win_position(index)]

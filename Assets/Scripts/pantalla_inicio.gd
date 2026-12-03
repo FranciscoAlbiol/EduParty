@@ -3,9 +3,17 @@ extends CanvasLayer
 @onready var titulo: Sprite2D = $TituloJuego
 @onready var texto: Label = $TextoInicio
 
+var ui_audioPlayer : AudioStreamPlayer
+@export var sfx_click : AudioStream
+
+
 var cinematica_escena
 
 func _ready():
+	ui_audioPlayer = AudioStreamPlayer.new()
+	ui_audioPlayer.bus = "sfx"
+	add_child(ui_audioPlayer)
+
 	cinematica_escena = preload("res://Assets/Scenes/EscenarioCinematica.tscn")
 	
 	
@@ -53,6 +61,9 @@ func _input(event):
 
 
 func cambiar_escena():
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	await TransicionCirculo.play_animation()
 	await get_tree().create_timer(2.0).timeout
 	print("menu ", Engine.get_process_frames())

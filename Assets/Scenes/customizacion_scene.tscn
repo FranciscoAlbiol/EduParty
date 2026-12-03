@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bqbaw474vbxub" path="res://Assets/Prefabs/Learling_Prefab.tscn" id="1_k6g3i"]
 [ext_resource type="Script" uid="uid://dnc1dqfjwhdqx" path="res://Assets/Scenes/customizacion_scene.gd" id="1_qjfec"]
 [ext_resource type="Texture2D" uid="uid://df4iaxc5cho0m" path="res://Assets/Art/UI personalizacion peones/FondoLibreta.png" id="2_w2nye"]
+[ext_resource type="AudioStream" uid="uid://bppxpt8he6dt6" path="res://Assets/Audio/SonidoBotón.mp3" id="2_w67ct"]
 [ext_resource type="Texture2D" uid="uid://bhc5g2bsburqh" path="res://Assets/Art/UI personalizacion peones/CajaCeras.png" id="3_e2133"]
 [ext_resource type="Resource" uid="uid://bpdtewmrpdjgq" path="res://Assets/Data/Data Gorros/gorro_cono.tres" id="4_4uqch"]
 [ext_resource type="Script" uid="uid://di17x7av0vcfc" path="res://Assets/Scripts/Pantalla Customizacion/color_button.gd" id="4_w2nye"]
@@ -410,6 +411,7 @@ color_buttons = [NodePath("CanvasLayer/UI/Botones color/ColorRect"), NodePath("C
 rows = 1
 menu_gorros = [NodePath("CanvasLayer/MenuGorro_1/Image"), NodePath("CanvasLayer/MenuGorro_2/Image"), NodePath("CanvasLayer/MenuGorro_3/Image"), NodePath("CanvasLayer/MenuGorro_4/Image")]
 main_game_scene = "res://Assets/Scenes/Main_Game.tscn"
+sfx_click = ExtResource("2_w67ct")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2094066190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.002028942, 0.15420172, 0.60424507)

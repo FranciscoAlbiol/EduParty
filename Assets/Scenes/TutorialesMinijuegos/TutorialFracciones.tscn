@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://f423r7510tim" path="res://Assets/Art/MinijuegoFracciones/Captura de pantalla 2026-11-12 120134.png" id="2_7g21n"]
 [ext_resource type="Script" uid="uid://bywdfe8av514q" path="res://Assets/Scripts/Tutorial.gd" id="3_28kqs"]
 [ext_resource type="Texture2D" uid="uid://guf1makbaswt" path="res://Assets/Art/UI/TítuloTutorial.PNG" id="4_13xdg"]
+[ext_resource type="AudioStream" uid="uid://gyqx30nwh11o" path="res://Assets/Audio/SonidoPasarPágina(Tuto).mp3" id="4_fcrt2"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="5_bfwrl"]
 [ext_resource type="FontFile" uid="uid://doug1c31liv3a" path="res://Assets/Art/Fonts/Canda Tawa Regular.ttf" id="6_fcrt2"]
 [ext_resource type="VideoStream" uid="uid://btai0hc8dr6yp" path="res://Assets/Art/Videos/VideoTutorialFracciones.ogv" id="7_24qio"]
@@ -71,6 +72,7 @@ metadata/_edit_lock_ = true
 position = Vector2(923, 523.99994)
 scale = Vector2(0.35, 0.35)
 script = ExtResource("3_28kqs")
+sfx_click = ExtResource("4_fcrt2")
 
 [node name="Pantallas" type="Node2D" parent="ControladorPantallas" unique_id=1841935061]
 position = Vector2(-2637.1426, -1497.1426)
