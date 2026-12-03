@@ -22,10 +22,10 @@ var active_minigame
 var player_data : Dictionary[int, customization]
 
 var win_order_minigame : Dictionary[int, int]  = { #jugador / posicion _> del 1 - 4
-	1: 4,
+	1: 3,
 	2: 3,
-	3: 1,
-	4: 2
+	3: 3,
+	4: 3
 }
 
 var minigame_rewards : Array[dice_reward] = []

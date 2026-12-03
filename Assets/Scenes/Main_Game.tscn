@@ -496,6 +496,7 @@ visible = false
 [node name="Board_Controller" type="Node" parent="." unique_id=1990421084]
 
 [node name="CanvasLayer" parent="." unique_id=1762006288 instance=ExtResource("1_j0ywt")]
+visible = false
 
 [node name="LineEdit" parent="CanvasLayer" index="0" unique_id=1563757273 node_paths=PackedStringArray("follower")]
 visible = false
@@ -730,6 +731,7 @@ ExtResource("7_b1xmg"): NodePath("Gorros/eduparty_conotrafico")
 }
 
 [node name="Casillas" type="Node3D" parent="." unique_id=565620491]
+visible = false
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Casillas" unique_id=738604512]
 mesh = SubResource("PlaneMesh_fg4av")
@@ -858,6 +860,7 @@ maximum_value = 4
 [editable path="Camera3D/Ranking/Learling/Poses/Pose_MuyFeliz"]
 [editable path="Camera3D/Ranking/Learling/Poses/Pose_Neutra"]
 [editable path="Camera3D/Ranking/Learling/Poses/Pose_Triste"]
+[editable path="EscenarioPrincipal"]
 [editable path="CanvasLayer"]
 [editable path="Path3D/Player 1/Learling"]
 [editable path="Path3D/Player 1/Learling/Poses/Pose_NeutralNOArms"]
