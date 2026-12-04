@@ -132,7 +132,9 @@ func check_end_minigame(player: int) -> void:
 func finalizar_minijuego() -> void:
 	if minigame_finished:
 		return
-
+	
+	MusicPlayer.fade_out()
+	
 	minigame_finished = true
 	print("win_order_minigame final: ", DataManager.win_order_minigame)
 	TransicionSlide.play_animation()

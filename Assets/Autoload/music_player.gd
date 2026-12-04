@@ -21,6 +21,7 @@ func play_song(song : String) :
 	fade_in()
 
 func play_now(song : String) :
+	music_audioPlayer.volume_db = 0
 	music_audioPlayer.stream = music_dict[song]
 	music_audioPlayer.play()
 
@@ -33,6 +34,8 @@ func fade_out(duration: float = 1.0) -> void:
 	music_audioPlayer.stop()
 
 func fade_in(duration : float = 1.0) :
+	music_audioPlayer.volume_db = -80.0
+	
 	var tween := create_tween()
 	tween.tween_property(music_audioPlayer, "volume_db", 0, duration)\
 		.set_trans(Tween.TRANS_SINE)\

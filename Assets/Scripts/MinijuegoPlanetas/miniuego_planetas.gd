@@ -94,8 +94,9 @@ func _process(_delta):
 		ejecutar_bajada_y_subida()
 
 func mover_garra_a_slot(slot_idx: int, animado: bool = true):
-	ui_audioPlayer.stream = sfx_change_op
-	ui_audioPlayer.play()
+	if ui_audioPlayer:
+		ui_audioPlayer.stream = sfx_change_op
+		ui_audioPlayer.play()
 	
 	var slot_destino = orbitas.get_child(slot_idx)
 	var pos_x_destino = slot_destino.global_position.x
