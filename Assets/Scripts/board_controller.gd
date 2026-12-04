@@ -32,6 +32,7 @@ func _ready() -> void:
 	preload("res://Assets/Scenes/Minijuegos Varios Jugadores/minijuego_planetas_4j.tscn")
 	preload("res://Assets/Scenes/Minijuegos Varios Jugadores/ranking.tscn")
 	
+	MusicPlayer.play_song("tablero")
 	
 	if players.size() <= 0:
 		print("Tonto culo no tenemos jugadores")
@@ -71,6 +72,8 @@ func start_new_turn() -> Node3D:
 
 
 func trigger_minigame():
+	MusicPlayer.fade_out()
+	
 	TransicionSlide.play_animation()
 	await get_tree().create_timer(0.2).timeout 
 	

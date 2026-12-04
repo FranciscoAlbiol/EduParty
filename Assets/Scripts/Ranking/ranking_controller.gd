@@ -39,7 +39,7 @@ func set_ranking() :
 func _ready() -> void:
 	var index = 1
 	get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_ORTHOGONAL
-	set_ranking()
+	#set_ranking()
 	
 	ui_audioPlayer = AudioStreamPlayer.new()
 	ui_audioPlayer.bus = "sfx"
@@ -63,6 +63,8 @@ func _ready() -> void:
 func back_to_game() :
 	ui_audioPlayer.stream = sfx_click
 	ui_audioPlayer.play()
+	
+	MusicPlayer.play_song("tablero")
 	
 	TransicionSlide.play_animation()
 	await get_tree().create_timer(0.7).timeout

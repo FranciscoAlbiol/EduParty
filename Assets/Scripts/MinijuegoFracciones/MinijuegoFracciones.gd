@@ -291,6 +291,9 @@ func _comprobar_fin_transicion() -> void:
 
 		if juego_completado:
 			transicion_en_curso = true
+			ui_audioPlayer.stream = sfx_confirm
+			ui_audioPlayer.play()
+			
 			print("Fin de la partida.")
 			hud_fracciones.hide()
 			barra_hud.hide()
