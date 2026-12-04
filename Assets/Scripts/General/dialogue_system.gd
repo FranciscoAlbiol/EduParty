@@ -96,7 +96,7 @@ func load_block(block : Dictionary):
 		text_speed = block["text_speed"]
 		
 	if block.has("text"):
-		dialogue_Audioplayer.volume_db = 1
+		dialogue_Audioplayer.volume_db = 6
 		dialogue_Audioplayer.stream = sfx_dialogue_blip
 		dialogue_Audioplayer.play()
 		

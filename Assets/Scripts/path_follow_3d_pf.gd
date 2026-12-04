@@ -7,6 +7,7 @@ var tiempo_transcurrido := 0.0
 var distancia_total: float = 0.0
 
 func _ready():
+	MusicPlayer.play_song("ascensor")
 	loop = false
 	distancia_total = get_parent().curve.get_baked_length()
 	iniciar_recorrido()
