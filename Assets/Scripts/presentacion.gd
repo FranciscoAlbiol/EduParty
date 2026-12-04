@@ -5,6 +5,8 @@ extends Node3D
 
 
 func _ready():
+	if dialogue_manager.sfx_dialogue_button == null:
+		dialogue_manager.sfx_dialogue_button = load("res://Assets/Audio/SonidoBotón.mp3")
 	dialogue_manager.get_json("res://Assets/Scripts/dialogo_tablero.json")
 	dialogue_manager.texto_iniciado.connect(_on_texto_iniciado)
 	dialogue_manager.texto_terminado.connect(_on_texto_terminado)

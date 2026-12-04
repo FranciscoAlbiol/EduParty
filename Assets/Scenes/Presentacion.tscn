@@ -235,7 +235,7 @@ fov = 67.7
 [node name="mr_tablero" parent="." unique_id=1047363787 instance=ExtResource("2_3hx6v")]
 transform = Transform3D(-0.8757885, 0.03013416, -0.48175314, 0.15367416, 0.963525, -0.2190978, 0.45757884, -0.2659164, -0.8484749, -16.997068, 22.822166, -16.661112)
 
-[node name="Skeleton3D" parent="mr_tablero/Armature" parent_id_path=PackedInt32Array(1047363787, 716494158) index="0" unique_id=956557193]
+[node name="Skeleton3D" parent="mr_tablero/Armature" parent_id_path=PackedInt32Array(1047363787, 2143291641) index="0" unique_id=1820205319]
 bones/2/position = Vector3(-2.3711408e-07, 2.9556592, -0.36384904)
 bones/3/rotation = Quaternion(0.024957621, -2.502659e-07, -1.0016485e-08, 0.9996885)
 bones/7/rotation = Quaternion(0.09580982, -2.6594153e-05, 0.00523517, 0.99538594)
@@ -249,7 +249,7 @@ bones/14/rotation = Quaternion(0.0009986853, 0.0009991531, 0.72681254, 0.6868344
 bones/15/rotation = Quaternion(0.0038769755, 0.031323977, -0.7077824, 0.7057251)
 bones/16/rotation = Quaternion(0.0038774307, -0.031323534, 0.70778245, 0.7057251)
 
-[node name="Cube" parent="mr_tablero/Armature/Skeleton3D" index="0" unique_id=1796228396]
+[node name="Cube" parent="mr_tablero/Armature/Skeleton3D" index="0" unique_id=397896313]
 mesh = SubResource("ArrayMesh_d4k08")
 
 [node name="Player_Dialogue_Interface" parent="." unique_id=1390173183 instance=ExtResource("4_r8742")]

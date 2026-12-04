@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/MusiquitaFeliz.mp3-41dc5b0f28ade70d1069d9d4eb
 
 [params]
 
-loop=false
-loop_offset=0
-bpm=0
+loop=true
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

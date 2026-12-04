@@ -21,6 +21,8 @@ DataManager="*uid://b4c6crfc4tkyt"
 TransicionCirculo="*uid://bgx01xps65spv"
 TransicionSlide="*uid://c32dsnfq00keu"
 TransicionFundido="*uid://cu6kay28qocwn"
+MusicPlayer="*uid://da06ksk4losiu"
+DialogueSystem="*uid://bcmh4sxo38qcc"
 
 [display]
 

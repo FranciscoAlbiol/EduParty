@@ -35,6 +35,7 @@ func _process(delta):
 		await TransicionFundido.play_animation()
 		await get_tree().create_timer(2.0).timeout
 		get_tree().change_scene_to_packed(escena_a_cambiar)
+		MusicPlayer.play_song("ascensor")
 		print("cambio escena")
 		return
 

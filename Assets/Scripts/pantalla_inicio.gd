@@ -66,5 +66,7 @@ func cambiar_escena():
 	
 	await TransicionCirculo.play_animation()
 	await get_tree().create_timer(2.0).timeout
+	
+	MusicPlayer.play_song("feliz")
 	print("menu ", Engine.get_process_frames())
 	get_tree().change_scene_to_packed(cinematica_escena)

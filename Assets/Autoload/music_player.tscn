@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://da06ksk4losiu"]
+
+[ext_resource type="Script" uid="uid://b0kcxn2pydupv" path="res://Assets/Autoload/music_player.gd" id="1_shw0d"]
+[ext_resource type="AudioStream" uid="uid://dqunu6j4ahj6k" path="res://Assets/Audio/MusicaAscensor.mp3" id="2_1d3lf"]
+[ext_resource type="AudioStream" uid="uid://ua5lhtpgxmoq" path="res://Assets/Audio/MusiquitaFeliz.mp3" id="3_cgcmk"]
+[ext_resource type="AudioStream" uid="uid://bqf5jovveellg" path="res://Assets/Audio/Musica-Eduparty.mp3" id="4_cgcmk"]
+[ext_resource type="AudioStream" uid="uid://de0iejcsv5qf3" path="res://Assets/Audio/SonidoVictoria.mp3" id="5_j0sjg"]
+
+[node name="MusicPlayer" type="Node" unique_id=754410968]
+script = ExtResource("1_shw0d")
+music_dict = Dictionary[String, AudioStream]({
+"ascensor": ExtResource("2_1d3lf"),
+"feliz": ExtResource("3_cgcmk"),
+"ranking": ExtResource("5_j0sjg"),
+"titulo": ExtResource("4_cgcmk")
+})

@@ -16,7 +16,16 @@ extends Node3D
 
 @export_category("Audio")
 var ui_audioPlayer : AudioStreamPlayer
+
+var p1_audioPlayer : AudioStreamPlayer
+var p2_audioPlayer : AudioStreamPlayer
+var p3_audioPlayer : AudioStreamPlayer
+var p4_audioPlayer : AudioStreamPlayer
+
 @export var sfx_click : AudioStream
+@export var sfx_confirm : AudioStream
+@export var sfx_cancel : AudioStream
+@export var sfx_change_op : AudioStream
 
 
 const HOVER_OFFSET_Y : float = 150.0
@@ -60,8 +69,17 @@ var p4_locked = false #deberia ser false pero de momento es true porque solo ten
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	ui_audioPlayer = AudioStreamPlayer.new()
+	p1_audioPlayer = AudioStreamPlayer.new()
+	p2_audioPlayer = AudioStreamPlayer.new()
+	p3_audioPlayer = AudioStreamPlayer.new()
+	p4_audioPlayer = AudioStreamPlayer.new()
+	
 	ui_audioPlayer.bus = "SFX"
 	add_child(ui_audioPlayer)
+	add_child(p1_audioPlayer)
+	add_child(p2_audioPlayer)
+	add_child(p3_audioPlayer)
+	add_child(p4_audioPlayer)
 
 
 	p1_color = get_button_at(p1_index_x, p1_index_y)
@@ -100,15 +118,23 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 			0:
 				if p1_locked:
 					p1_locked = false
+					p1_audioPlayer.stream = sfx_cancel
+					p1_audioPlayer.play()
 			1:
 				if p2_locked:
 					p2_locked = false
+					p2_audioPlayer.stream = sfx_cancel
+					p2_audioPlayer.play()
 			2:
 				if p3_locked:
 					p3_locked = false
+					p3_audioPlayer.stream = sfx_cancel
+					p3_audioPlayer.play()
 			3:
 				if p4_locked:
 					p4_locked = false
+					p4_audioPlayer.stream = sfx_cancel
+					p4_audioPlayer.play()
 		
 		menu_gorros[player_id].hide_show(false)
 	
@@ -127,14 +153,22 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 			0:
 				p1_locked = true
 				print("Color del jugador ", player_id + 1, ": ", p1_color.color)
+				p1_audioPlayer.stream = sfx_confirm
+				p1_audioPlayer.play()
 			1:
 				p2_locked = true
+				p2_audioPlayer.stream = sfx_confirm
+				p2_audioPlayer.play()
 				print("Color del jugador ", player_id + 1, ": ", p2_color.color)
 			2:
 				p3_locked = true
+				p3_audioPlayer.stream = sfx_confirm
+				p3_audioPlayer.play()
 				print("Color del jugador ", player_id + 1, ": ", p3_color.color)
 			3:
 				p4_locked = true
+				p4_audioPlayer.stream = sfx_confirm
+				p4_audioPlayer.play()
 				print("Color del jugador ", player_id + 1, ": ", p4_color.color)
 		
 		menu_gorros[player_id].hide_show(true)
@@ -217,18 +251,26 @@ func handle_player_input(player_id: int, prefix: String, grid_x: int, grid_y: in
 				p1_index_x = found_x
 				p1_index_y = found_y
 				p1_color = found_btn
+				p1_audioPlayer.stream = sfx_change_op
+				p1_audioPlayer.play()
 			1:
 				p2_index_x = found_x
 				p2_index_y = found_y
 				p2_color = found_btn
+				p2_audioPlayer.stream = sfx_change_op
+				p2_audioPlayer.play()
 			2:
 				p3_index_x = found_x
 				p3_index_y = found_y
 				p3_color = found_btn
+				p3_audioPlayer.stream = sfx_change_op
+				p3_audioPlayer.play()
 			3:
 				p4_index_x = found_x
 				p4_index_y = found_y
 				p4_color = found_btn
+				p4_audioPlayer.stream = sfx_change_op
+				p4_audioPlayer.play()
 
 		change_player_color(player_id, found_btn.color)
 		return

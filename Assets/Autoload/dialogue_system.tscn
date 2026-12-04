@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://vief7w8cax3h" path="res://Assets/Art/UI/CajaDiálogoBocadillo.png" id="1_qeapc"]
 [ext_resource type="Script" uid="uid://cky84n034t7sv" path="res://Assets/Scripts/General/dialogue_system.gd" id="1_wh47r"]
+[ext_resource type="AudioStream" uid="uid://bppxpt8he6dt6" path="res://Assets/Audio/SonidoBotón.mp3" id="2_6x855"]
+[ext_resource type="AudioStream" uid="uid://dhsfqw2y8gtqj" path="res://Assets/Audio/Bruno-Monguer-1.mp3" id="2_d0tq2"]
 [ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="3_gfoyj"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="4_jm20h"]
 
@@ -10,6 +12,8 @@ region = Rect2(1914, 1500, 287, 93)
 
 [node name="Player_Dialogue_Interface" type="CanvasLayer" unique_id=1390173183]
 script = ExtResource("1_wh47r")
+sfx_dialogue_blip = ExtResource("2_d0tq2")
+sfx_dialogue_button = ExtResource("2_6x855")
 
 [node name="DialogueBox" type="TextureRect" parent="." unique_id=91100071]
 offset_left = -4.0000305

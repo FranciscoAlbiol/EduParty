@@ -45,6 +45,7 @@ func _ready() -> void:
 	button_Audioplayer = AudioStreamPlayer.new()
 	button_Audioplayer.bus = "sfx"
 	
+	
 	add_child(dialogue_Audioplayer)
 	add_child(button_Audioplayer)
 	
@@ -86,6 +87,7 @@ func get_json(source: String):
 
 func load_block(block : Dictionary):
 	visible = true
+	
 	if (block.has("voice_pitch")):
 		voice_pitch = block["voice_pitch"]
 	emit_signal("new_letter")
@@ -94,7 +96,9 @@ func load_block(block : Dictionary):
 		text_speed = block["text_speed"]
 		
 	if block.has("text"):
+		dialogue_Audioplayer.volume_db = 1
 		dialogue_Audioplayer.stream = sfx_dialogue_blip
+		dialogue_Audioplayer.play()
 		
 		if typing_tween and typing_tween.is_running():
 			typing_tween.kill()
@@ -136,10 +140,7 @@ func show_characters(new_char_count: int) -> void:
 		target_label.visible_characters = new_char_count
 
 	var current_text = target_label.text
-	if new_char_count <= current_text.length():
-		if not dialogue_Audioplayer.playing:
-			dialogue_Audioplayer.pitch_scale = randf_range(voice_pitch - 0.05, voice_pitch + 0.1)
-			dialogue_Audioplayer.play()
+	
 
 
 
@@ -160,6 +161,10 @@ func get_next_line():
 	
 	if current_block.has("next"):
 		current_block = current_dialogue[current_block["next"]]
+		
+		button_Audioplayer.stream = sfx_dialogue_button 
+		button_Audioplayer.play()
+		
 		load_block(current_block)
 		
 	else:

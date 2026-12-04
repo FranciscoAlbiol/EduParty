@@ -23,6 +23,7 @@ var dict_positions = {
 	
 func set_ranking() :
 	$CanvasLayer.visible = true
+	MusicPlayer.play_now("ranking")
 	
 	var puesto := 1
 	for player_node in player_models:
@@ -38,7 +39,7 @@ func set_ranking() :
 func _ready() -> void:
 	var index = 1
 	get_viewport().get_camera_3d().projection = Camera3D.PROJECTION_ORTHOGONAL
-	#set_ranking()
+	set_ranking()
 	
 	ui_audioPlayer = AudioStreamPlayer.new()
 	ui_audioPlayer.bus = "sfx"
