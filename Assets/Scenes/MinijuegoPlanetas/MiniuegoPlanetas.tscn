@@ -11,14 +11,22 @@
 [ext_resource type="Resource" uid="uid://wsaw2iyyrbnj" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Urano.tres" id="9_75kq1"]
 [ext_resource type="Resource" uid="uid://cf2eaevgelh35" path="res://Assets/Art/MinijuegoPlanetas/Planetas data/Neptuno.tres" id="10_cskbd"]
 [ext_resource type="Texture2D" uid="uid://cwkmladsqg6gk" path="res://Assets/Art/MinijuegoPlanetas/FondoOrbitas.png" id="11_60l5h"]
+[ext_resource type="AudioStream" uid="uid://bppxpt8he6dt6" path="res://Assets/Audio/SonidoBotón.mp3" id="11_vk7di"]
 [ext_resource type="Texture2D" uid="uid://bqq2vko34maid" path="res://Assets/Art/MinijuegoPlanetas/Garra.png" id="12_60l5h"]
+[ext_resource type="AudioStream" uid="uid://cgqidsd0ikgvt" path="res://Assets/Audio/Confirm.wav" id="12_y3r1a"]
 [ext_resource type="Theme" uid="uid://dg6g105132w72" path="res://Assets/Art/MinijuegoFracciones/tema_fracciones.tres" id="13_0f1tt"]
+[ext_resource type="AudioStream" uid="uid://i00q5swqo658" path="res://Assets/Audio/Cancel.wav" id="13_g51sd"]
+[ext_resource type="AudioStream" uid="uid://cfeommrdg2g67" path="res://Assets/Audio/Lock.wav" id="14_fhgu6"]
 [ext_resource type="FontFile" uid="uid://x576prnrq5v1" path="res://Assets/Art/Fonts/LilitaOne-Regular.ttf" id="14_ipx8q"]
 [ext_resource type="Texture2D" uid="uid://cxf5lkotqhot8" path="res://Assets/Art/UI/EnhorabuenaTexto.png" id="15_ipx8q"]
 
 [node name="MiniuegoPlanetas" type="Node2D" unique_id=1545666963]
 script = ExtResource("1_84n76")
 planet_data = Array[ExtResource("2_w261k")]([ExtResource("3_t3t3w"), ExtResource("4_60l5h"), ExtResource("5_6u2c2"), ExtResource("6_0f1tt"), ExtResource("7_ipx8q"), ExtResource("8_7mx66"), ExtResource("9_75kq1"), ExtResource("10_cskbd")])
+sfx_click = ExtResource("11_vk7di")
+sfx_confirm = ExtResource("12_y3r1a")
+sfx_cancel = ExtResource("13_g51sd")
+sfx_change_op = ExtResource("14_fhgu6")
 
 [node name="Cuadrante" type="Control" parent="." unique_id=654228181]
 clip_contents = true

@@ -12,6 +12,16 @@ const TOTAL_SLOTS = 8
 @export var usar_tamano_cuadrante: bool = false
 @export var tamano_cuadrante: Vector2 = Vector2(576, 324)
 
+@export_category("Audio")
+var music_audioPlayer : AudioStreamPlayer
+
+var ui_audioPlayer : AudioStreamPlayer
+
+@export var sfx_click : AudioStream
+@export var sfx_confirm : AudioStream
+@export var sfx_cancel : AudioStream
+@export var sfx_change_op : AudioStream
+
 func obtener_tamano_pantalla() -> Vector2:
 	if usar_tamano_cuadrante:
 		return tamano_cuadrante
@@ -53,6 +63,13 @@ func _ready():
 	label_planeta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label_planeta.modulate.a = OPACIDAD_LABEL
 	
+	ui_audioPlayer = AudioStreamPlayer.new()
+	
+	#music_audioPlayer.bus = "Musica"
+	add_child(ui_audioPlayer)
+	
+	MusicPlayer.play_song("minijuego_planetas")
+	
 
 func _process(_delta):
 	if minijuego_terminado:
@@ -77,6 +94,9 @@ func _process(_delta):
 		ejecutar_bajada_y_subida()
 
 func mover_garra_a_slot(slot_idx: int, animado: bool = true):
+	ui_audioPlayer.stream = sfx_change_op
+	ui_audioPlayer.play()
+	
 	var slot_destino = orbitas.get_child(slot_idx)
 	var pos_x_destino = slot_destino.global_position.x
 	
@@ -112,6 +132,9 @@ func ejecutar_bajada_y_subida():
 	tween.tween_callback(func(): ocupado = false)
 
 func agarrar_planeta(slot_idx: int, planeta: Node2D):
+	ui_audioPlayer.stream = sfx_click
+	ui_audioPlayer.play()
+	
 	planeta_agarrado = planeta
 	planetas_en_slots[slot_idx] = null
 	planeta.reparent(grab_point)
@@ -155,6 +178,9 @@ func comprobar_victoria():
 			
 	minijuego_terminado = true		
 	print("¡ENHORABUENA! Has ordenado los planetas")
+	ui_audioPlayer.stream = sfx_confirm
+	ui_audioPlayer.play()
+	
 	await _mostrar_mensaje_animado(texto_enhorabuena)
 	minigame_ended.emit(player)
 	
