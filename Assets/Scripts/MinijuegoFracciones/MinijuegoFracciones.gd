@@ -35,6 +35,16 @@ var controles_activos: bool = false
 @export var alimento_tarta: AlimentoData
 @export var alimento_chocolate: AlimentoData
 
+@export_category("Audio")
+var music_audioPlayer : AudioStreamPlayer
+
+var ui_audioPlayer : AudioStreamPlayer
+
+@export var sfx_click : AudioStream
+@export var sfx_confirm : AudioStream
+@export var sfx_cancel : AudioStream
+@export var sfx_change_op : AudioStream
+
 var alimentos: Array[AlimentoData] = []
 var ronda_actual: int = 0
 
@@ -44,6 +54,13 @@ func bloquear_controles_cuenta_atras() -> void:
 	controles_activos = true
 
 func _ready() -> void:
+	ui_audioPlayer = AudioStreamPlayer.new()
+	
+	#music_audioPlayer.bus = "Musica"
+	add_child(ui_audioPlayer)
+	
+	MusicPlayer.play_song("minijuego_fracciones")
+	
 	posicion_final_nota = nota_aviso.position
 	_ocultar_mensajes()
 	nota_aviso.hide()
@@ -126,7 +143,8 @@ func _process(_delta: float) -> void:
 		_reiniciar_con_cuchillo()
 
 func _ejecutar_corte(numero: int) -> void:
-
+	ui_audioPlayer.stream = sfx_click
+	
 	if accion_cuchillo_en_curso:
 		return
 		
@@ -142,7 +160,9 @@ func _ejecutar_corte(numero: int) -> void:
 
 
 func _cambiar_seleccion_y_devolver(direccion: int) -> void:
-
+	ui_audioPlayer.stream = sfx_change_op
+	ui_audioPlayer.play()
+	
 	if accion_cuchillo_en_curso:
 		return
 		
@@ -158,7 +178,7 @@ func _cambiar_seleccion_y_devolver(direccion: int) -> void:
 
 
 func _confirmar_entrega_con_cuchillo() -> void:
-
+	ui_audioPlayer.stream = sfx_confirm
 	accion_cuchillo_en_curso = true
 
 	await cuchillos.devolver_a_mesa()
@@ -169,6 +189,9 @@ func _confirmar_entrega_con_cuchillo() -> void:
 
 
 func _reiniciar_con_cuchillo() -> void:
+	ui_audioPlayer.stream = sfx_cancel
+	ui_audioPlayer.play()
+	
 	_ocultar_nota()
 
 	accion_cuchillo_en_curso = true

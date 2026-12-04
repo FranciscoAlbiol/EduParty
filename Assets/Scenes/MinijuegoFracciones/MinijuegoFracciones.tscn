@@ -13,7 +13,11 @@
 [ext_resource type="Resource" uid="uid://b6y30dvplj6kd" path="res://Assets/Art/MinijuegoFracciones/Alimentos Data/chocolate.tres" id="6_6vsln"]
 [ext_resource type="Texture2D" uid="uid://dijxouixel3x4" path="res://Assets/Art/MinijuegoFracciones/Plato.png" id="6_kkl03"]
 [ext_resource type="Texture2D" uid="uid://befuxpkp7hvqd" path="res://Assets/Art/MinijuegoFracciones/Pizza-recortada.png" id="6_w2c6y"]
+[ext_resource type="AudioStream" uid="uid://bppxpt8he6dt6" path="res://Assets/Audio/SonidoBotón.mp3" id="7_btunc"]
+[ext_resource type="AudioStream" uid="uid://cgqidsd0ikgvt" path="res://Assets/Audio/Confirm.wav" id="8_oyvla"]
 [ext_resource type="Script" uid="uid://dihivs3kiei0o" path="res://Assets/Scripts/MinijuegoFracciones/Plato2D.gd" id="9_w2c6y"]
+[ext_resource type="AudioStream" uid="uid://i00q5swqo658" path="res://Assets/Audio/Cancel.wav" id="9_xsttw"]
+[ext_resource type="AudioStream" uid="uid://cfeommrdg2g67" path="res://Assets/Audio/Lock.wav" id="10_y7kks"]
 [ext_resource type="Texture2D" uid="uid://dvw5grqfb423r" path="res://Assets/Art/MinijuegoFracciones/CuchilloMedio.png" id="16_1c6m5"]
 [ext_resource type="Script" uid="uid://melsa01ynu0h" path="res://Assets/Scripts/MinijuegoFracciones/Cuchillos.gd" id="16_cw8y2"]
 [ext_resource type="Texture2D" uid="uid://dyi8ehhse5c07" path="res://Assets/Art/MinijuegoFracciones/CuchilloTercio.png" id="17_cw8y2"]
@@ -43,6 +47,10 @@ alimento_pizza = ExtResource("3_2cjcd")
 alimento_coca = ExtResource("4_e2j4g")
 alimento_tarta = ExtResource("5_g02cy")
 alimento_chocolate = ExtResource("6_6vsln")
+sfx_click = ExtResource("7_btunc")
+sfx_confirm = ExtResource("8_oyvla")
+sfx_cancel = ExtResource("9_xsttw")
+sfx_change_op = ExtResource("10_y7kks")
 
 [node name="FraccionManager" type="Node" parent="." unique_id=2093196676]
 script = ExtResource("1_q4mjs")

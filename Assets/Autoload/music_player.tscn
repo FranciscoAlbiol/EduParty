@@ -5,12 +5,18 @@
 [ext_resource type="AudioStream" uid="uid://ua5lhtpgxmoq" path="res://Assets/Audio/MusiquitaFeliz.mp3" id="3_cgcmk"]
 [ext_resource type="AudioStream" uid="uid://bqf5jovveellg" path="res://Assets/Audio/Musica-Eduparty.mp3" id="4_cgcmk"]
 [ext_resource type="AudioStream" uid="uid://de0iejcsv5qf3" path="res://Assets/Audio/SonidoVictoria.mp3" id="5_j0sjg"]
+[ext_resource type="AudioStream" uid="uid://cyf2417jdgrqo" path="res://Assets/Audio/Tablero_Eduparty.mp3" id="6_v03fp"]
+[ext_resource type="AudioStream" uid="uid://dlu4rbka0uvje" path="res://Assets/Audio/Musica_Minijuego_Fracciones.mp3" id="7_dlcy7"]
+[ext_resource type="AudioStream" uid="uid://dt5nmp166xjck" path="res://Assets/Audio/Musica_Minijuego_Planetas.mp3" id="8_xbf4y"]
 
 [node name="MusicPlayer" type="Node" unique_id=754410968]
 script = ExtResource("1_shw0d")
 music_dict = Dictionary[String, AudioStream]({
 "ascensor": ExtResource("2_1d3lf"),
 "feliz": ExtResource("3_cgcmk"),
+"minijuego_fracciones": ExtResource("7_dlcy7"),
+"minijuego_planetas": ExtResource("8_xbf4y"),
 "ranking": ExtResource("5_j0sjg"),
+"tablero": ExtResource("6_v03fp"),
 "titulo": ExtResource("4_cgcmk")
 })
